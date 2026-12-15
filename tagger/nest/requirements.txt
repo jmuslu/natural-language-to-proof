@@ -1,0 +1,7 @@
+# Versions verified with the patched NeST clone on CPU (python 3.12).
+# torch comes from the CPU wheel index (setup.sh passes it).
+torch==2.15.0
+numpy==2.5.5
+requests==2.34.2
+tqdm==4.70.1
+gdown==6.5.2

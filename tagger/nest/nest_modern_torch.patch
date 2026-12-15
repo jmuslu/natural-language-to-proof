@@ -1,0 +1,51 @@
+diff --git a/nest_ccg_model.py b/nest_ccg_model.py
+index 4c8129f..1ca40ca 100644
+--- a/nest_ccg_model.py
++++ b/nest_ccg_model.py
+@@ -205,7 +205,7 @@ class NeSTCCG(nn.Module):
+             raise ValueError()
+ 
+         batch_size, max_len, feat_dim = sequence_output.shape
+-        valid_output = torch.zeros(batch_size, max_len, feat_dim, dtype=torch.float32, device='cuda')
++        valid_output = torch.zeros(batch_size, max_len, feat_dim, dtype=torch.float32, device=sequence_output.device)
+         for i in range(batch_size):
+             temp = sequence_output[i][valid_ids[i] == 1]
+             valid_output[i][:temp.size(0)] = temp
+@@ -260,7 +260,7 @@ class NeSTCCG(nn.Module):
+ 
+         res = cls(model_path=model_path, labelmap=label_map, hpara=hpara,
+                   gram2id=gram2id, type2id=type2id)
+-        res.load_state_dict(torch.load(os.path.join(model_path, 'pytorch_model.bin')))
++        res.load_state_dict(torch.load(os.path.join(model_path, 'pytorch_model.bin'), map_location='cpu'))
+         return res
+ 
+     def save_model(self, output_dir, vocab_dir):
+@@ -481,7 +481,7 @@ class NeSTCCG(nn.Module):
+ 
+             type_matching_position = example.type_matrix
+ 
+-            adjacency_matrix = np.zeros((max_seq_length, max_seq_length), dtype=np.int)
++            adjacency_matrix = np.zeros((max_seq_length, max_seq_length), dtype=int)
+             for (i, j, _) in type_matching_position:
+                 adjacency_matrix[i+1][j+1] = 1
+                 adjacency_matrix[j+1][i+1] = 1
+diff --git a/pytorch_pretrained_bert/file_utils.py b/pytorch_pretrained_bert/file_utils.py
+index 605c841..d62f80c 100755
+--- a/pytorch_pretrained_bert/file_utils.py
++++ b/pytorch_pretrained_bert/file_utils.py
+@@ -17,9 +17,13 @@ from hashlib import sha256
+ import sys
+ from io import open
+ 
+-import boto3
++try:
++    import boto3
++    from botocore.exceptions import ClientError
++except ImportError:  # patched: boto3 only needed for s3:// URLs
++    boto3 = None
++    ClientError = Exception
+ import requests
+-from botocore.exceptions import ClientError
+ from tqdm import tqdm
+ 
+ try:

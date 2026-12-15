@@ -8,5 +8,5 @@ cabal build all > research/runs/phase-a/build.log 2>&1
 cabal test all > research/runs/phase-a/test.log 2>&1
 bash scripts/check-oracle-boundary.sh > research/runs/phase-a/oracle.log 2>&1
 bash scripts/check-explain.sh > research/runs/phase-a/explain-gate.log 2>&1
-cabal run -v0 nl2proof-explain -- --all-readings < research/phase-a-inputs.txt > research/runs/phase-a/deviations.log 2> research/runs/phase-a/deviations.stderr
+cabal run -v0 nl2proof-explain -- --tagger baseline --all-readings < research/phase-a-inputs.txt > research/runs/phase-a/deviations.log 2> research/runs/phase-a/deviations.stderr
 printf '%s\n' 'Phase A gates and deviation probes completed.'

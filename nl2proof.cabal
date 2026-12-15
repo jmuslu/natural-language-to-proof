@@ -580,3 +580,13 @@ test-suite either-scope-integration
     other-modules:    Harness
     default-language: Haskell2010
     build-depends:    base, containers, nl2proof
+
+-- Tag-source seam: token alignment, NeST cache format/failures, layers, fallback.
+test-suite tag-source
+    import:           warnings
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    main-is:          TagSourceSpec.hs
+    other-modules:    Harness
+    default-language: Haskell2010
+    build-depends:    base, containers, nl2proof

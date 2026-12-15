@@ -43,3 +43,10 @@ research/.venv/
 
 # New benchmark output stays local; previously tracked baselines remain tracked.
 bench/*/results/
+
+# NeST-CCG tagger: source clone, venv, model weights and the default cache are
+# local (tagger/nest/setup.sh recreates them). Committed caches live elsewhere.
+tagger/nest/repo/
+tagger/nest/venv/
+tagger/nest/ckpt/
+tagger/nest/cache/

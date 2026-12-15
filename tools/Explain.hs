@@ -430,7 +430,9 @@ explainSentence choice o r = SentenceExplain
 
     -- 1. Tokens and supertags ------------------------------------------------
     tagLines = case choice of
-      CCGBankParser m -> tagSourceLines ++ ccgTagLines m
+      CCGBankParser m
+        | Just tr <- srTagging r, trSource tr == Nothing -> tagSourceLines
+        | otherwise -> tagSourceLines ++ ccgTagLines m
       HandLexicon lx  -> handTagLines lx
 
     ccgTagLines m =

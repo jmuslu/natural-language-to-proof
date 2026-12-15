@@ -1,0 +1,1935 @@
+NL2PROOF-TAGCACHE	1
+H	nest_commit	5a1dbc28c84f9fabe3d34b84535de36f5f62e230
+H	checkpoint	NeST_CCG.BERT.425
+H	checkpoint_sha256	d6cf047fad787ec659bc6e78d4e8db8fd5cb5c3d856ec7fe8ee0e0fdfc494f84
+H	torch	2.15.0+cpu
+H	hardware	cpu 13th Gen Intel(R) Core(TM) i7-1360P; torch threads 12
+H	topk	5
+H	decimals	6
+H	nest_input	parser tokens one-for-one; brackets and double quotes in CCGbank spelling
+S	fnv1a64:007c5a18226e917f	Alex is a brimpus and Fae is a vumpus .
+T	0	Alex	N	0.999757	N/N	0.000203	NP\NP	0.000014	NP	0.000003	N\N	0.000003
+T	1	is	(S[dcl]\NP)/NP	0.999947	S[dcl]\NP	0.000008	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000006	((S[dcl]\NP)/PP)/NP	0.000005	(S\NP)/(S\NP)	0.000004
+T	2	a	NP[nb]/N	0.999990	NP/NP	0.000002	NP	0.000001	N/N	0.000001	(N/N)/N	0.000001
+T	3	brimpus	N	0.999987	N/N	0.000006	,	0.000002	(S\NP)\(S\NP)	0.000001	N\N	0.000001
+T	4	and	conj	0.999988	(N/N)\(N/N)	0.000002	NP	0.000001	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	5	Fae	N	0.999900	N/N	0.000053	NP\NP	0.000012	NP	0.000009	N\N	0.000004
+T	6	is	(S[dcl]\NP)/NP	0.999955	S[dcl]\NP	0.000008	((S[dcl]\NP)/PP)/NP	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004	((S[dcl]\NP)/S[em])/NP	0.000003
+T	7	a	NP[nb]/N	0.999989	NP	0.000002	NP/NP	0.000002	N/N	0.000001	(N/N)/N	0.000001
+T	8	vumpus	N	0.999986	N/N	0.000006	,	0.000002	(S\NP)\(S\NP)	0.000001	N\N	0.000001
+T	9	.	.	0.999997	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:00f25a5b36f90952	Everyone is tall .
+T	0	Everyone	NP	0.999986	NP[expl]	0.000003	N	0.000003	N/N	0.000001	S/S	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999869	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000026	S[dcl]\NP	0.000022	(S[dcl]\NP)/NP	0.000017	(S[dcl]\NP)/(S[pss]\NP)	0.000014
+T	2	tall	S[adj]\NP	0.999884	N	0.000023	(S[adj]\NP)/PP	0.000014	S[pss]\NP	0.000007	(S[adj]\NP)\(S[adj]\NP)	0.000007
+T	3	.	.	0.999990	S	0.000003	(NP[nb]/N)\NP	0.000001	N	0.000001	:	0.000001
+S	fnv1a64:042254f282dfd5ea	Adalynn is not a libertarian .
+T	0	Adalynn	N	0.999974	N/N	0.000016	NP\NP	0.000003	,	0.000002	N\N	0.000001
+T	1	is	(S[dcl]\NP)/NP	0.999913	((S[dcl]\NP)/PP)/NP	0.000026	S[dcl]\NP	0.000006	(S[dcl]\NP)/(S[adj]\NP)	0.000006	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005
+T	2	not	(S\NP)\(S\NP)	0.999928	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000013	(S[adj]\NP)/(S[adj]\NP)	0.000011	NP/NP	0.000007	(S\NP)/(S\NP)	0.000006
+T	3	a	NP[nb]/N	0.999988	NP/NP	0.000002	(N/N)/N	0.000001	N/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	4	libertarian	N	0.999984	N/N	0.000009	NP\NP	0.000002	,	0.000001
+T	5	.	.	0.999999
+S	fnv1a64:048a23184c2184e1	Every hedgehog defends itself .
+T	0	Every	NP[nb]/N	0.999992	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	1	hedgehog	N	0.999966	N/N	0.000026	,	0.000001	N\N	0.000001	NP\NP	0.000001
+T	2	defends	(S[dcl]\NP)/NP	0.999938	((S[dcl]\NP)/PP)/NP	0.000011	(S[b]\NP)/NP	0.000011	S[dcl]\NP	0.000006	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004
+T	3	itself	NP	0.999985	N	0.000004	NP[expl]	0.000004	N/N	0.000002	S/S	0.000001
+T	4	.	.	0.999998
+S	fnv1a64:0618a4ac46f4001c	Polly is a dumpus or a tumpus or a numpus .
+T	0	Polly	N	0.999987	,	0.000002	NP	0.000002	N/N	0.000002	NP\NP	0.000001
+T	1	is	(S[dcl]\NP)/NP	0.999951	S[dcl]\NP	0.000011	((S[dcl]\NP)/PP)/NP	0.000005	(S\NP)/(S\NP)	0.000003	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000003
+T	2	a	NP[nb]/N	0.999992	N/N	0.000001	NP/NP	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	3	dumpus	N	0.999987	N/N	0.000006	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	4	or	conj	0.999989	(N/N)\(N/N)	0.000002	N/N	0.000001
+T	5	a	NP[nb]/N	0.999993	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	6	tumpus	N	0.999988	N/N	0.000006	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	7	or	conj	0.999990	(N/N)\(N/N)	0.000002	N/N	0.000001
+T	8	a	NP[nb]/N	0.999993	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	9	numpus	N	0.999986	N/N	0.000007	,	0.000002	(S\NP)\(S\NP)	0.000001	N\N	0.000001
+T	10	.	.	0.999998	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:064e54c5410392fa	Everything that is a vumpus and a shumpus and a numpus is a zumpus and a yumpus and a wumpus .
+T	0	Everything	NP	0.999981	NP[expl]	0.000005	N	0.000005	N/N	0.000002	S/S	0.000001
+T	1	that	(NP\NP)/(S[dcl]\NP)	0.999899	(NP\NP)/(S[b]\NP)	0.000017	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000016	NP\NP	0.000010	(S\S)/(S[dcl]\NP)	0.000006
+T	2	is	(S[dcl]\NP)/NP	0.999945	((S[dcl]\NP)/PP)/NP	0.000012	(S[b]\NP)/NP	0.000007	S[dcl]\NP	0.000006	(S\NP)/(S\NP)	0.000003
+T	3	a	NP[nb]/N	0.999991	N/N	0.000001	NP/NP	0.000001	NP	0.000001	(N/N)/N	0.000001
+T	4	vumpus	N	0.999970	N/N	0.000020	,	0.000002	(S\NP)\(S\NP)	0.000001	N\N	0.000001
+T	5	and	conj	0.999988	(N/N)\(N/N)	0.000003	NP	0.000001	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	6	a	NP[nb]/N	0.999990	N/N	0.000002	NP	0.000001	(N/N)/N	0.000001	NP/NP	0.000001
+T	7	shumpus	N	0.999983	N/N	0.000010	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	8	and	conj	0.999989	(N/N)\(N/N)	0.000002	NP	0.000001	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001	N/N	0.000001
+T	9	a	NP[nb]/N	0.999990	NP	0.000002	N/N	0.000001	(N/N)/N	0.000001	(PP\PP)/N	0.000001
+T	10	numpus	N	0.999985	N/N	0.000008	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	11	is	(S[dcl]\NP)/NP	0.999947	((S[dcl]\NP)/PP)/NP	0.000008	S[dcl]\NP	0.000008	(S\NP)/(S\NP)	0.000004	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000003
+T	12	a	NP[nb]/N	0.999990	NP	0.000002	N/N	0.000002	NP/NP	0.000001	(N/N)/N	0.000001
+T	13	zumpus	N	0.999983	N/N	0.000009	,	0.000002	(S\NP)\(S\NP)	0.000001	NP\NP	0.000001
+T	14	and	conj	0.999989	(N/N)\(N/N)	0.000003	N/N	0.000001	NP	0.000001
+T	15	a	NP[nb]/N	0.999989	NP	0.000002	N/N	0.000001	NP/NP	0.000001	(N/N)/N	0.000001
+T	16	yumpus	N	0.999980	N/N	0.000012	,	0.000002	(S\NP)\(S\NP)	0.000001	NP\NP	0.000001
+T	17	and	conj	0.999987	(N/N)\(N/N)	0.000003	NP	0.000001	N/N	0.000001
+T	18	a	NP[nb]/N	0.999988	NP	0.000002	N/N	0.000001	NP/NP	0.000001	(N/N)/N	0.000001
+T	19	wumpus	N	0.999982	N/N	0.000010	,	0.000002	(S\NP)\(S\NP)	0.000001	N\N	0.000001
+T	20	.	.	0.999996	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:069325d7ce67d67a	Everything that is a vumpus or a zumpus or a grimpus is a gorpus and a jompus and a tumpus .
+T	0	Everything	NP	0.999982	NP[expl]	0.000005	N	0.000004	N/N	0.000002	S/S	0.000001
+T	1	that	(NP\NP)/(S[dcl]\NP)	0.999922	(NP\NP)/(S[b]\NP)	0.000014	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000013	NP\NP	0.000007	(S\S)/(S[dcl]\NP)	0.000005
+T	2	is	(S[dcl]\NP)/NP	0.999952	((S[dcl]\NP)/PP)/NP	0.000009	(S[b]\NP)/NP	0.000007	S[dcl]\NP	0.000006	(S\NP)/(S\NP)	0.000003
+T	3	a	NP[nb]/N	0.999991	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	4	vumpus	N	0.999983	N/N	0.000010	,	0.000002	(S\NP)\(S\NP)	0.000001	N\N	0.000001
+T	5	or	conj	0.999988	(N/N)\(N/N)	0.000003	(NP\NP)/(NP\NP)	0.000001	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	6	a	NP[nb]/N	0.999991	N/N	0.000002	(N/N)/N	0.000001	NP/NP	0.000001	NP	0.000001
+T	7	zumpus	N	0.999989	N/N	0.000005	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	8	or	conj	0.999990	(N/N)\(N/N)	0.000002	(NP\NP)/(NP\NP)	0.000001	N/N	0.000001	NP	0.000001
+T	9	a	NP[nb]/N	0.999991	N/N	0.000001	(N/N)/N	0.000001	NP	0.000001	NP/NP	0.000001
+T	10	grimpus	N	0.999991	N/N	0.000003	,	0.000001	NP\NP	0.000001
+T	11	is	(S[dcl]\NP)/NP	0.999940	S[dcl]\NP	0.000011	((S[dcl]\NP)/PP)/NP	0.000007	(S\NP)/(S\NP)	0.000006	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004
+T	12	a	NP[nb]/N	0.999991	NP	0.000001	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001
+T	13	gorpus	N	0.999981	N/N	0.000011	,	0.000002	(S\NP)\(S\NP)	0.000001	NP\NP	0.000001
+T	14	and	conj	0.999989	(N/N)\(N/N)	0.000003	N/N	0.000001	NP	0.000001
+T	15	a	NP[nb]/N	0.999990	NP/NP	0.000002	NP	0.000001	N/N	0.000001	(N/N)/N	0.000001
+T	16	jompus	N	0.999987	N/N	0.000006	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	17	and	conj	0.999987	(N/N)\(N/N)	0.000004	N/N	0.000001	NP	0.000001
+T	18	a	NP[nb]/N	0.999990	NP	0.000001	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001
+T	19	tumpus	N	0.999987	N/N	0.000006	,	0.000002	(S\NP)\(S\NP)	0.000001	NP\NP	0.000001
+T	20	.	.	0.999996	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:06da79a38275318e	If Kenji is either talented or dedicated ( but not both ) , then he is successful .
+T	0	If	(S/S)/S[dcl]	0.999726	(S/S)/(S[dcl]\NP)	0.000116	((S/S)/(S[b]\NP))/NP	0.000049	((S/S)/(S[pt]\NP))/NP	0.000024	S/S	0.000009
+T	1	Kenji	N	0.999966	NP\NP	0.000013	N/N	0.000005	,	0.000003	NP	0.000003
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999902	S[dcl]\NP	0.000021	(S[dcl]\NP)/NP	0.000014	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000013	(S[dcl]\NP)/(S[pss]\NP)	0.000012
+T	3	either	(S[adj]\NP)/(S[adj]\NP)	0.999903	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000025	(S\NP)\(S\NP)	0.000008	(S[adj]\NP)/PP	0.000007	(S\NP)/(S\NP)	0.000005
+T	4	talented	S[adj]\NP	0.999894	(S[adj]\NP)/PP	0.000022	N	0.000017	(S[adj]\NP)/(S[adj]\NP)	0.000010	N/N	0.000007
+T	5	or	conj	0.999981	(N/N)\(N/N)	0.000006	NP	0.000002	N/N	0.000002	(PP\PP)/(PP\PP)	0.000001
+T	6	dedicated	S[adj]\NP	0.999922	(S[adj]\NP)/PP	0.000013	N	0.000008	S[pss]\NP	0.000007	(S[adj]\NP)/(S[to]\NP)	0.000005
+T	7	(	LRB	0.929540	((S[adj]\NP)\(S[adj]\NP))/NP	0.016375	(((S\NP)\(S\NP))\((S\NP)\(S\NP)))/NP	0.006702	(S/S)/S[dcl]	0.004584	((S\NP)\(S\NP))/S	0.004357
+T	8	but	conj	0.998715	((S[adj]\NP)\(S[adj]\NP))/((S[adj]\NP)\(S[adj]\NP))	0.000091	S/S	0.000086	conj\conj	0.000083	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000081
+T	9	not	NP/NP	0.936666	conj\conj	0.041003	S[frg]/NP	0.007880	S/S	0.003223	PP/NP	0.001936
+T	10	both	S[adj]\NP	0.801635	NP	0.157491	N	0.021465	S/S	0.003228	S	0.002302
+T	11	)	RRB	0.999974	:	0.000004	LRB	0.000003	N/N	0.000002	((S\NP)\(S\NP))/NP	0.000001
+T	12	,	,	0.999999
+T	13	then	S/S	0.999954	(S/S)\(S/S)	0.000005	S	0.000004	N	0.000004	NP/NP	0.000003
+T	14	he	NP	0.999950	N	0.000021	N/N	0.000014	S/S	0.000003	NP[expl]	0.000002
+T	15	is	(S[dcl]\NP)/(S[adj]\NP)	0.999904	(S[dcl]\NP)/(S[pss]\NP)	0.000019	S[dcl]\NP	0.000019	(S[dcl]\NP)/NP	0.000012	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000009
+T	16	successful	S[adj]\NP	0.999904	(S[adj]\NP)/PP	0.000012	S[pss]\NP	0.000012	N	0.000012	(S[adj]\NP)/(S[to]\NP)	0.000006
+T	17	.	.	0.999991	S	0.000003	:	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:07237b696a6a0148	If Nora is tall or quiet , then Nora is either red or young .
+T	0	If	(S/S)/S[dcl]	0.999763	(S/S)/(S[dcl]\NP)	0.000106	((S/S)/(S[b]\NP))/NP	0.000032	((S/S)/(S[pt]\NP))/NP	0.000028	((S/S)\(S/S))/S[dcl]	0.000009
+T	1	Nora	N	0.999983	NP\NP	0.000005	N/N	0.000004	,	0.000001	N\N	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999824	S[dcl]\NP	0.000037	(S[dcl]\NP)/NP	0.000029	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000027	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000011
+T	3	tall	S[adj]\NP	0.999910	N	0.000016	(S[adj]\NP)/PP	0.000012	(S[adj]\NP)/(S[adj]\NP)	0.000008	(S\NP)\(S\NP)	0.000006
+T	4	or	conj	0.999983	(N/N)\(N/N)	0.000005	NP	0.000002	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	5	quiet	S[adj]\NP	0.999894	N	0.000021	(S[adj]\NP)/PP	0.000015	(S[adj]\NP)/(S[adj]\NP)	0.000009	(S\NP)\(S\NP)	0.000008
+T	6	,	,	0.999999
+T	7	then	S/S	0.999947	(S/S)\(S/S)	0.000007	S	0.000004	NP/NP	0.000004	N	0.000004
+T	8	Nora	N	0.999983	N/N	0.000005	NP\NP	0.000005	,	0.000001	NP	0.000001
+T	9	is	(S[dcl]\NP)/(S[adj]\NP)	0.999882	(S[dcl]\NP)/NP	0.000029	S[dcl]\NP	0.000021	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000013	(S[dcl]\NP)/(S[pss]\NP)	0.000010
+T	10	either	(S[adj]\NP)/(S[adj]\NP)	0.999799	(S\NP)\(S\NP)	0.000051	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000022	(S\NP)/(S\NP)	0.000018	(S[adj]\NP)/PP	0.000010
+T	11	red	S[adj]\NP	0.999894	(S[adj]\NP)/PP	0.000021	N	0.000010	(S[adj]\NP)/(S[adj]\NP)	0.000010	S[pss]\NP	0.000009
+T	12	or	conj	0.999979	(N/N)\(N/N)	0.000006	NP	0.000002	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	13	young	S[adj]\NP	0.999897	(S[adj]\NP)/PP	0.000017	S[pss]\NP	0.000009	(S[adj]\NP)/(S[adj]\NP)	0.000009	N	0.000008
+T	14	.	.	0.999996	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:074920d82bc62424	Everyone who is persistent is determined .
+T	0	Everyone	NP	0.999986	N	0.000003	NP[expl]	0.000003	N/N	0.000001	S/S	0.000001
+T	1	who	(NP\NP)/(S[dcl]\NP)	0.999941	((NP\NP)\(NP\NP))/(S[dcl]\NP)	0.000011	(NP\NP)/(S[b]\NP)	0.000011	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000009	(S\S)/(S[dcl]\NP)	0.000004
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999900	(S[dcl]\NP)/(S[pss]\NP)	0.000018	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000017	S[dcl]\NP	0.000014	(S[dcl]\NP)/NP	0.000011
+T	3	persistent	S[adj]\NP	0.999145	S[pss]\NP	0.000675	(S[adj]\NP)/PP	0.000029	N	0.000028	S[pt]\NP	0.000018
+T	4	is	(S[dcl]\NP)/(S[pss]\NP)	0.999361	(S[dcl]\NP)/(S[adj]\NP)	0.000582	(S[pss]\NP)/(S[pss]\NP)	0.000016	(S[dcl]\NP)/(S[pt]\NP)	0.000009	(S[dcl]\NP[expl])/(S[pss]\NP)	0.000005
+T	5	determined	S[pss]\NP	0.998077	S[adj]\NP	0.001375	S[pt]\NP	0.000182	S[dcl]\NP	0.000085	(S[pss]\NP)/PP	0.000045
+T	6	.	.	0.999989	S	0.000003	:	0.000001	(NP[nb]/N)\NP	0.000001	N	0.000001
+S	fnv1a64:0a555cbd2d71c656	Raul does not give up .
+T	0	Raul	N	0.999821	N/N	0.000159	NP\NP	0.000007	N\N	0.000002	,	0.000001
+T	1	does	(S[dcl]\NP)/(S[b]\NP)	0.999927	((S[dcl]\NP)\NP)/(S[b]\NP)	0.000046	S[dcl]\NP	0.000004	(S[b]\NP)/(S[b]\NP)	0.000004	(S[dcl]\NP)/NP	0.000003
+T	2	not	(S\NP)\(S\NP)	0.999938	(S[adj]\NP)/(S[adj]\NP)	0.000011	(S\NP)/(S\NP)	0.000009	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000008	S\S	0.000006
+T	3	give	S[b]\NP	0.999666	(S[b]\NP)/S[qem]	0.000136	(S[b]\NP)/PP	0.000068	(S[b]\NP)/(S[adj]\NP)	0.000028	S[dcl]\NP	0.000027
+T	4	up	(S\NP)\(S\NP)	0.999956	N	0.000008	(S\NP)/(S\NP)	0.000005	S\S	0.000004	((S\NP)\(S\NP))\((S\NP)\(S\NP))	0.000004
+T	5	.	.	0.999997	S	0.000001
+S	fnv1a64:0acc3ecabfcda491	Everyone is quiet .
+T	0	Everyone	NP	0.999984	N	0.000004	NP[expl]	0.000004	N/N	0.000002	S/S	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999838	S[dcl]\NP	0.000034	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000025	(S[dcl]\NP)/NP	0.000024	(S[dcl]\NP)/(S[pss]\NP)	0.000015
+T	2	quiet	S[adj]\NP	0.999769	N	0.000122	(S[adj]\NP)/PP	0.000028	(S\NP)\(S\NP)	0.000012	N/N	0.000006
+T	3	.	.	0.999991	S	0.000002	(NP[nb]/N)\NP	0.000001	N	0.000001	:	0.000001
+S	fnv1a64:0b3fce41f928f3a2	For every human , they are either born or unborn , but not both .
+T	0	For	(S/S)/NP	0.999913	((S/S)\(S/S))/NP	0.000011	PP/NP	0.000008	(NP\NP)/NP	0.000005	(N/N)/NP	0.000005
+T	1	every	NP[nb]/N	0.999983	N/N	0.000004	NP/NP	0.000003	(N/N)/N	0.000002	NP	0.000001
+T	2	human	N	0.999947	N/N	0.000039	NP\NP	0.000004	,	0.000002	N\N	0.000001
+T	3	,	,	0.999999
+T	4	they	NP	0.999979	N	0.000006	NP[expl]	0.000004	N/N	0.000002	S/S	0.000001
+T	5	are	(S[dcl]\NP)/(S[pss]\NP)	0.999328	(S[dcl]\NP)/(S[adj]\NP)	0.000451	(S[pss]\NP)/(S[pss]\NP)	0.000150	(S[pt]\NP)/(S[pss]\NP)	0.000017	(S[dcl]\NP[expl])/(S[pss]\NP)	0.000009
+T	6	either	(S\NP)/(S\NP)	0.623802	(S[adj]\NP)/(S[adj]\NP)	0.331898	(S\NP)\(S\NP)	0.040515	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.001062	S[adj]\NP	0.000352
+T	7	born	S[adj]\NP	0.835444	S[pss]\NP	0.159774	(S[adj]\NP)/NP	0.001710	S[pt]\NP	0.000482	(S[pss]\NP)/PP	0.000296
+T	8	or	conj	0.999990	(N/N)\(N/N)	0.000002	NP	0.000001	(PP\PP)/(PP\PP)	0.000001	N/N	0.000001
+T	9	unborn	S[adj]\NP	0.974561	S[pss]\NP	0.022872	(S[adj]\NP)/NP	0.001134	S[pt]\NP	0.000163	(S[pss]\NP)/PP	0.000109
+T	10	,	,	1.000000
+T	11	but	conj	0.999171	((S\NP)\(S\NP))/NP	0.000436	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000042	conj/conj	0.000035	(NP\NP)/(NP\NP)	0.000027
+T	12	not	NP/NP	0.897417	conj\conj	0.028271	PP/NP	0.019825	S[frg]/NP	0.018044	(S[adj]\NP)/NP	0.005947
+T	13	both	NP	0.872773	S[adj]\NP	0.071352	N	0.021185	S	0.005871	S[frg]	0.003615
+T	14	.	.	0.999997	S	0.000001
+S	fnv1a64:0cb27679044c9dfd	Each yumpus is aggressive .
+T	0	Each	NP[nb]/N	0.999993	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	1	yumpus	N	0.999984	N/N	0.000008	NP\NP	0.000001	,	0.000001	N\N	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999907	S[dcl]\NP	0.000016	(S[dcl]\NP)/(S[pss]\NP)	0.000016	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000013	(S[dcl]\NP)/NP	0.000009
+T	3	aggressive	S[adj]\NP	0.999924	N	0.000015	(S[adj]\NP)/PP	0.000011	S[pss]\NP	0.000006	N/N	0.000005
+T	4	.	.	0.999998
+S	fnv1a64:0f9983c861df67f9	If someone chases Mira then they chase Nora .
+T	0	If	(S/S)/S[dcl]	0.999800	((S/S)/(S[b]\NP))/NP	0.000060	(S/S)/(S[dcl]\NP)	0.000056	((S/S)/(S[pt]\NP))/NP	0.000023	((S/S)\(S/S))/S[dcl]	0.000009
+T	1	someone	NP	0.999981	N	0.000005	NP[expl]	0.000002	S/S	0.000002	N\N	0.000002
+T	2	chases	(S[dcl]\NP)/NP	0.999948	S[dcl]\NP	0.000007	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005	(S[b]\NP)/NP	0.000005	(S\NP)/(S\NP)	0.000004
+T	3	Mira	N	0.999423	NP	0.000407	N/N	0.000045	NP\NP	0.000021	(S\NP)\(S\NP)	0.000015
+T	4	then	S/S	0.999935	S\S	0.000006	(S/S)\(S/S)	0.000006	N	0.000005	S	0.000005
+T	5	they	NP	0.999984	N	0.000004	N/N	0.000003	NP[expl]	0.000002	N\N	0.000001
+T	6	chase	(S[dcl]\NP)/NP	0.999945	(S[b]\NP)/NP	0.000011	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005	S[dcl]\NP	0.000004	((S[dcl]\NP)/PP)/NP	0.000004
+T	7	Nora	N	0.999930	NP	0.000020	NP\NP	0.000018	N/N	0.000007	(S\NP)\(S\NP)	0.000004
+T	8	.	.	0.999994	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:0fe5c114ae668908	Every rompus is a grimpus and a gorpus .
+T	0	Every	NP[nb]/N	0.999986	N/N	0.000003	NP/NP	0.000002	NP	0.000001	(N/N)/N	0.000001
+T	1	rompus	N	0.999976	N/N	0.000015	,	0.000002	N\N	0.000001	NP\NP	0.000001
+T	2	is	(S[dcl]\NP)/NP	0.999951	S[dcl]\NP	0.000007	((S[dcl]\NP)/PP)/NP	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004	(S\NP)/(S\NP)	0.000003
+T	3	a	NP[nb]/N	0.999993	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	4	grimpus	N	0.999985	N/N	0.000008	,	0.000002	N\N	0.000001	NP\NP	0.000001
+T	5	and	conj	0.999990	(N/N)\(N/N)	0.000003	NP	0.000001
+T	6	a	NP[nb]/N	0.999992	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	7	gorpus	N	0.999983	N/N	0.000010	,	0.000002	(S\NP)\(S\NP)	0.000001	N\N	0.000001
+T	8	.	.	0.999999
+S	fnv1a64:10c2926505e35e39	Ayla does not receive an award .
+T	0	Ayla	N	0.999985	N/N	0.000009	,	0.000001	NP\NP	0.000001	N\N	0.000001
+T	1	does	(S[dcl]\NP)/(S[b]\NP)	0.999958	((S[dcl]\NP)\NP)/(S[b]\NP)	0.000022	S[dcl]\NP	0.000006	(S[dcl]\NP)/NP	0.000003	(S[dcl]\NP)/(S[dcl]\NP)	0.000002
+T	2	not	(S\NP)\(S\NP)	0.999948	(S\NP)/(S\NP)	0.000007	(S[adj]\NP)/(S[adj]\NP)	0.000007	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000006	S\S	0.000006
+T	3	receive	(S[b]\NP)/NP	0.999926	((S[b]\NP)/PP)/NP	0.000018	((S[b]\NP)/(S[to]\NP))/NP	0.000013	((S[b]\NP)/NP)/NP	0.000007	((S[b]\NP)/S[qem])/NP	0.000007
+T	4	an	NP[nb]/N	0.999990	N/N	0.000001	NP	0.000001	NP/NP	0.000001	(N/N)/N	0.000001
+T	5	award	N	0.999984	N/N	0.000008	,	0.000001	N\N	0.000001	NP	0.000001
+T	6	.	.	0.999998	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:1273c33a0e8a6e1a	Georgina is either creative or uninspired , but not both .
+T	0	Georgina	N	0.999665	NP\NP	0.000274	NP	0.000016	N/N	0.000013	N\N	0.000006
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999900	S[dcl]\NP	0.000019	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000018	(S[dcl]\NP)/(S[pss]\NP)	0.000016	(S[dcl]\NP)/NP	0.000010
+T	2	either	(S[adj]\NP)/(S[adj]\NP)	0.999868	(S\NP)\(S\NP)	0.000023	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000018	(S[adj]\NP)/PP	0.000011	(S\NP)/(S\NP)	0.000010
+T	3	creative	S[adj]\NP	0.999918	(S[adj]\NP)/PP	0.000015	N	0.000010	S[pss]\NP	0.000007	(S[adj]\NP)/(S[to]\NP)	0.000006
+T	4	or	conj	0.999981	(N/N)\(N/N)	0.000004	NP	0.000002	(PP\PP)/(PP\PP)	0.000001	N/N	0.000001
+T	5	uninspired	S[adj]\NP	0.999916	(S[adj]\NP)/PP	0.000014	N	0.000010	S[pss]\NP	0.000008	(S[adj]\NP)/(S[to]\NP)	0.000006
+T	6	,	,	0.999999
+T	7	but	conj	0.999629	((S\NP)\(S\NP))/NP	0.000063	N/N	0.000029	(NP\NP)/(NP\NP)	0.000026	(N/N)\(N/N)	0.000026
+T	8	not	NP/NP	0.897909	conj\conj	0.058044	S[frg]/NP	0.017447	PP/NP	0.007745	S/S	0.003535
+T	9	both	S[adj]\NP	0.651112	NP	0.204748	N	0.100417	S	0.009239	PP	0.005658
+T	10	.	.	0.999997	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:1643b9b818e1284e	If Gary is green then Gary is not blue .
+T	0	If	(S/S)/S[dcl]	0.999741	(S/S)/(S[dcl]\NP)	0.000127	((S/S)/(S[b]\NP))/NP	0.000029	((S/S)/(S[pt]\NP))/NP	0.000025	((S/S)\(S/S))/S[dcl]	0.000011
+T	1	Gary	N	0.999925	N/N	0.000041	NP\NP	0.000016	NP	0.000003	S[adj]\NP	0.000002
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999762	(S[dcl]\NP)/NP	0.000078	S[dcl]\NP	0.000045	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000028	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000015
+T	3	green	S[adj]\NP	0.999876	N	0.000045	(S[adj]\NP)/PP	0.000011	S[pss]\NP	0.000010	(S\NP)\(S\NP)	0.000006
+T	4	then	S/S	0.999931	(S/S)\(S/S)	0.000007	S	0.000006	N	0.000005	NP/NP	0.000004
+T	5	Gary	N	0.999949	N/N	0.000029	NP\NP	0.000012	NP	0.000001	N\N	0.000001
+T	6	is	(S[dcl]\NP)/(S[adj]\NP)	0.996494	(S[dcl]\NP)/NP	0.003033	S[dcl]\NP	0.000142	(S[dcl]\NP)/(S[pss]\NP)	0.000055	(S[dcl]\NP)/PP	0.000042
+T	7	not	(S\NP)\(S\NP)	0.999813	(S[adj]\NP)/(S[adj]\NP)	0.000103	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000015	(S\NP)/(S\NP)	0.000012	S\S	0.000012
+T	8	blue	S[adj]\NP	0.999119	N	0.000566	S[pss]\NP	0.000046	(S[adj]\NP)/PP	0.000039	PP	0.000018
+T	9	.	.	0.999990	S	0.000003	(NP[nb]/N)\NP	0.000001	N	0.000001	:	0.000001
+S	fnv1a64:17decf232eedf1e7	Everything that is a zumpus or a tumpus or a jompus is not a rompus .
+T	0	Everything	NP	0.999979	N	0.000006	NP[expl]	0.000004	N/N	0.000002	S/S	0.000002
+T	1	that	(NP\NP)/(S[dcl]\NP)	0.999934	(NP\NP)/(S[b]\NP)	0.000012	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000012	NP\NP	0.000005	((NP\NP)\(NP\NP))/(S[dcl]\NP)	0.000005
+T	2	is	(S[dcl]\NP)/NP	0.999952	((S[dcl]\NP)/PP)/NP	0.000010	(S[b]\NP)/NP	0.000010	S[dcl]\NP	0.000004	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000002
+T	3	a	NP[nb]/N	0.999990	N/N	0.000001	NP/NP	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	4	zumpus	N	0.999989	N/N	0.000005	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	5	or	conj	0.999988	(N/N)\(N/N)	0.000003	N/N	0.000001	(NP\NP)/(NP\NP)	0.000001	NP	0.000001
+T	6	a	NP[nb]/N	0.999990	N/N	0.000002	(N/N)/N	0.000001	NP/NP	0.000001	(PP\PP)/N	0.000001
+T	7	tumpus	N	0.999989	N/N	0.000005	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	8	or	conj	0.999990	(N/N)\(N/N)	0.000002	N/N	0.000001	NP	0.000001	(NP\NP)/(NP\NP)	0.000001
+T	9	a	NP[nb]/N	0.999990	N/N	0.000001	(N/N)/N	0.000001	NP	0.000001	NP/NP	0.000001
+T	10	jompus	N	0.999990	N/N	0.000003	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	11	is	(S[dcl]\NP)/NP	0.999942	((S[dcl]\NP)/PP)/NP	0.000017	S[dcl]\NP	0.000006	(S[b]\NP)/NP	0.000004	S[dcl]/NP	0.000003
+T	12	not	(S\NP)\(S\NP)	0.999934	(S[adj]\NP)/(S[adj]\NP)	0.000010	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000008	NP/NP	0.000007	(S\NP)/(S\NP)	0.000006
+T	13	a	NP[nb]/N	0.999990	N/N	0.000001	(N/N)/N	0.000001	NP	0.000001	NP/NP	0.000001
+T	14	rompus	N	0.999989	N/N	0.000004	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	15	.	.	0.999997	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:19647ab8b5b5c7f3	If an animal jumps , then Jane likes it .
+T	0	If	(S/S)/S[dcl]	0.999818	(S/S)/(S[dcl]\NP)	0.000057	((S/S)/(S[b]\NP))/NP	0.000041	((S/S)/(S[pt]\NP))/NP	0.000029	((S/S)\(S/S))/S[dcl]	0.000010
+T	1	an	NP[nb]/N	0.999993	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	2	animal	N	0.999965	N/N	0.000024	,	0.000002	NP\NP	0.000002	N\N	0.000001
+T	3	jumps	S[dcl]\NP	0.999855	S[b]\NP	0.000026	(S[dcl]\NP)/PP	0.000025	(S[dcl]\NP)/NP	0.000014	S\NP	0.000013
+T	4	,	,	0.999999
+T	5	then	S/S	0.999961	(S/S)\(S/S)	0.000005	S	0.000003	NP/NP	0.000003	S\S	0.000002
+T	6	Jane	N	0.999980	N/N	0.000006	,	0.000003	NP	0.000001	N\N	0.000001
+T	7	likes	(S[dcl]\NP)/NP	0.999949	(S[b]\NP)/NP	0.000014	((S[dcl]\NP)/PP)/NP	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000003	S[dcl]\NP	0.000003
+T	8	it	NP	0.999981	NP[expl]	0.000007	N	0.000003	N/N	0.000002
+T	9	.	.	0.999995	S	0.000002
+S	fnv1a64:1980e3234412bd80	Bodhi is not an environmentalist .
+T	0	Bodhi	N	0.999982	N/N	0.000010	,	0.000002	N\N	0.000001	(S\NP)\(S\NP)	0.000001
+T	1	is	(S[dcl]\NP)/NP	0.999927	((S[dcl]\NP)/PP)/NP	0.000024	(S[dcl]\NP)/(S[adj]\NP)	0.000006	S[dcl]\NP	0.000004	(S[b]\NP)/NP	0.000003
+T	2	not	(S\NP)\(S\NP)	0.999938	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000011	(S[adj]\NP)/(S[adj]\NP)	0.000010	(S\NP)/(S\NP)	0.000006	S[adj]\NP	0.000006
+T	3	an	NP[nb]/N	0.999990	(N/N)/N	0.000001	N/N	0.000001	NP/NP	0.000001	NP	0.000001
+T	4	environmentalist	N	0.999990	N/N	0.000004	,	0.000001	NP\NP	0.000001
+T	5	.	.	0.999998
+S	fnv1a64:1a9feec829158d13	If Cupcake is a wild snake or harmless , then she is not fierce .
+T	0	If	(S/S)/S[dcl]	0.999537	(S/S)/(S[dcl]\NP)	0.000227	((S/S)/(S[b]\NP))/NP	0.000059	((S/S)/(S[pt]\NP))/NP	0.000034	S/S	0.000021
+T	1	Cupcake	N	0.999951	N/N	0.000037	,	0.000002	N\N	0.000002	(S\NP)\(S\NP)	0.000001
+T	2	is	(S[dcl]\NP)/NP	0.999925	((S[dcl]\NP)/PP)/NP	0.000020	S[dcl]\NP	0.000011	(S[dcl]\NP)/(S[adj]\NP)	0.000005	(S[b]\NP)/NP	0.000005
+T	3	a	NP[nb]/N	0.999985	NP/NP	0.000003	(N/N)/N	0.000002	N/N	0.000001	((S[adj]\NP)/(S[adj]\NP))/N	0.000001
+T	4	wild	N/N	0.999977	N	0.000008	NP[nb]/N	0.000001	(N/N)/(N/N)	0.000001	(NP\NP)/(NP\NP)	0.000001
+T	5	snake	N	0.999914	N/N	0.000074	,	0.000001	NP\NP	0.000001	N\N	0.000001
+T	6	or	conj	0.999932	(N/N)\(N/N)	0.000014	NP	0.000011	(PP\PP)/(PP\PP)	0.000005	(NP\NP)/(NP\NP)	0.000005
+T	7	harmless	S[adj]\NP	0.999888	N	0.000021	(S[adj]\NP)/PP	0.000017	(S\NP)\(S\NP)	0.000007	(S[adj]\NP)/(S[adj]\NP)	0.000006
+T	8	,	,	0.999999
+T	9	then	S/S	0.999961	(S/S)\(S/S)	0.000005	S	0.000004	N	0.000003	NP/NP	0.000002
+T	10	she	NP	0.999970	N	0.000016	NP[expl]	0.000003	N/N	0.000002	N\N	0.000001
+T	11	is	(S[dcl]\NP)/(S[adj]\NP)	0.999900	S[dcl]\NP	0.000018	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000017	(S[dcl]\NP)/NP	0.000013	(S[dcl]\NP)/(S[pss]\NP)	0.000008
+T	12	not	(S\NP)\(S\NP)	0.661814	(S[adj]\NP)/(S[adj]\NP)	0.336685	((S\NP)\(S\NP))\((S\NP)\(S\NP))	0.000258	(S\NP)/(S\NP)	0.000187	S\S	0.000146
+T	13	fierce	S[adj]\NP	0.999907	N	0.000023	(S[adj]\NP)/PP	0.000012	S[pss]\NP	0.000007	N/N	0.000005
+T	14	.	.	0.999997	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:1ae35e72dd2a7080	Dr .
+T	0	Dr	N	0.948184	N/N	0.023240	NP	0.023181	N\N	0.001006	S[intj]	0.000612
+T	1	.	.	0.999875	(NP[nb]/N)\NP	0.000075	S	0.000017	N	0.000006	:	0.000004
+S	fnv1a64:1bd64d0e0707c950	KiKi barks and is a dog .
+T	0	KiKi	N	0.999942	N/N	0.000043	N\N	0.000003	(S\NP)\(S\NP)	0.000002	NP	0.000001
+T	1	barks	S[dcl]\NP	0.999780	(S[dcl]\NP)/PP	0.000066	S[b]\NP	0.000049	S[pt]\NP	0.000016	S\NP	0.000013
+T	2	and	conj	0.999985	NP	0.000002	(N/N)\(N/N)	0.000002	conj/conj	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	3	is	(S[dcl]\NP)/NP	0.999958	((S[dcl]\NP)/PP)/NP	0.000006	(S[b]\NP)/NP	0.000006	S[dcl]\NP	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000002
+T	4	a	NP[nb]/N	0.999991	NP/NP	0.000001	NP	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	5	dog	N	0.999985	N/N	0.000007	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	6	.	.	0.999998
+S	fnv1a64:1d8cfda1be0c1972	Wumpuses are red .
+T	0	Wumpuses	N	0.999910	N/N	0.000077	NP\NP	0.000004	,	0.000001	N\N	0.000001
+T	1	are	(S[dcl]\NP)/(S[adj]\NP)	0.999830	S[dcl]\NP	0.000036	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000029	(S[dcl]\NP)/NP	0.000021	(S[dcl]\NP)/(S[pss]\NP)	0.000016
+T	2	red	S[adj]\NP	0.999892	S[pss]\NP	0.000013	N	0.000012	(S[adj]\NP)/PP	0.000011	N/N	0.000007
+T	3	.	.	0.999998	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:1fc5ac647d32c8fd	If Eugene is curious , then he is patient .
+T	0	If	(S/S)/S[dcl]	0.999584	(S/S)/(S[dcl]\NP)	0.000201	((S/S)/(S[b]\NP))/NP	0.000054	((S/S)/(S[pt]\NP))/NP	0.000029	S/S	0.000021
+T	1	Eugene	N	0.999723	N/N	0.000228	NP	0.000020	NP\NP	0.000005	,	0.000005
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999874	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000020	S[dcl]\NP	0.000019	(S[dcl]\NP)/(S[pss]\NP)	0.000015	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000014
+T	3	curious	S[adj]\NP	0.999626	N	0.000269	(S[adj]\NP)/PP	0.000022	S[pss]\NP	0.000007	(S[adj]\NP)/(S[to]\NP)	0.000007
+T	4	,	,	1.000000
+T	5	then	S/S	0.999948	(S/S)\(S/S)	0.000007	S	0.000005	NP/NP	0.000003	S[frg]	0.000003
+T	6	he	NP	0.999987	N	0.000003	NP[expl]	0.000003	N/N	0.000002	S/S	0.000001
+T	7	is	(S[dcl]\NP)/(S[adj]\NP)	0.999811	(S[dcl]\NP)/NP	0.000073	S[dcl]\NP	0.000033	(S[dcl]\NP)/(S[pss]\NP)	0.000015	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000012
+T	8	patient	S[adj]\NP	0.999017	N	0.000829	(S[adj]\NP)/PP	0.000031	(S\NP)\(S\NP)	0.000010	(S[adj]\NP)/(S[to]\NP)	0.000009
+T	9	.	.	0.999994	S	0.000001	(NP[nb]/N)\NP	0.000001	:	0.000001
+S	fnv1a64:215afcfff2f99833	Everyone who is quiet is tall .
+T	0	Everyone	NP	0.999987	NP[expl]	0.000003	N	0.000003	N/N	0.000001	S/S	0.000001
+T	1	who	(NP\NP)/(S[dcl]\NP)	0.999945	((NP\NP)\(NP\NP))/(S[dcl]\NP)	0.000014	(NP\NP)/(S[b]\NP)	0.000013	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000008	(S\S)/(S[dcl]\NP)	0.000003
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999714	(S[dcl]\NP)/NP	0.000102	S[dcl]\NP	0.000066	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000027	(S[dcl]\NP)/(S[pss]\NP)	0.000012
+T	3	quiet	S[adj]\NP	0.999664	N	0.000235	(S[adj]\NP)/PP	0.000013	N/N	0.000009	(S\NP)\(S\NP)	0.000006
+T	4	is	(S[dcl]\NP)/(S[adj]\NP)	0.999827	(S[dcl]\NP)/NP	0.000050	S[dcl]\NP	0.000031	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000019	(S[dcl]\NP)/(S[pss]\NP)	0.000015
+T	5	tall	S[adj]\NP	0.999746	N	0.000140	(S[adj]\NP)/PP	0.000009	(S[adj]\NP)\(S[adj]\NP)	0.000009	S[pss]\NP	0.000008
+T	6	.	.	0.999992	S	0.000002	(NP[nb]/N)\NP	0.000001	N	0.000001	:	0.000001
+S	fnv1a64:22256dd65cf3695d	If something is rough and young then it is green .
+T	0	If	(S/S)/S[dcl]	0.999813	(S/S)/(S[dcl]\NP)	0.000065	((S/S)/(S[b]\NP))/NP	0.000042	((S/S)/(S[pt]\NP))/NP	0.000027	((S/S)\(S/S))/S[dcl]	0.000008
+T	1	something	NP	0.999975	NP[expl]	0.000008	N	0.000003	N/N	0.000003	S/S	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999838	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000054	S[dcl]\NP	0.000018	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000013	(S[dcl]\NP)/(S[pss]\NP)	0.000012
+T	3	rough	S[adj]\NP	0.999919	N	0.000011	(S\NP)\(S\NP)	0.000008	(S[adj]\NP)/PP	0.000006	N/N	0.000005
+T	4	and	conj	0.999969	(N/N)\(N/N)	0.000011	NP	0.000003	N/N	0.000002	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001
+T	5	young	S[adj]\NP	0.999924	N	0.000011	(S\NP)\(S\NP)	0.000006	S[pss]\NP	0.000006	(S[adj]\NP)/(S[to]\NP)	0.000005
+T	6	then	S/S	0.999925	S\S	0.000007	S	0.000006	N	0.000006	(S/S)\(S/S)	0.000006
+T	7	it	NP	0.999976	NP[expl]	0.000012	N/N	0.000002	N	0.000002	(S[dcl]\NP)/NP	0.000001
+T	8	is	(S[dcl]\NP)/(S[adj]\NP)	0.999893	S[dcl]\NP	0.000021	(S[dcl]\NP)/(S[pss]\NP)	0.000016	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000015	(S[dcl]\NP)/NP	0.000015
+T	9	green	S[adj]\NP	0.999909	N	0.000015	S[pss]\NP	0.000010	(S\NP)\(S\NP)	0.000005	(S[adj]\NP)/(S[to]\NP)	0.000005
+T	10	.	.	0.999986	S	0.000005	:	0.000001	(NP[nb]/N)\NP	0.000001	N	0.000001
+S	fnv1a64:222db1646205c70c	Cold people are furry .
+T	0	Cold	N/N	0.999976	N	0.000013	NP[nb]/N	0.000001	NP/NP	0.000001	(N/N)\(N/N)	0.000001
+T	1	people	N	0.999986	N/N	0.000007	NP\NP	0.000002	,	0.000001	N\N	0.000001
+T	2	are	(S[dcl]\NP)/(S[adj]\NP)	0.999849	S[dcl]\NP	0.000027	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000027	(S[dcl]\NP)/NP	0.000025	(S[dcl]\NP)/(S[pss]\NP)	0.000010
+T	3	furry	S[adj]\NP	0.999914	N	0.000020	(S[adj]\NP)/PP	0.000010	S[pss]\NP	0.000007	N/N	0.000005
+T	4	.	.	0.999994	(NP[nb]/N)\NP	0.000001	S	0.000001	N	0.000001
+S	fnv1a64:23eceaa225861790	All thriving frogs are resilient .
+T	0	All	NP[nb]/N	0.999981	NP/NP	0.000009	N/N	0.000002	NP	0.000001	(N/N)/N	0.000001
+T	1	thriving	N/N	0.999899	N	0.000033	NP/NP	0.000018	(N/N)/(N/N)	0.000006	NP\NP	0.000006
+T	2	frogs	N	0.999977	N/N	0.000011	,	0.000002	NP\NP	0.000002	(S\NP)\(S\NP)	0.000001
+T	3	are	(S[dcl]\NP)/(S[adj]\NP)	0.999899	S[dcl]\NP	0.000024	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000015	(S[dcl]\NP)/(S[pss]\NP)	0.000013	(S[dcl]\NP)/PP	0.000007
+T	4	resilient	S[adj]\NP	0.999856	(S[adj]\NP)/(S[to]\NP)	0.000019	(S[adj]\NP)/PP	0.000012	S[pss]\NP	0.000012	(S[adj]\NP)/NP	0.000011
+T	5	.	.	0.999998
+S	fnv1a64:24c7cff872eb7337	Nora is not a dancer .
+T	0	Nora	N	0.999980	N/N	0.000006	NP\NP	0.000003	NP	0.000002	,	0.000002
+T	1	is	(S[dcl]\NP)/NP	0.999932	((S[dcl]\NP)/PP)/NP	0.000030	S[dcl]\NP	0.000004	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000003	(S[dcl]\NP)/(S[adj]\NP)	0.000003
+T	2	not	(S\NP)\(S\NP)	0.999933	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000012	(S[adj]\NP)/(S[adj]\NP)	0.000009	(S\NP)/(S\NP)	0.000006	S[adj]\NP	0.000006
+T	3	a	NP[nb]/N	0.999992	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	4	dancer	N	0.999989	N/N	0.000004	,	0.000002	N\N	0.000001	(S\NP)\(S\NP)	0.000001
+T	5	.	.	0.999997	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:254008700bf82fe4	Avah has a degree .
+T	0	Avah	N	0.999974	N/N	0.000017	,	0.000002	NP	0.000001	NP\NP	0.000001
+T	1	has	(S[dcl]\NP)/NP	0.999934	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000008	S[dcl]\NP	0.000007	((S[dcl]\NP)/(S[adj]\NP))/NP	0.000005	((S[dcl]\NP)/PP)/NP	0.000005
+T	2	a	NP[nb]/N	0.999992	NP/NP	0.000001	(N/N)/N	0.000001	NP	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	3	degree	N	0.999987	N/N	0.000006	,	0.000002	NP\NP	0.000001
+T	4	.	.	0.999996	(NP[nb]/N)\NP	0.000002	S	0.000001
+S	fnv1a64:25b68abdc4363a32	Alex is a brimpus , Alex is a dumpus , and Alex is not a lempus .
+T	0	Alex	N	0.999404	N/N	0.000406	NP	0.000090	NP\NP	0.000029	N\N	0.000019
+T	1	is	(S[dcl]\NP)/NP	0.999937	S[dcl]\NP	0.000008	((S[dcl]\NP)/PP)/NP	0.000006	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000006	(S\NP)/(S\NP)	0.000004
+T	2	a	NP[nb]/N	0.999987	N/N	0.000002	NP/NP	0.000002	NP	0.000001	(N/N)/N	0.000001
+T	3	brimpus	N	0.999989	N/N	0.000005	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	4	,	,	0.999999
+T	5	Alex	N	0.999596	N/N	0.000274	NP	0.000048	NP\NP	0.000031	N\N	0.000011
+T	6	is	(S[dcl]\NP)/NP	0.999947	S[dcl]\NP	0.000009	((S[dcl]\NP)/PP)/NP	0.000006	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004	((S[dcl]\NP)/S[em])/NP	0.000003
+T	7	a	NP[nb]/N	0.999989	N/N	0.000002	NP/NP	0.000002	(N/N)/N	0.000001	NP	0.000001
+T	8	dumpus	N	0.999991	N/N	0.000003	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	9	,	,	1.000000
+T	10	and	conj	0.999977	(N/N)\(N/N)	0.000004	NP	0.000002	(PP\PP)/(PP\PP)	0.000002	N/N	0.000001
+T	11	Alex	N	0.999728	N/N	0.000191	NP	0.000024	NP\NP	0.000020	N\N	0.000007
+T	12	is	(S[dcl]\NP)/NP	0.999894	((S[dcl]\NP)/PP)/NP	0.000048	S[dcl]\NP	0.000009	(S[dcl]\NP)/(S[adj]\NP)	0.000004	((S[dcl]\NP)/S[em])/NP	0.000004
+T	13	not	(S\NP)\(S\NP)	0.999568	NP/NP	0.000247	(S[adj]\NP)/(S[adj]\NP)	0.000044	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000027	(S\NP)/(S\NP)	0.000016
+T	14	a	NP[nb]/N	0.999989	N/N	0.000002	(N/N)/N	0.000001	NP/NP	0.000001	NP	0.000001
+T	15	lempus	N	0.999987	N/N	0.000005	,	0.000002	(S\NP)\(S\NP)	0.000001	NP\NP	0.000001
+T	16	.	.	0.999997
+S	fnv1a64:27efa1451e6194f7	Every wumpus is an impus .
+T	0	Every	NP[nb]/N	0.999989	NP/NP	0.000002	N/N	0.000002	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	1	wumpus	N	0.999969	N/N	0.000022	,	0.000002	(S\NP)\(S\NP)	0.000001	N\N	0.000001
+T	2	is	(S[dcl]\NP)/NP	0.999954	S[dcl]\NP	0.000007	((S[dcl]\NP)/PP)/NP	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004	(S[b]\NP)/NP	0.000003
+T	3	an	NP[nb]/N	0.999993	NP/NP	0.000001	NP	0.000001	(N/N)/N	0.000001	(PP\PP)/N	0.000001
+T	4	impus	N	0.999991	N/N	0.000004	,	0.000001	NP\NP	0.000001
+T	5	.	.	0.999998
+S	fnv1a64:281105b9bdb34df0	If someone is blue and quiet then they are not cold .
+T	0	If	(S/S)/S[dcl]	0.999832	(S/S)/(S[dcl]\NP)	0.000063	((S/S)/(S[b]\NP))/NP	0.000032	((S/S)/(S[pt]\NP))/NP	0.000024	((S/S)\(S/S))/S[dcl]	0.000008
+T	1	someone	NP	0.999982	NP[expl]	0.000005	N	0.000004	N/N	0.000001	S/S	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999841	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000048	S[dcl]\NP	0.000021	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000015	(S[dcl]\NP)/NP	0.000014
+T	3	blue	S[adj]\NP	0.999900	N	0.000026	(S[adj]\NP)/PP	0.000016	(S\NP)\(S\NP)	0.000008	(S[adj]\NP)/(S[adj]\NP)	0.000005
+T	4	and	conj	0.999976	(N/N)\(N/N)	0.000008	NP	0.000002	N/N	0.000002	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001
+T	5	quiet	S[adj]\NP	0.999873	N	0.000048	(S[adj]\NP)/PP	0.000015	S[pss]\NP	0.000006	(S\NP)\(S\NP)	0.000006
+T	6	then	S/S	0.999927	(S/S)\(S/S)	0.000007	S\S	0.000007	(S\NP)\(S\NP)	0.000006	S	0.000005
+T	7	they	NP	0.999985	NP[expl]	0.000005	N	0.000002	N/N	0.000002	(S[dcl]\NP)/NP	0.000001
+T	8	are	(S[dcl]\NP)/(S[adj]\NP)	0.999851	S[dcl]\NP	0.000033	(S[dcl]\NP)/NP	0.000030	(S[dcl]\NP)/(S[pss]\NP)	0.000020	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000016
+T	9	not	(S\NP)\(S\NP)	0.999873	(S[adj]\NP)/(S[adj]\NP)	0.000060	S\S	0.000011	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000010	(S\NP)/(S\NP)	0.000007
+T	10	cold	S[adj]\NP	0.999754	N	0.000117	(S[adj]\NP)/PP	0.000019	S[pss]\NP	0.000018	(S[adj]\NP)/(S[to]\NP)	0.000008
+T	11	.	.	0.999993	S	0.000002	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:284749c768a79452	Colin eats Arthur .
+T	0	Colin	N	0.999611	N/N	0.000271	NP\NP	0.000079	N\N	0.000006	NP/NP	0.000003
+T	1	eats	(S[dcl]\NP)/NP	0.999892	S[dcl]\NP	0.000024	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000014	(S\NP)/(S\NP)	0.000009	((S[dcl]\NP)/PP)/NP	0.000008
+T	2	Arthur	N	0.999871	NP\NP	0.000038	NP	0.000027	N/N	0.000027	S/S	0.000004
+T	3	.	.	0.999989	(NP[nb]/N)\NP	0.000004	S	0.000002	N	0.000001	:	0.000001
+S	fnv1a64:2850e50e2f6a7a3f	Gorpuses are lorpuses and wumpuses .
+T	0	Gorpuses	N	0.999972	N/N	0.000018	NP\NP	0.000002	,	0.000001	N\N	0.000001
+T	1	are	(S[dcl]\NP)/NP	0.999825	S[dcl]/NP	0.000054	(S[dcl]/NP)/NP	0.000013	S[dcl]\NP	0.000012	(S[b]\NP)/NP	0.000011
+T	2	lorpuses	N	0.999897	N/N	0.000090	NP\NP	0.000004	,	0.000001	N\N	0.000001
+T	3	and	conj	0.999988	(N/N)\(N/N)	0.000004	NP	0.000001	N/N	0.000001
+T	4	wumpuses	N	0.999962	N/N	0.000019	NP\NP	0.000009	(S\NP)\(S\NP)	0.000002	N\N	0.000001
+T	5	.	.	0.999995	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:285ef59963b018e2	Fae is not shy .
+T	0	Fae	N	0.999935	N/N	0.000044	NP\NP	0.000006	NP	0.000002	S[adj]\NP	0.000002
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999880	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000026	(S[dcl]\NP)/(S[pss]\NP)	0.000021	S[dcl]\NP	0.000013	(S[dcl]\NP)/PP	0.000012
+T	2	not	(S\NP)\(S\NP)	0.999749	(S[adj]\NP)/(S[adj]\NP)	0.000161	(S\NP)/(S\NP)	0.000016	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000015	S\S	0.000009
+T	3	shy	S[adj]\NP	0.999771	N	0.000107	(S[adj]\NP)/PP	0.000025	S[pss]\NP	0.000017	N/N	0.000013
+T	4	.	.	0.999994	(NP[nb]/N)\NP	0.000002	S	0.000001
+S	fnv1a64:28c975a1f1aa57ba	Everyone is either spiritual or atheistic , but not both .
+T	0	Everyone	NP	0.999982	NP[expl]	0.000006	N	0.000004	N/N	0.000001	S/S	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999896	(S[dcl]\NP)/(S[pss]\NP)	0.000021	S[dcl]\NP	0.000019	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000019	(S[dcl]\NP)/PP	0.000006
+T	2	either	(S[adj]\NP)/(S[adj]\NP)	0.999864	(S\NP)\(S\NP)	0.000022	(S\NP)/(S\NP)	0.000017	(S[adj]\NP)/PP	0.000011	S[adj]\NP	0.000011
+T	3	spiritual	S[adj]\NP	0.999904	(S[adj]\NP)/PP	0.000019	N	0.000012	S[pss]\NP	0.000010	(S[adj]\NP)/(S[adj]\NP)	0.000007
+T	4	or	conj	0.999978	(N/N)\(N/N)	0.000005	NP	0.000002	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	5	atheistic	S[adj]\NP	0.999714	N	0.000087	(S[adj]\NP)/PP	0.000066	(S[adj]\NP)/(S[adj]\NP)	0.000020	(S[adj]\NP)\(S[adj]\NP)	0.000014
+T	6	,	,	0.999999
+T	7	but	conj	0.654708	((S\NP)\(S\NP))/NP	0.259027	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.030266	(NP\NP)/NP	0.008914	(S\NP)\(S\NP)	0.006595
+T	8	not	NP/NP	0.899074	conj\conj	0.043501	S[frg]/NP	0.029540	PP/NP	0.012486	S/S	0.002430
+T	9	both	S[adj]\NP	0.696418	NP	0.186992	N	0.056275	S	0.013805	S[frg]	0.008527
+T	10	.	.	0.999996	S	0.000001
+S	fnv1a64:28dd51c35f123214	Everything that is a wumpus or a zumpus or a tumpus is not a rompus .
+T	0	Everything	NP	0.999980	N	0.000005	NP[expl]	0.000004	N/N	0.000002	S/S	0.000002
+T	1	that	(NP\NP)/(S[dcl]\NP)	0.999929	(NP\NP)/(S[b]\NP)	0.000013	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000013	NP\NP	0.000006	(S\S)/(S[dcl]\NP)	0.000005
+T	2	is	(S[dcl]\NP)/NP	0.999950	((S[dcl]\NP)/PP)/NP	0.000012	(S[b]\NP)/NP	0.000010	S[dcl]\NP	0.000004	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000002
+T	3	a	NP[nb]/N	0.999990	N/N	0.000001	(N/N)/N	0.000001	NP/NP	0.000001	NP	0.000001
+T	4	wumpus	N	0.999984	N/N	0.000009	,	0.000002	(S\NP)\(S\NP)	0.000001	NP\NP	0.000001
+T	5	or	conj	0.999988	(N/N)\(N/N)	0.000003	N/N	0.000001	(NP\NP)/(NP\NP)	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	6	a	NP[nb]/N	0.999989	N/N	0.000002	(N/N)/N	0.000001	NP/NP	0.000001	(PP\PP)/N	0.000001
+T	7	zumpus	N	0.999989	N/N	0.000005	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	8	or	conj	0.999991	(N/N)\(N/N)	0.000002	NP	0.000001	N/N	0.000001
+T	9	a	NP[nb]/N	0.999991	N/N	0.000001	(N/N)/N	0.000001	NP	0.000001	NP/NP	0.000001
+T	10	tumpus	N	0.999989	N/N	0.000005	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	11	is	(S[dcl]\NP)/NP	0.999939	((S[dcl]\NP)/PP)/NP	0.000018	S[dcl]\NP	0.000007	(S[b]\NP)/NP	0.000004	S[dcl]/NP	0.000003
+T	12	not	(S\NP)\(S\NP)	0.999935	(S[adj]\NP)/(S[adj]\NP)	0.000009	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000008	NP/NP	0.000007	(S\NP)/(S\NP)	0.000006
+T	13	a	NP[nb]/N	0.999990	N/N	0.000001	(N/N)/N	0.000001	NP	0.000001	NP/NP	0.000001
+T	14	rompus	N	0.999989	N/N	0.000005	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	15	.	.	0.999997	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:2a969c268dc716cf	Amelie is educated if she is wise .
+T	0	Amelie	N	0.999887	N/N	0.000060	NP	0.000027	NP\NP	0.000006	N\N	0.000003
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.895876	(S[dcl]\NP)/(S[pss]\NP)	0.103668	(S[dcl]\NP)/(S[pt]\NP)	0.000101	S[dcl]\NP	0.000030	(S[pss]\NP)/(S[pss]\NP)	0.000029
+T	2	educated	S[adj]\NP	0.998639	S[pss]\NP	0.001080	(S[adj]\NP)/PP	0.000053	S[pt]\NP	0.000026	(S[adj]\NP)/NP	0.000025
+T	3	if	((S\NP)\(S\NP))/S[dcl]	0.999824	S[qem]/S[dcl]	0.000037	(S\S)/S[dcl]	0.000033	S[poss]/S[dcl]	0.000018	(((S\NP)\(S\NP))/(S[pt]\NP))/NP	0.000010
+T	4	she	NP	0.999985	NP[expl]	0.000004	N	0.000003	N/N	0.000002
+T	5	is	(S[dcl]\NP)/(S[adj]\NP)	0.999911	(S[dcl]\NP)/(S[pss]\NP)	0.000018	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000015	S[dcl]\NP	0.000010	(S[dcl]\NP)/NP	0.000010
+T	6	wise	S[adj]\NP	0.999806	S[pss]\NP	0.000072	(S[adj]\NP)/PP	0.000027	(S[adj]\NP)/(S[to]\NP)	0.000014	(S[adj]\NP)/(S[adj]\NP)	0.000010
+T	7	.	.	0.999993	S	0.000002	(NP[nb]/N)\NP	0.000001	:	0.000001
+S	fnv1a64:2dfc8baa101d1333	Jompuses are yumpuses .
+T	0	Jompuses	N	0.999956	N/N	0.000031	NP\NP	0.000003	,	0.000002	N\N	0.000002
+T	1	are	(S[dcl]\NP)/NP	0.999830	S[dcl]/NP	0.000034	(S[b]\NP)/NP	0.000019	S[dcl]\NP	0.000012	((S[dcl]\NP)/(S[adj]\NP))/NP	0.000009
+T	2	yumpuses	N	0.999975	NP\NP	0.000009	N/N	0.000008	(S\NP)\(S\NP)	0.000002	N\N	0.000001
+T	3	.	.	0.999995	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:2f933f56b3119c9d	Noel stands out .
+T	0	Noel	N	0.999738	N/N	0.000195	NP\NP	0.000012	,	0.000006	NP	0.000005
+T	1	stands	S[dcl]\NP	0.999789	(S[dcl]\NP)/PP	0.000115	(S[dcl]\NP)/(S[adj]\NP)	0.000013	S\NP	0.000012	(S[dcl]\NP)/NP	0.000011
+T	2	out	(S\NP)\(S\NP)	0.999958	S[adj]\NP	0.000006	S\S	0.000005	PP	0.000004	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000004
+T	3	.	.	0.999993	S	0.000001	(NP[nb]/N)\NP	0.000001	N	0.000001
+S	fnv1a64:2fdc91aafac253a5	Ada gives up .
+T	0	Ada	N	0.999857	N/N	0.000063	NP\NP	0.000059	,	0.000002	NP	0.000002
+T	1	gives	S[dcl]\NP	0.999780	(S[dcl]\NP)/PP	0.000124	S[b]\NP	0.000014	S\NP	0.000012	(S[dcl]\NP)/NP	0.000012
+T	2	up	(S\NP)\(S\NP)	0.999952	N	0.000013	(S\NP)/(S\NP)	0.000004	S\S	0.000003	((S\NP)\(S\NP))\((S\NP)\(S\NP))	0.000003
+T	3	.	.	0.999995	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:313d1658699641db	Raul gives up .
+T	0	Raul	N	0.999465	N/N	0.000507	NP\NP	0.000006	N\N	0.000004	,	0.000002
+T	1	gives	S[dcl]\NP	0.999782	(S[dcl]\NP)/PP	0.000112	S\NP	0.000016	S[b]\NP	0.000014	(S[dcl]\NP)/NP	0.000012
+T	2	up	(S\NP)\(S\NP)	0.999937	N	0.000023	S\S	0.000004	(S\NP)/(S\NP)	0.000003	PP	0.000003
+T	3	.	.	0.999996	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:3233b604be7928e6	If Ada is either tall or quiet , then Ada is either red or young .
+T	0	If	(S/S)/S[dcl]	0.999712	(S/S)/(S[dcl]\NP)	0.000130	((S/S)/(S[b]\NP))/NP	0.000036	((S/S)/(S[pt]\NP))/NP	0.000030	S/S	0.000011
+T	1	Ada	N	0.999955	NP\NP	0.000030	N/N	0.000007	,	0.000001	N\N	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999814	S[dcl]\NP	0.000049	(S[dcl]\NP)/NP	0.000031	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000030	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000012
+T	3	either	(S[adj]\NP)/(S[adj]\NP)	0.999904	(S\NP)\(S\NP)	0.000021	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000010	(S[adj]\NP)/PP	0.000009	(S\NP)/(S\NP)	0.000007
+T	4	tall	S[adj]\NP	0.999909	(S[adj]\NP)/PP	0.000014	N	0.000014	(S[adj]\NP)/(S[adj]\NP)	0.000008	(S\NP)\(S\NP)	0.000007
+T	5	or	conj	0.999983	(N/N)\(N/N)	0.000005	NP	0.000002	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	6	quiet	S[adj]\NP	0.999887	(S[adj]\NP)/PP	0.000017	N	0.000017	(S[adj]\NP)/(S[adj]\NP)	0.000010	(S\NP)\(S\NP)	0.000009
+T	7	,	,	0.999999
+T	8	then	S/S	0.999932	(S/S)\(S/S)	0.000009	S	0.000006	N	0.000005	NP/NP	0.000005
+T	9	Ada	N	0.999952	NP\NP	0.000030	N/N	0.000011	,	0.000001	N\N	0.000001
+T	10	is	(S[dcl]\NP)/(S[adj]\NP)	0.999830	(S[dcl]\NP)/NP	0.000052	S[dcl]\NP	0.000037	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000017	(S[dcl]\NP)/(S[pss]\NP)	0.000011
+T	11	either	(S[adj]\NP)/(S[adj]\NP)	0.999846	(S\NP)\(S\NP)	0.000040	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000016	(S\NP)/(S\NP)	0.000012	(S[adj]\NP)/PP	0.000010
+T	12	red	S[adj]\NP	0.999904	(S[adj]\NP)/PP	0.000016	N	0.000013	(S[adj]\NP)/(S[adj]\NP)	0.000007	S[pss]\NP	0.000007
+T	13	or	conj	0.999981	(N/N)\(N/N)	0.000006	NP	0.000002	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	14	young	S[adj]\NP	0.999908	(S[adj]\NP)/PP	0.000012	N	0.000009	S[pss]\NP	0.000007	(S[adj]\NP)/(S[to]\NP)	0.000007
+T	15	.	.	0.999995	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:33daae4538512033	All dogs are animals that bark .
+T	0	All	NP[nb]/N	0.999991	NP/NP	0.000002	N/N	0.000001	NP	0.000001	(N/N)/N	0.000001
+T	1	dogs	N	0.999991	N/N	0.000003	NP\NP	0.000001	,	0.000001
+T	2	are	(S[dcl]\NP)/NP	0.999965	(S[b]\NP)/NP	0.000008	((S[dcl]\NP)/PP)/NP	0.000004	S[dcl]\NP	0.000003	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000002
+T	3	animals	N	0.999991	N/N	0.000003	NP\NP	0.000002	,	0.000001
+T	4	that	(NP\NP)/(S[dcl]\NP)	0.999936	(NP\NP)/(S[b]\NP)	0.000025	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000010	((NP\NP)\(NP\NP))/(S[dcl]\NP)	0.000005	(S\S)/(S[dcl]\NP)	0.000002
+T	5	bark	S[dcl]\NP	0.999727	S[b]\NP	0.000096	(S[dcl]\NP)/PP	0.000038	S[pt]\NP	0.000024	S\NP	0.000017
+T	6	.	.	0.999998
+S	fnv1a64:35f1685d1955b239	Nathalia is either cautious or timid .
+T	0	Nathalia	N	0.999962	N/N	0.000028	NP\NP	0.000003	,	0.000002	N\N	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999871	S[dcl]\NP	0.000034	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000023	(S[dcl]\NP)/(S[pss]\NP)	0.000020	(S[dcl]\NP)/NP	0.000009
+T	2	either	(S[adj]\NP)/(S[adj]\NP)	0.999839	(S\NP)\(S\NP)	0.000049	(S\NP)/(S\NP)	0.000015	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000012	(S[adj]\NP)/PP	0.000012
+T	3	cautious	S[adj]\NP	0.999840	(S[adj]\NP)/PP	0.000043	N	0.000025	S[pss]\NP	0.000012	(S[adj]\NP)/(S[to]\NP)	0.000008
+T	4	or	conj	0.999987	(N/N)\(N/N)	0.000003	NP	0.000001	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	5	timid	S[adj]\NP	0.999821	(S[adj]\NP)/PP	0.000040	N	0.000031	S[pss]\NP	0.000013	(S\NP)\(S\NP)	0.000009
+T	6	.	.	0.999998
+S	fnv1a64:36a69be4e4bef2a6	Polly is not a dumpus .
+T	0	Polly	N	0.999988	,	0.000002	NP\NP	0.000002	N/N	0.000002	NP	0.000001
+T	1	is	(S[dcl]\NP)/NP	0.999901	((S[dcl]\NP)/PP)/NP	0.000049	S[dcl]\NP	0.000006	(S[dcl]\NP)/(S[adj]\NP)	0.000006	(S[b]\NP)/NP	0.000004
+T	2	not	(S\NP)\(S\NP)	0.999926	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000012	(S[adj]\NP)/(S[adj]\NP)	0.000012	NP/NP	0.000008	S\S	0.000006
+T	3	a	NP[nb]/N	0.999991	(N/N)/N	0.000001	NP/NP	0.000001	NP	0.000001	N/N	0.000001
+T	4	dumpus	N	0.999988	N/N	0.000006	NP\NP	0.000002	,	0.000001	(S\NP)\(S\NP)	0.000001
+T	5	.	.	0.999998	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:389440cf1c724037	Some birds are not hawks .
+T	0	Some	NP[nb]/N	0.999991	NP	0.000001	NP/NP	0.000001	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	1	birds	N	0.999990	N/N	0.000004	NP\NP	0.000001	,	0.000001
+T	2	are	(S[dcl]\NP)/NP	0.999955	((S[dcl]\NP)/PP)/NP	0.000011	(S[b]\NP)/NP	0.000006	S[dcl]\NP	0.000004	(S[dcl]\NP)/(S[adj]\NP)	0.000002
+T	3	not	(S\NP)\(S\NP)	0.999924	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000016	(S[adj]\NP)/(S[adj]\NP)	0.000010	S\S	0.000006	(S\NP)/(S\NP)	0.000005
+T	4	hawks	N	0.999988	N/N	0.000005	NP\NP	0.000002	,	0.000001
+T	5	.	.	0.999997	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:39082441ee8880ca	Emily has a degree .
+T	0	Emily	N	0.999936	N/N	0.000036	NP\NP	0.000008	NP	0.000004	S[adj]\NP	0.000002
+T	1	has	(S[dcl]\NP)/NP	0.999926	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000010	S[dcl]\NP	0.000008	((S[dcl]\NP)/PP)/NP	0.000006	S[dcl]/NP	0.000005
+T	2	a	NP[nb]/N	0.999991	NP/NP	0.000002	(N/N)/N	0.000001	N/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	3	degree	N	0.999988	N/N	0.000006	,	0.000002	NP\NP	0.000001
+T	4	.	.	0.999995	(NP[nb]/N)\NP	0.000002	S	0.000001
+S	fnv1a64:39b4cdb290521bc1	Everyone is not quiet .
+T	0	Everyone	NP	0.999983	NP[expl]	0.000004	N	0.000004	N/N	0.000002	S/S	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999847	(S[dcl]\NP)/NP	0.000037	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000021	S[dcl]\NP	0.000021	(S[dcl]\NP)/(S[pss]\NP)	0.000014
+T	2	not	(S\NP)\(S\NP)	0.999917	(S[adj]\NP)/(S[adj]\NP)	0.000023	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000015	(S\NP)/(S\NP)	0.000006	S[adj]\NP	0.000005
+T	3	quiet	S[adj]\NP	0.999402	N	0.000455	(S[adj]\NP)/PP	0.000034	(S\NP)\(S\NP)	0.000009	N/N	0.000008
+T	4	.	.	0.999995	S	0.000001	(NP[nb]/N)\NP	0.000001	N	0.000001
+S	fnv1a64:3b4d75067d20e641	Abraham is an archaeologist .
+T	0	Abraham	N	0.999982	N/N	0.000009	,	0.000002	NP\NP	0.000002	NP	0.000001
+T	1	is	(S[dcl]\NP)/NP	0.999940	((S[dcl]\NP)/PP)/NP	0.000009	S[dcl]\NP	0.000006	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005	S[dcl]/NP	0.000004
+T	2	an	NP[nb]/N	0.999991	NP/NP	0.000001	NP	0.000001	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	3	archaeologist	N	0.999989	N/N	0.000005	,	0.000001	NP\NP	0.000001
+T	4	.	.	0.999995	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:3c15116dedaaa663	Some restaurants that do not glow are quiet .
+T	0	Some	NP[nb]/N	0.999993	(N/N)/N	0.000001	NP	0.000001	N/N	0.000001	NP/NP	0.000001
+T	1	restaurants	N	0.999990	N/N	0.000003	NP\NP	0.000002	,	0.000001
+T	2	that	(NP\NP)/(S[dcl]\NP)	0.999940	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000014	(NP\NP)/(S[b]\NP)	0.000008	NP\NP	0.000005	((NP\NP)\(NP\NP))/(S[dcl]\NP)	0.000004
+T	3	do	(S[dcl]\NP)/(S[b]\NP)	0.998703	((S[dcl]\NP)\NP)/(S[b]\NP)	0.000579	(S[b]\NP)/(S[b]\NP)	0.000328	(S[dcl]\NP)/NP	0.000119	S[dcl]\NP	0.000062
+T	4	not	(S\NP)\(S\NP)	0.999938	(S[adj]\NP)/(S[adj]\NP)	0.000011	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000007	(S\NP)/(S\NP)	0.000006	((S\NP)\(S\NP))\((S\NP)\(S\NP))	0.000006
+T	5	glow	S[b]\NP	0.999492	(S[b]\NP)/S[qem]	0.000228	S[dcl]\NP	0.000049	N	0.000040	S[pt]\NP	0.000035
+T	6	are	(S[dcl]\NP)/(S[adj]\NP)	0.999901	S[dcl]\NP	0.000024	(S[dcl]\NP)/(S[pss]\NP)	0.000015	(S[dcl]\NP)/NP	0.000013	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000013
+T	7	quiet	S[adj]\NP	0.999860	N	0.000042	(S[adj]\NP)/PP	0.000015	N/N	0.000009	S[pss]\NP	0.000008
+T	8	.	.	0.999998
+S	fnv1a64:3c33523eb81c6fcb	Rex is a brimpus , Rex is a gorpus , and Rex is not an impus .
+T	0	Rex	N	0.999950	N/N	0.000038	NP\NP	0.000003	,	0.000002	N\N	0.000001
+T	1	is	(S[dcl]\NP)/NP	0.999941	S[dcl]\NP	0.000010	(S\NP)/(S\NP)	0.000006	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005	((S[dcl]\NP)/PP)/NP	0.000005
+T	2	a	NP[nb]/N	0.999987	N/N	0.000002	NP/NP	0.000002	NP	0.000001	(N/N)/N	0.000001
+T	3	brimpus	N	0.999988	N/N	0.000005	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	4	,	,	0.999999
+T	5	Rex	N	0.999947	N/N	0.000040	NP\NP	0.000004	,	0.000002	N\N	0.000001
+T	6	is	(S[dcl]\NP)/NP	0.999948	S[dcl]\NP	0.000010	((S[dcl]\NP)/PP)/NP	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004	(S\NP)/(S\NP)	0.000004
+T	7	a	NP[nb]/N	0.999990	N/N	0.000002	NP/NP	0.000002	(N/N)/N	0.000001	NP	0.000001
+T	8	gorpus	N	0.999988	N/N	0.000005	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	9	,	,	1.000000
+T	10	and	conj	0.999979	(N/N)\(N/N)	0.000003	NP	0.000002	(PP\PP)/(PP\PP)	0.000001	N/N	0.000001
+T	11	Rex	N	0.999944	N/N	0.000042	NP\NP	0.000003	,	0.000002	N\N	0.000001
+T	12	is	(S[dcl]\NP)/NP	0.999943	((S[dcl]\NP)/PP)/NP	0.000014	S[dcl]\NP	0.000006	(S[dcl]\NP)/(S[adj]\NP)	0.000003	(S[b]\NP)/NP	0.000003
+T	13	not	(S\NP)\(S\NP)	0.999831	NP/NP	0.000055	(S[adj]\NP)/(S[adj]\NP)	0.000023	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000015	(S\NP)/(S\NP)	0.000012
+T	14	an	NP[nb]/N	0.999990	N/N	0.000002	NP	0.000001	(N/N)/N	0.000001	NP/NP	0.000001
+T	15	impus	N	0.999990	N/N	0.000004	,	0.000002	NP\NP	0.000001
+T	16	.	.	0.999997
+S	fnv1a64:4475e10d8cee833e	Cruz is wise .
+T	0	Cruz	N	0.999964	N/N	0.000025	,	0.000002	NP\NP	0.000001	NP	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999895	S[dcl]\NP	0.000021	(S[dcl]\NP)/NP	0.000016	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000014	(S[dcl]\NP)/(S[pss]\NP)	0.000009
+T	2	wise	S[adj]\NP	0.999867	N	0.000039	(S[adj]\NP)/PP	0.000024	S[pss]\NP	0.000014	(S[adj]\NP)/(S[adj]\NP)	0.000006
+T	3	.	.	0.999993	(NP[nb]/N)\NP	0.000002	S	0.000002	N	0.000001
+S	fnv1a64:4552079b45e84ce3	Either Kiana is selfish or selfless , but not both .
+T	0	Either	S/S	0.998944	(S\NP)/(S\NP)	0.000200	NP/NP	0.000172	(S/S)\(S/S)	0.000113	N	0.000097
+T	1	Kiana	N	0.999971	N/N	0.000010	NP	0.000005	N\N	0.000002	NP\NP	0.000002
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999899	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000021	(S[dcl]\NP)/(S[pss]\NP)	0.000015	S[dcl]\NP	0.000013	(S[dcl]\NP)/NP	0.000008
+T	3	selfish	S[adj]\NP	0.999814	(S[adj]\NP)/PP	0.000075	N	0.000034	S[pss]\NP	0.000014	(S[adj]\NP)/(S[adj]\NP)	0.000007
+T	4	or	conj	0.999984	(N/N)\(N/N)	0.000004	NP	0.000001	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	5	selfless	S[adj]\NP	0.999871	N	0.000038	(S[adj]\NP)/PP	0.000021	S[pss]\NP	0.000011	(S[adj]\NP)/(S[adj]\NP)	0.000008
+T	6	,	,	1.000000
+T	7	but	conj	0.950634	S[frg]/NP	0.009133	((S\NP)\(S\NP))/NP	0.007574	S/S	0.005209	S[frg]	0.004286
+T	8	not	S[frg]/NP	0.806411	conj\conj	0.022189	S[frg]	0.020960	S/S	0.019752	NP/NP	0.018253
+T	9	both	NP	0.539079	N	0.337185	S	0.029441	S[adj]\NP	0.025092	S/S	0.014057
+T	10	.	.	0.999993	(NP[nb]/N)\NP	0.000002	S	0.000001
+S	fnv1a64:45954a5fc3af610f	Erin is not rough .
+T	0	Erin	N	0.999982	N/N	0.000006	NP\NP	0.000004	,	0.000002	NP	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999874	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000034	S[dcl]\NP	0.000018	(S[dcl]\NP)/(S[pss]\NP)	0.000012	(S[dcl]\NP)/PP	0.000009
+T	2	not	(S\NP)\(S\NP)	0.999733	(S[adj]\NP)/(S[adj]\NP)	0.000181	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000013	S\S	0.000012	(S\NP)/(S\NP)	0.000011
+T	3	rough	S[adj]\NP	0.999911	N	0.000023	(S[adj]\NP)/PP	0.000010	S[pss]\NP	0.000006	(S[adj]\NP)/(S[adj]\NP)	0.000005
+T	4	.	.	0.999994	(NP[nb]/N)\NP	0.000002	S	0.000001
+S	fnv1a64:497ce786e9813fc1	Arthur sees Bill .
+T	0	Arthur	N	0.999743	N/N	0.000202	NP\NP	0.000026	NP	0.000005	N\N	0.000004
+T	1	sees	(S[dcl]\NP)/NP	0.999933	S[dcl]\NP	0.000010	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000009	((S[dcl]\NP)/PP)/NP	0.000006	((S[dcl]\NP)/(S[adj]\NP))/NP	0.000005
+T	2	Bill	N	0.999961	N/N	0.000022	NP\NP	0.000009	,	0.000001	NP	0.000001
+T	3	.	.	0.999993	(NP[nb]/N)\NP	0.000002	S	0.000002	N	0.000001
+S	fnv1a64:4afdac81056d2875	If Cupcake is a wild snake and harmless , then she is not fierce .
+T	0	If	(S/S)/S[dcl]	0.999565	(S/S)/(S[dcl]\NP)	0.000208	((S/S)/(S[b]\NP))/NP	0.000058	((S/S)/(S[pt]\NP))/NP	0.000032	S/S	0.000022
+T	1	Cupcake	N	0.999956	N/N	0.000033	,	0.000002	N\N	0.000002	(S\NP)\(S\NP)	0.000001
+T	2	is	(S[dcl]\NP)/NP	0.999939	((S[dcl]\NP)/PP)/NP	0.000016	S[dcl]\NP	0.000009	(S[b]\NP)/NP	0.000004	(S[dcl]\NP)/(S[adj]\NP)	0.000004
+T	3	a	NP[nb]/N	0.999986	NP/NP	0.000003	(N/N)/N	0.000002	((S[adj]\NP)/(S[adj]\NP))/N	0.000001	N/N	0.000001
+T	4	wild	N/N	0.999979	N	0.000007	NP[nb]/N	0.000001	(N/N)/(N/N)	0.000001	(NP\NP)/(NP\NP)	0.000001
+T	5	snake	N	0.999949	N/N	0.000041	,	0.000001	NP\NP	0.000001	N\N	0.000001
+T	6	and	conj	0.999907	NP	0.000022	(N/N)\(N/N)	0.000019	(PP\PP)/(PP\PP)	0.000005	(NP\NP)/(NP\NP)	0.000005
+T	7	harmless	S[adj]\NP	0.999903	(S[adj]\NP)/PP	0.000013	N	0.000011	(S[adj]\NP)/(S[to]\NP)	0.000008	(S[adj]\NP)/(S[adj]\NP)	0.000007
+T	8	,	,	0.999999
+T	9	then	S/S	0.999958	(S/S)\(S/S)	0.000006	S	0.000004	N	0.000003	NP/NP	0.000003
+T	10	she	NP	0.999970	N	0.000016	NP[expl]	0.000003	N/N	0.000002	N\N	0.000002
+T	11	is	(S[dcl]\NP)/(S[adj]\NP)	0.999899	S[dcl]\NP	0.000018	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000017	(S[dcl]\NP)/NP	0.000013	(S[dcl]\NP)/(S[pss]\NP)	0.000009
+T	12	not	(S\NP)\(S\NP)	0.814927	(S[adj]\NP)/(S[adj]\NP)	0.183822	((S\NP)\(S\NP))\((S\NP)\(S\NP))	0.000215	(S\NP)/(S\NP)	0.000147	S\S	0.000127
+T	13	fierce	S[adj]\NP	0.999905	N	0.000024	(S[adj]\NP)/PP	0.000011	S[pss]\NP	0.000007	N/N	0.000005
+T	14	.	.	0.999997	S	0.000001
+S	fnv1a64:4df6c177be302ca3	Anne is red .
+T	0	Anne	N	0.999889	N/N	0.000066	NP\NP	0.000016	N\N	0.000005	NP	0.000004
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999573	(S[dcl]\NP)/NP	0.000161	S[dcl]\NP	0.000105	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000033	(S[dcl]\NP)/(S[pss]\NP)	0.000025
+T	2	red	S[adj]\NP	0.999768	N	0.000082	(S[adj]\NP)/PP	0.000033	(S\NP)\(S\NP)	0.000016	(S[adj]\NP)\(S[adj]\NP)	0.000010
+T	3	.	.	0.999993	(NP[nb]/N)\NP	0.000002	S	0.000002	N	0.000001
+S	fnv1a64:4e551ebfbc2ecbe9	Eric does not work .
+T	0	Eric	N	0.999959	N/N	0.000028	NP\NP	0.000003	NP	0.000002	N\N	0.000001
+T	1	does	(S[dcl]\NP)/(S[b]\NP)	0.999944	((S[dcl]\NP)\NP)/(S[b]\NP)	0.000035	(S[dcl]\NP)/NP	0.000004	S[dcl]\NP	0.000003	(S[b]\NP)/(S[b]\NP)	0.000003
+T	2	not	(S\NP)\(S\NP)	0.999947	(S[adj]\NP)/(S[adj]\NP)	0.000009	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000007	S\S	0.000005	(S\NP)/(S\NP)	0.000004
+T	3	work	S[b]\NP	0.999378	S[dcl]\NP	0.000133	N	0.000132	(S[b]\NP)/S[qem]	0.000122	S[pt]\NP	0.000091
+T	4	.	.	0.999996	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:4ec9eaf83645b47a	All kind , red things are green .
+T	0	All	NP[nb]/N	0.998785	NP/NP	0.001074	(S/S)/N	0.000027	((S[adj]\NP)/(S[adj]\NP))/N	0.000020	NP	0.000018
+T	1	kind	N/N	0.994464	N	0.002519	(N/N)/(N/N)	0.002053	(N/N)\(N/N)	0.000662	NP/NP	0.000047
+T	2	,	,	0.999996
+T	3	red	N/N	0.999960	N	0.000009	(NP\NP)/(NP\NP)	0.000007	(N/N)/(N/N)	0.000004	(N/N)\(N/N)	0.000004
+T	4	things	N	0.999960	N/N	0.000027	N\N	0.000002	NP\NP	0.000002	(S\NP)\(S\NP)	0.000002
+T	5	are	(S[dcl]\NP)/(S[adj]\NP)	0.999832	(S[dcl]\NP)/NP	0.000044	S[dcl]\NP	0.000035	(S[dcl]\NP)/(S[pss]\NP)	0.000021	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000015
+T	6	green	S[adj]\NP	0.999865	N	0.000032	S[pss]\NP	0.000018	(S[adj]\NP)/PP	0.000011	(S[adj]\NP)/(S[to]\NP)	0.000006
+T	7	.	.	0.999998
+S	fnv1a64:52d7db51cf978a1c	No young person teaches .
+T	0	No	NP[nb]/N	0.999993	NP/NP	0.000001	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	1	young	N/N	0.999987	N	0.000005	NP[nb]/N	0.000001	(N/N)/(N/N)	0.000001	NP/NP	0.000001
+T	2	person	N	0.999990	N/N	0.000004	,	0.000001	NP\NP	0.000001	N\N	0.000001
+T	3	teaches	S[dcl]\NP	0.999845	(S[dcl]\NP)/PP	0.000063	(S[dcl]\NP)/NP	0.000014	S\NP	0.000011	(S[dcl]\NP)/S	0.000010
+T	4	.	.	0.999994	S	0.000002
+S	fnv1a64:531d4933f4c1223a	Impuses are metallic and sterpuses .
+T	0	Impuses	N	0.999967	N/N	0.000024	NP\NP	0.000004	N\N	0.000001	,	0.000001
+T	1	are	(S[dcl]\NP)/(S[adj]\NP)	0.999828	(S[dcl]\NP)/NP	0.000050	(S[dcl]\NP)/(S[pss]\NP)	0.000024	S[dcl]\NP	0.000022	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000011
+T	2	metallic	S[adj]\NP	0.999755	N	0.000111	N/N	0.000033	(S[adj]\NP)/PP	0.000016	S[pss]\NP	0.000012
+T	3	and	conj	0.999951	(N/N)\(N/N)	0.000021	N/N	0.000003	NP	0.000002	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000002
+T	4	sterpuses	S[adj]\NP	0.988302	N	0.010013	N/N	0.000422	(S[adj]\NP)/PP	0.000182	(S[adj]\NP)\(S[adj]\NP)	0.000137
+T	5	.	.	0.999996	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:53d18d4762c490a9	Anne does not lead a project .
+T	0	Anne	N	0.999974	N/N	0.000010	NP	0.000004	NP\NP	0.000003	,	0.000002
+T	1	does	(S[dcl]\NP)/(S[b]\NP)	0.999907	((S[dcl]\NP)\NP)/(S[b]\NP)	0.000071	S[dcl]\NP	0.000004	(S[dcl]\NP)/NP	0.000003	(S[b]\NP)/(S[b]\NP)	0.000002
+T	2	not	(S\NP)\(S\NP)	0.999947	(S[adj]\NP)/(S[adj]\NP)	0.000008	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000007	(S\NP)/(S\NP)	0.000006	S\S	0.000005
+T	3	lead	(S[b]\NP)/NP	0.999798	((S[b]\NP)/(S[to]\NP))/NP	0.000060	((S[b]\NP)/(S[ng]\NP))/NP	0.000020	((S[b]\NP)/PP)/NP	0.000020	((S[b]\NP)/(S[b]\NP))/NP	0.000020
+T	4	a	NP[nb]/N	0.999993	(N/N)/N	0.000001	NP/NP	0.000001	((S\NP)\(S\NP))/N	0.000001	N/N	0.000001
+T	5	project	N	0.999992	N/N	0.000002	,	0.000002	NP\NP	0.000001
+T	6	.	.	0.999998	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:547df223f4260354	Jompuses are not shy .
+T	0	Jompuses	N	0.999974	N/N	0.000013	NP\NP	0.000006	,	0.000002	N\N	0.000001
+T	1	are	(S[dcl]\NP)/(S[adj]\NP)	0.999885	S[dcl]\NP	0.000019	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000015	(S[dcl]\NP)/(S[pss]\NP)	0.000014	(S[dcl]\NP)/NP	0.000014
+T	2	not	(S\NP)\(S\NP)	0.999911	(S[adj]\NP)/(S[adj]\NP)	0.000033	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000010	(S\NP)/(S\NP)	0.000008	S\S	0.000006
+T	3	shy	S[adj]\NP	0.999826	N	0.000066	(S[adj]\NP)/PP	0.000026	S[pss]\NP	0.000014	N/N	0.000010
+T	4	.	.	0.999998	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:57f8e8ac790eacd4	Mary says that John is happy .
+T	0	Mary	N	0.999907	NP\NP	0.000051	N/N	0.000016	N\N	0.000003	,	0.000003
+T	1	says	(S[dcl]\NP)/S[em]	0.999951	(S[dcl]\NP)/S[dcl]	0.000015	(S[b]\NP)/S[em]	0.000013	S[dcl]\NP	0.000002	(S[pt]\NP)/S[em]	0.000001
+T	2	that	S[em]/S[dcl]	0.999971	S[em]/S[b]	0.000010	NP[nb]/N	0.000004	(NP\NP)/S[dcl]	0.000003	((S\NP)\(S\NP))/S[dcl]	0.000002
+T	3	John	N	0.999941	N/N	0.000028	,	0.000005	N\N	0.000005	NP	0.000004
+T	4	is	(S[dcl]\NP)/(S[adj]\NP)	0.999914	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000014	S[dcl]\NP	0.000012	(S[dcl]\NP)/(S[pss]\NP)	0.000012	(S[dcl]\NP)/(S[ng]\NP)	0.000010
+T	5	happy	S[adj]\NP	0.999911	(S[adj]\NP)/PP	0.000017	(S[adj]\NP)/(S[to]\NP)	0.000009	(S\NP)\(S\NP)	0.000007	N	0.000006
+T	6	.	.	0.999993	S	0.000002	(NP[nb]/N)\NP	0.000001	:	0.000001
+S	fnv1a64:5892141b8a45af48	Anderson has a stinger .
+T	0	Anderson	N	0.999978	N/N	0.000007	NP	0.000003	NP\NP	0.000002	,	0.000001
+T	1	has	(S[dcl]\NP)/NP	0.999951	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000006	((S[dcl]\NP)/PP)/NP	0.000006	S[dcl]\NP	0.000004	(S[b]\NP)/NP	0.000004
+T	2	a	NP[nb]/N	0.999992	NP/NP	0.000001	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001	N/N	0.000001
+T	3	stinger	N	0.999989	N/N	0.000005	,	0.000001	NP\NP	0.000001
+T	4	.	.	0.999997	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:592c871fdba051c7	Marlon is not analytical .
+T	0	Marlon	N	0.999962	N/N	0.000018	NP\NP	0.000006	NP	0.000004	N\N	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999878	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000027	(S[dcl]\NP)/(S[pss]\NP)	0.000019	(S[dcl]\NP)/PP	0.000012	S[dcl]\NP	0.000012
+T	2	not	(S\NP)\(S\NP)	0.998731	(S[adj]\NP)/(S[adj]\NP)	0.001110	(S\NP)/(S\NP)	0.000035	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000022	S\S	0.000016
+T	3	analytical	S[adj]\NP	0.999860	N	0.000051	(S[adj]\NP)/PP	0.000019	S[pss]\NP	0.000008	(S[adj]\NP)/(S[adj]\NP)	0.000006
+T	4	.	.	0.999994	(NP[nb]/N)\NP	0.000002	S	0.000001	N	0.000001
+S	fnv1a64:5ae5f8c21a32e672	The cat sees the bald eagle .
+T	0	The	NP[nb]/N	0.999994	NP/NP	0.000001	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	1	cat	N	0.999951	N/N	0.000034	,	0.000004	NP\NP	0.000002	N\N	0.000002
+T	2	sees	(S[dcl]\NP)/NP	0.999943	S[dcl]\NP	0.000011	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000007	((S[dcl]\NP)/PP)/NP	0.000005	(S\NP)/(S\NP)	0.000003
+T	3	the	NP[nb]/N	0.999994	((S\NP)\(S\NP))/N	0.000001	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	4	bald	N/N	0.999981	N	0.000008	(N/N)/(N/N)	0.000001	NP[nb]/N	0.000001	NP/NP	0.000001
+T	5	eagle	N	0.999979	N/N	0.000012	,	0.000002	N\N	0.000001	NP\NP	0.000001
+T	6	.	.	0.999998	S	0.000001
+S	fnv1a64:5b64e2b59788db3b	Mary is not quiet and eats .
+T	0	Mary	N	0.999894	NP\NP	0.000061	N/N	0.000021	NP	0.000003	S/S	0.000002
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999815	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000042	S[dcl]\NP	0.000039	(S[dcl]\NP)/NP	0.000014	(S[dcl]\NP)/(S[pss]\NP)	0.000011
+T	2	not	(S\NP)\(S\NP)	0.999142	(S[adj]\NP)/(S[adj]\NP)	0.000737	(S\NP)/(S\NP)	0.000022	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000020	S\S	0.000013
+T	3	quiet	S[adj]\NP	0.999847	N	0.000041	(S[adj]\NP)/PP	0.000040	(S[adj]\NP)/(S[adj]\NP)	0.000010	(S\NP)\(S\NP)	0.000007
+T	4	and	conj	0.999984	(N/N)\(N/N)	0.000004	NP	0.000002	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	5	eats	S[dcl]\NP	0.999788	(S[dcl]\NP)/PP	0.000088	(S[dcl]\NP)/NP	0.000032	S\NP	0.000014	S[b]\NP	0.000014
+T	6	.	.	0.999995	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:5bb19a9e0a2d30a6	Dean does not work .
+T	0	Dean	N	0.999932	N/N	0.000032	NP\NP	0.000026	N\N	0.000002	,	0.000001
+T	1	does	(S[dcl]\NP)/(S[b]\NP)	0.999922	((S[dcl]\NP)\NP)/(S[b]\NP)	0.000045	(S[dcl]\NP)/NP	0.000008	S[dcl]\NP	0.000006	(S[b]\NP)/(S[b]\NP)	0.000005
+T	2	not	(S\NP)\(S\NP)	0.999945	(S[adj]\NP)/(S[adj]\NP)	0.000009	S\S	0.000006	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000006	(S\NP)/(S\NP)	0.000005
+T	3	work	S[b]\NP	0.999486	(S[b]\NP)/S[qem]	0.000115	S[dcl]\NP	0.000100	N	0.000091	S[pt]\NP	0.000080
+T	4	.	.	0.999996	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:5cb61822b5096bc9	Each yumpus is a dumpus .
+T	0	Each	NP[nb]/N	0.999993	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	1	yumpus	N	0.999953	N/N	0.000031	N\N	0.000003	NP\NP	0.000003	(S\NP)\(S\NP)	0.000002
+T	2	is	(S[dcl]\NP)/NP	0.999945	S[dcl]\NP	0.000008	((S[dcl]\NP)/PP)/NP	0.000005	S[dcl]/NP	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005
+T	3	a	NP[nb]/N	0.999993	NP/NP	0.000001	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001	N/N	0.000001
+T	4	dumpus	N	0.999991	N/N	0.000003	NP\NP	0.000001	,	0.000001	(S\NP)\(S\NP)	0.000001
+T	5	.	.	0.999998
+S	fnv1a64:5e3a2c27cea4e107	Muffin is happy if she is secure .
+T	0	Muffin	N	0.999953	N/N	0.000036	NP\NP	0.000002	,	0.000002	N\N	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999859	S[dcl]\NP	0.000030	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000027	(S[dcl]\NP)/NP	0.000013	(S[dcl]\NP)/(S[pss]\NP)	0.000011
+T	2	happy	S[adj]\NP	0.999921	(S[adj]\NP)/PP	0.000015	N	0.000014	(S\NP)\(S\NP)	0.000005	(S[adj]\NP)/(S[to]\NP)	0.000005
+T	3	if	((S\NP)\(S\NP))/S[dcl]	0.999848	(S\S)/S[dcl]	0.000029	S[qem]/S[dcl]	0.000027	S[poss]/S[dcl]	0.000019	S/S[dcl]	0.000010
+T	4	she	NP	0.999984	NP[expl]	0.000005	N	0.000003	N/N	0.000001	(S[dcl]\NP)/NP	0.000001
+T	5	is	(S[dcl]\NP)/(S[adj]\NP)	0.999904	S[dcl]\NP	0.000018	(S[dcl]\NP)/(S[pss]\NP)	0.000016	(S[dcl]\NP)/NP	0.000016	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000012
+T	6	secure	S[adj]\NP	0.999911	N	0.000022	(S[adj]\NP)/PP	0.000011	(S\NP)\(S\NP)	0.000007	(S[adj]\NP)/(S[to]\NP)	0.000005
+T	7	.	.	0.999995	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:5f0697b160a3b4c1	If Bubbies is passionate , then she is either creative or innovative ( or both ) .
+T	0	If	(S/S)/S[dcl]	0.999650	(S/S)/(S[dcl]\NP)	0.000167	((S/S)/(S[b]\NP))/NP	0.000045	((S/S)/(S[pt]\NP))/NP	0.000028	S/S	0.000015
+T	1	Bubbies	N	0.999965	N/N	0.000023	NP\NP	0.000004	,	0.000001	N\N	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999895	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000024	S[dcl]\NP	0.000013	(S[dcl]\NP)/(S[pss]\NP)	0.000012	(S[dcl]\NP)/NP	0.000009
+T	3	passionate	S[adj]\NP	0.999868	N	0.000049	(S[adj]\NP)/PP	0.000018	S[pss]\NP	0.000009	(S[adj]\NP)/(S[adj]\NP)	0.000005
+T	4	,	,	0.999999
+T	5	then	S/S	0.999954	(S/S)\(S/S)	0.000006	S	0.000004	N	0.000003	S[frg]	0.000003
+T	6	she	NP	0.999951	N	0.000030	N/N	0.000004	NP[expl]	0.000003	S/S	0.000001
+T	7	is	(S[dcl]\NP)/(S[adj]\NP)	0.999916	(S[dcl]\NP)/(S[pss]\NP)	0.000015	S[dcl]\NP	0.000013	(S[dcl]\NP)/NP	0.000012	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000009
+T	8	either	(S[adj]\NP)/(S[adj]\NP)	0.999810	(S\NP)\(S\NP)	0.000047	(S\NP)/(S\NP)	0.000021	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000017	(S[adj]\NP)/PP	0.000012
+T	9	creative	S[adj]\NP	0.999901	(S[adj]\NP)/PP	0.000015	N/N	0.000008	(S[adj]\NP)/(S[adj]\NP)	0.000008	S[pss]\NP	0.000008
+T	10	or	conj	0.999980	(N/N)\(N/N)	0.000007	NP	0.000002	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	11	innovative	S[adj]\NP	0.999894	(S[adj]\NP)/PP	0.000015	(S[adj]\NP)/(S[adj]\NP)	0.000009	N/N	0.000009	S[pss]\NP	0.000008
+T	12	(	LRB	0.980003	((S\NP)\(S\NP))/(S[adj]\NP)	0.003583	(N/N)/(S[adj]\NP)	0.003562	((S[adj]\NP)\(S[adj]\NP))/(S[adj]\NP)	0.002552	((S\NP)\(S\NP))/S	0.001058
+T	13	or	conj	0.999952	(NP\NP)/(NP\NP)	0.000004	(N/N)\(N/N)	0.000004	NP	0.000003	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000002
+T	14	both	S[adj]\NP	0.991177	NP	0.003189	N	0.001942	S	0.000444	S/S	0.000378
+T	15	)	RRB	0.999960	LRB	0.000008	:	0.000005	N/N	0.000002	(NP\NP)/(NP\NP)	0.000001
+T	16	.	.	0.999990	S	0.000004	:	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:61204f34a2363c1f	Anne is not nice .
+T	0	Anne	N	0.999878	NP\NP	0.000065	N/N	0.000033	N\N	0.000004	NP	0.000003
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999870	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000034	S[dcl]\NP	0.000020	(S[dcl]\NP)/PP	0.000012	(S[dcl]\NP)/(S[pss]\NP)	0.000010
+T	2	not	(S\NP)\(S\NP)	0.995153	(S[adj]\NP)/(S[adj]\NP)	0.004596	(S\NP)/(S\NP)	0.000050	S\S	0.000036	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000023
+T	3	nice	S[adj]\NP	0.999897	N	0.000033	(S[adj]\NP)/PP	0.000016	(S\NP)\(S\NP)	0.000006	(S[adj]\NP)/(S[to]\NP)	0.000005
+T	4	.	.	0.999995	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:615b3c668f9d80ba	Mary has at least one child .
+T	0	Mary	N	0.999628	NP\NP	0.000169	NP	0.000090	N/N	0.000046	S/S	0.000009
+T	1	has	(S[dcl]\NP)/NP	0.999855	((S[dcl]\NP)/PP)/NP	0.000023	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000020	S[dcl]\NP	0.000014	S[dcl]/NP	0.000012
+T	2	at	((N/N)/(N/N))/(S[asup]\NP)	0.997309	(N/N)/(S[asup]\NP)	0.002062	(N/N)/(S[adj]\NP)	0.000099	((((S\NP)\(S\NP))/((S\NP)\(S\NP)))/(((S\NP)\(S\NP))/((S\NP)\(S\NP))))/(S[asup]\NP)	0.000093	(NP\NP)/(S[dcl]\NP)	0.000022
+T	3	least	S[asup]\NP	0.999861	S[adj]\NP	0.000040	((N/N)/(N/N))/(S[asup]\NP)	0.000032	(S\NP)\(S\NP)	0.000007	((((S\NP)\(S\NP))/((S\NP)\(S\NP)))/(((S\NP)\(S\NP))/((S\NP)\(S\NP))))/(S[asup]\NP)	0.000005
+T	4	one	N/N	0.999855	N	0.000091	NP[nb]/N	0.000015	NP/NP	0.000005	(NP\NP)/(NP\NP)	0.000005
+T	5	child	N	0.999975	N/N	0.000007	NP\NP	0.000004	(S\NP)\(S\NP)	0.000003	NP	0.000001
+T	6	.	.	0.999997	S	0.000001
+S	fnv1a64:620085e52c235ffa	For every human , they are either sane or insane , but not both .
+T	0	For	(S/S)/NP	0.999906	((S/S)\(S/S))/NP	0.000011	PP/NP	0.000008	(N/N)/NP	0.000005	(S/S)/(S[adj]\NP)	0.000005
+T	1	every	NP[nb]/N	0.999985	N/N	0.000003	NP/NP	0.000003	(N/N)/N	0.000002	(S\S)/N	0.000001
+T	2	human	N	0.999964	N/N	0.000026	NP\NP	0.000002	,	0.000002	N\N	0.000001
+T	3	,	,	0.999999
+T	4	they	NP	0.999983	N	0.000004	NP[expl]	0.000003	N/N	0.000003	S/S	0.000001
+T	5	are	(S[dcl]\NP)/(S[adj]\NP)	0.999897	S[dcl]\NP	0.000020	(S[dcl]\NP)/NP	0.000019	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000012	(S[dcl]\NP)/(S[pss]\NP)	0.000011
+T	6	either	(S[adj]\NP)/(S[adj]\NP)	0.999866	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000030	(S\NP)\(S\NP)	0.000027	(S\NP)/(S\NP)	0.000011	(S[adj]\NP)/PP	0.000007
+T	7	sane	S[adj]\NP	0.999773	(S[adj]\NP)/PP	0.000139	N	0.000012	(S[adj]\NP)/(S[adj]\NP)	0.000009	(S[adj]\NP)/(S[to]\NP)	0.000008
+T	8	or	conj	0.999988	(N/N)\(N/N)	0.000002	NP	0.000001	(PP\PP)/(PP\PP)	0.000001	N/N	0.000001
+T	9	insane	S[adj]\NP	0.999845	(S[adj]\NP)/PP	0.000038	N	0.000033	S[pss]\NP	0.000010	(S[adj]\NP)\(S[adj]\NP)	0.000007
+T	10	,	,	1.000000
+T	11	but	conj	0.999934	(N/N)\(N/N)	0.000008	((S\NP)\(S\NP))/NP	0.000007	N/N	0.000005	(NP\NP)/(NP\NP)	0.000004
+T	12	not	NP/NP	0.660262	(S[adj]\NP)/(S[adj]\NP)	0.162661	(S\NP)\(S\NP)	0.067689	conj\conj	0.041258	PP/NP	0.011312
+T	13	both	S[adj]\NP	0.784416	NP	0.162781	N	0.037226	S/S	0.001958	S	0.001819
+T	14	.	.	0.999997	S	0.000001
+S	fnv1a64:63ba5afd6137cab1	Some players are not American .
+T	0	Some	NP[nb]/N	0.999990	NP	0.000001	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001
+T	1	players	N	0.999989	N/N	0.000003	,	0.000002	NP\NP	0.000002	(S\NP)\(S\NP)	0.000001
+T	2	are	(S[dcl]\NP)/(S[adj]\NP)	0.999798	(S[dcl]\NP)/(S[pss]\NP)	0.000040	(S[dcl]\NP)/PP	0.000032	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000029	(S[dcl]\NP)/NP	0.000019
+T	3	not	(S\NP)\(S\NP)	0.999923	(S[adj]\NP)/(S[adj]\NP)	0.000021	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000011	S[adj]\NP	0.000007	(S\NP)/(S\NP)	0.000007
+T	4	American	S[adj]\NP	0.999820	N	0.000025	N/N	0.000018	(S[adj]\NP)/NP	0.000015	S[pss]\NP	0.000014
+T	5	.	.	0.999998
+S	fnv1a64:661c8642db59ee1a	Yareli Hernandez is empathetic .
+T	0	Yareli	N/N	0.999964	N	0.000024	NP/NP	0.000001	NP[nb]/N	0.000001	(N/N)/(N/N)	0.000001
+T	1	Hernandez	N	0.999983	N/N	0.000009	NP\NP	0.000003	,	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999911	(S[dcl]\NP)/(S[pss]\NP)	0.000017	S[dcl]\NP	0.000014	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000010	(S[dcl]\NP)/NP	0.000009
+T	3	empathetic	S[adj]\NP	0.999911	N	0.000017	(S[adj]\NP)/PP	0.000014	S[pss]\NP	0.000008	(S[adj]\NP)/(S[to]\NP)	0.000005
+T	4	.	.	0.999996	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:665cbbb7ae068e06	Everyone is honest or patient .
+T	0	Everyone	NP	0.999986	NP[expl]	0.000005	N	0.000002	N/N	0.000001	S/S	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999909	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000018	(S[dcl]\NP)/(S[pss]\NP)	0.000015	S[dcl]\NP	0.000015	(S[pt]\NP)/(S[adj]\NP)	0.000005
+T	2	honest	S[adj]\NP	0.999865	(S[adj]\NP)/PP	0.000041	N	0.000029	(S[adj]\NP)/(S[adj]\NP)	0.000007	S[pss]\NP	0.000006
+T	3	or	conj	0.999984	(N/N)\(N/N)	0.000005	NP	0.000001	N/N	0.000001	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001
+T	4	patient	S[adj]\NP	0.999868	N	0.000035	(S[adj]\NP)/PP	0.000033	S[pss]\NP	0.000006	(S[adj]\NP)/(S[adj]\NP)	0.000006
+T	5	.	.	0.999992	S	0.000002	(NP[nb]/N)\NP	0.000001	N	0.000001	:	0.000001
+S	fnv1a64:67a5788b0f10028b	Max is an impus and a numpus .
+T	0	Max	N	0.999984	N/N	0.000007	NP	0.000002	,	0.000002	NP\NP	0.000001
+T	1	is	(S[dcl]\NP)/NP	0.999957	S[dcl]\NP	0.000007	((S[dcl]\NP)/PP)/NP	0.000006	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000003	((S[dcl]\NP)/(S[adj]\NP))/NP	0.000002
+T	2	an	NP[nb]/N	0.999993	NP/NP	0.000001	NP	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	3	impus	N	0.999987	N/N	0.000006	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	4	and	conj	0.999989	(N/N)\(N/N)	0.000003	NP	0.000001	N/N	0.000001
+T	5	a	NP[nb]/N	0.999993	NP/NP	0.000001	(N/N)/N	0.000001	NP	0.000001	N/N	0.000001
+T	6	numpus	N	0.999983	N/N	0.000010	,	0.000002	N\N	0.000001	NP\NP	0.000001
+T	7	.	.	0.999998
+S	fnv1a64:67e0116d141efd18	Fae is a brimpus and Max is a lorpus .
+T	0	Fae	N	0.999839	N/N	0.000092	NP\NP	0.000010	NP	0.000010	N\N	0.000007
+T	1	is	(S[dcl]\NP)/NP	0.999943	S[dcl]\NP	0.000008	((S[dcl]\NP)/PP)/NP	0.000006	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005	(S\NP)/(S\NP)	0.000005
+T	2	a	NP[nb]/N	0.999990	NP/NP	0.000002	NP	0.000001	N/N	0.000001	(N/N)/N	0.000001
+T	3	brimpus	N	0.999987	N/N	0.000006	,	0.000002	(S\NP)\(S\NP)	0.000001	NP\NP	0.000001
+T	4	and	conj	0.999989	(N/N)\(N/N)	0.000002	NP	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	5	Max	N	0.999973	N/N	0.000012	NP\NP	0.000005	NP	0.000003	,	0.000001
+T	6	is	(S[dcl]\NP)/NP	0.999951	S[dcl]\NP	0.000009	((S[dcl]\NP)/PP)/NP	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004	(S\NP)/(S\NP)	0.000003
+T	7	a	NP[nb]/N	0.999988	NP/NP	0.000002	NP	0.000002	N/N	0.000001	(N/N)/N	0.000001
+T	8	lorpus	N	0.999987	N/N	0.000005	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	9	.	.	0.999997	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:6aece0b3fb3b37aa	Bill does not eat Colin .
+T	0	Bill	N	0.999700	N/N	0.000257	NP\NP	0.000020	NP	0.000002	,	0.000002
+T	1	does	(S[dcl]\NP)/(S[b]\NP)	0.999908	((S[dcl]\NP)\NP)/(S[b]\NP)	0.000066	(S[dcl]\NP)/NP	0.000004	S[dcl]\NP	0.000003	(S[b]\NP)/(S[b]\NP)	0.000003
+T	2	not	(S\NP)\(S\NP)	0.999932	(S[adj]\NP)/(S[adj]\NP)	0.000012	(S\NP)/(S\NP)	0.000010	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000008	S\S	0.000006
+T	3	eat	(S[b]\NP)/NP	0.999828	((S[b]\NP)/(S[to]\NP))/NP	0.000054	((S[b]\NP)/PP)/NP	0.000025	((S[b]\NP)/S[qem])/NP	0.000011	((S[b]\NP)/(S[adj]\NP))/NP	0.000011
+T	4	Colin	N	0.999886	NP\NP	0.000065	N/N	0.000024	S[adj]\NP	0.000003	S	0.000002
+T	5	.	.	0.999995	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:6b2def0f401aa936	If Goofy is creative or determined , then he is successful .
+T	0	If	(S/S)/S[dcl]	0.999712	(S/S)/(S[dcl]\NP)	0.000128	((S/S)/(S[b]\NP))/NP	0.000042	((S/S)/(S[pt]\NP))/NP	0.000027	S/S	0.000012
+T	1	Goofy	N	0.999895	N/N	0.000048	NP	0.000023	N\N	0.000009	S[adj]\NP	0.000003
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999907	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000017	(S[dcl]\NP)/(S[pss]\NP)	0.000017	S[dcl]\NP	0.000013	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000008
+T	3	creative	S[adj]\NP	0.999897	S[pss]\NP	0.000017	(S[adj]\NP)/PP	0.000011	N	0.000010	(S[adj]\NP)/(S[to]\NP)	0.000007
+T	4	or	conj	0.999985	(N/N)\(N/N)	0.000004	N/N	0.000001	NP	0.000001	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001
+T	5	determined	S[adj]\NP	0.999904	S[pss]\NP	0.000014	N	0.000013	(S[adj]\NP)/PP	0.000010	(S[adj]\NP)/(S[to]\NP)	0.000007
+T	6	,	,	0.999999
+T	7	then	S/S	0.999953	(S/S)\(S/S)	0.000006	S	0.000004	N	0.000003	S[frg]	0.000003
+T	8	he	NP	0.999985	N	0.000004	N/N	0.000003	NP[expl]	0.000002	S/S	0.000001
+T	9	is	(S[dcl]\NP)/(S[adj]\NP)	0.999903	(S[dcl]\NP)/(S[pss]\NP)	0.000021	S[dcl]\NP	0.000020	(S[dcl]\NP)/NP	0.000013	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000009
+T	10	successful	S[adj]\NP	0.999907	N	0.000016	(S[adj]\NP)/PP	0.000010	S[pss]\NP	0.000010	(S[adj]\NP)/(S[to]\NP)	0.000007
+T	11	.	.	0.999995	S	0.000001	:	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:6cd0cf47f4a100d0	Rex is a brimpus and Alex is an impus .
+T	0	Rex	N	0.999889	N/N	0.000073	NP\NP	0.000018	NP	0.000005	N\N	0.000003
+T	1	is	(S[dcl]\NP)/NP	0.999951	S[dcl]\NP	0.000008	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005	((S[dcl]\NP)/PP)/NP	0.000005	(S\NP)/(S\NP)	0.000003
+T	2	a	NP[nb]/N	0.999990	NP/NP	0.000002	N/N	0.000001	NP	0.000001	(N/N)/N	0.000001
+T	3	brimpus	N	0.999987	N/N	0.000006	,	0.000002	N\N	0.000001	(S\NP)\(S\NP)	0.000001
+T	4	and	conj	0.999990	(N/N)\(N/N)	0.000002	NP	0.000001
+T	5	Alex	N	0.999871	N/N	0.000075	NP\NP	0.000025	NP	0.000010	N\N	0.000003
+T	6	is	(S[dcl]\NP)/NP	0.999958	S[dcl]\NP	0.000007	((S[dcl]\NP)/PP)/NP	0.000004	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004	((S[dcl]\NP)/S[em])/NP	0.000002
+T	7	an	NP[nb]/N	0.999990	NP	0.000002	NP/NP	0.000002	N/N	0.000001	(N/N)/N	0.000001
+T	8	impus	N	0.999990	N/N	0.000004	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	9	.	.	0.999998
+S	fnv1a64:6d05bc3aeb0a3b53	Something is not red .
+T	0	Something	NP	0.999975	NP[expl]	0.000007	N	0.000005	N/N	0.000002	S/S	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999842	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000041	(S[dcl]\NP)/NP	0.000021	(S[dcl]\NP)/(S[pss]\NP)	0.000018	S[dcl]\NP	0.000015
+T	2	not	(S\NP)\(S\NP)	0.999931	(S[adj]\NP)/(S[adj]\NP)	0.000017	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000010	(S\NP)/(S\NP)	0.000007	S\S	0.000005
+T	3	red	S[adj]\NP	0.999797	N	0.000064	S[pss]\NP	0.000012	(S\NP)\(S\NP)	0.000012	(S[adj]\NP)\(S[adj]\NP)	0.000012
+T	4	.	.	0.999994	S	0.000001	(NP[nb]/N)\NP	0.000001	N	0.000001
+S	fnv1a64:6d3083e914f2b793	Beckham is either creative or uninspired , but not both .
+T	0	Beckham	N	0.999976	NP\NP	0.000010	N/N	0.000008	,	0.000001	N\N	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999910	(S[dcl]\NP)/(S[pss]\NP)	0.000016	S[dcl]\NP	0.000016	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000015	(S[dcl]\NP)/NP	0.000008
+T	2	either	(S[adj]\NP)/(S[adj]\NP)	0.999853	(S\NP)\(S\NP)	0.000033	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000020	(S[adj]\NP)/PP	0.000012	(S\NP)/(S\NP)	0.000009
+T	3	creative	S[adj]\NP	0.999920	(S[adj]\NP)/PP	0.000013	N	0.000011	S[pss]\NP	0.000008	(S[adj]\NP)/(S[adj]\NP)	0.000005
+T	4	or	conj	0.999984	(N/N)\(N/N)	0.000003	NP	0.000002	(PP\PP)/(PP\PP)	0.000001	(NP\NP)/(NP\NP)	0.000001
+T	5	uninspired	S[adj]\NP	0.999918	(S[adj]\NP)/PP	0.000011	N	0.000011	S[pss]\NP	0.000009	(S[adj]\NP)/(S[to]\NP)	0.000005
+T	6	,	,	0.999999
+T	7	but	conj	0.999567	((S\NP)\(S\NP))/NP	0.000062	N/N	0.000029	(N/N)\(N/N)	0.000028	(NP\NP)/(NP\NP)	0.000025
+T	8	not	NP/NP	0.931458	conj\conj	0.030844	S[frg]/NP	0.015164	PP/NP	0.007786	S/S	0.002705
+T	9	both	S[adj]\NP	0.427744	NP	0.360388	N	0.161061	S	0.011074	S/S	0.005328
+T	10	.	.	0.999998
+S	fnv1a64:6d5c26c9d9a1d8e1	Dumpuses are lempuses and jompuses .
+T	0	Dumpuses	N	0.999985	NP\NP	0.000005	N/N	0.000004	N\N	0.000001	,	0.000001
+T	1	are	(S[dcl]\NP)/NP	0.999933	S[dcl]/NP	0.000011	S[dcl]\NP	0.000006	(S[b]\NP)/NP	0.000005	((S[dcl]\NP)/PP)/NP	0.000004
+T	2	lempuses	N	0.999968	N/N	0.000023	NP\NP	0.000003	(S\NP)\(S\NP)	0.000001	N\N	0.000001
+T	3	and	conj	0.999989	(N/N)\(N/N)	0.000003	NP	0.000001	N/N	0.000001
+T	4	jompuses	N	0.999977	N/N	0.000009	NP\NP	0.000008	,	0.000001	(S\NP)\(S\NP)	0.000001
+T	5	.	.	0.999997	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:6e72686d49910461	Everyone is rational or emotional ( or both ) .
+T	0	Everyone	NP	0.999981	N	0.000005	NP[expl]	0.000004	N/N	0.000002	S/S	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999901	(S[dcl]\NP)/(S[pss]\NP)	0.000017	S[dcl]\NP	0.000017	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000013	(S[dcl]\NP)/NP	0.000012
+T	2	rational	S[adj]\NP	0.999829	N	0.000047	(S[adj]\NP)\(S[adj]\NP)	0.000020	(S[adj]\NP)/PP	0.000019	(S[adj]\NP)/(S[adj]\NP)	0.000009
+T	3	or	conj	0.999984	(N/N)\(N/N)	0.000005	NP	0.000001	N/N	0.000001	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001
+T	4	emotional	S[adj]\NP	0.999748	N	0.000059	(S[adj]\NP)\(S[adj]\NP)	0.000047	(S[adj]\NP)/PP	0.000021	PP	0.000015
+T	5	(	LRB	0.998701	(N/N)/(S[adj]\NP)	0.000120	(N/N)/N	0.000119	(N/N)/NP	0.000092	:	0.000085
+T	6	or	conj	0.997371	((S\NP)\(S\NP))/NP	0.000418	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000337	NP/NP	0.000281	(NP\NP)/(NP\NP)	0.000197
+T	7	both	S[adj]\NP	0.903869	NP	0.057803	N	0.024842	S/S	0.002230	S	0.002149
+T	8	)	RRB	0.999972	:	0.000005	LRB	0.000004	N/N	0.000002	((S\NP)\(S\NP))/NP	0.000001
+T	9	.	.	0.999977	S	0.000010	:	0.000002	(NP[nb]/N)\NP	0.000002	N	0.000002
+S	fnv1a64:6f59afe454bbb2c7	If someone chases Mira and Mira chases Nora then they visit Nora .
+T	0	If	(S/S)/S[dcl]	0.999770	(S/S)/(S[dcl]\NP)	0.000072	((S/S)/(S[b]\NP))/NP	0.000067	((S/S)/(S[pt]\NP))/NP	0.000027	((S/S)\(S/S))/S[dcl]	0.000009
+T	1	someone	NP	0.999977	N	0.000008	NP[expl]	0.000002	N\N	0.000002	N/N	0.000002
+T	2	chases	(S[dcl]\NP)/NP	0.999949	S[dcl]\NP	0.000008	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005	(S\NP)/(S\NP)	0.000004	(S[b]\NP)/NP	0.000003
+T	3	Mira	N	0.999907	N/N	0.000055	NP	0.000010	NP\NP	0.000009	,	0.000002
+T	4	and	conj	0.999988	(N/N)\(N/N)	0.000002	NP	0.000001	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	5	Mira	N	0.999645	NP	0.000123	N/N	0.000103	NP\NP	0.000041	N\N	0.000019
+T	6	chases	(S[dcl]\NP)/NP	0.999941	S[dcl]\NP	0.000011	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000006	(S\NP)/(S\NP)	0.000005	((S[dcl]\NP)/PP)/NP	0.000004
+T	7	Nora	N	0.999964	NP\NP	0.000012	N/N	0.000006	NP	0.000005	(S\NP)\(S\NP)	0.000002
+T	8	then	S/S	0.999886	S\S	0.000023	(S\NP)\(S\NP)	0.000013	(S/S)\(S/S)	0.000008	NP\NP	0.000008
+T	9	they	NP	0.999986	N	0.000003	N/N	0.000002	NP[expl]	0.000002	N\N	0.000001
+T	10	visit	(S[dcl]\NP)/NP	0.999951	S[dcl]\NP	0.000006	(S[b]\NP)/NP	0.000006	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005	((S[dcl]\NP)/S[em])/NP	0.000003
+T	11	Nora	N	0.999970	NP\NP	0.000009	N/N	0.000007	NP	0.000003	(S\NP)\(S\NP)	0.000002
+T	12	.	.	0.999993	(NP[nb]/N)\NP	0.000002	S	0.000002	:	0.000001
+S	fnv1a64:6fb301c270adb1b5	Everything that is a sterpus and an impus and a tumpus is a zumpus and a shumpus and a yumpus .
+T	0	Everything	NP	0.999982	NP[expl]	0.000005	N	0.000004	N/N	0.000002	S/S	0.000001
+T	1	that	(NP\NP)/(S[dcl]\NP)	0.999892	(NP\NP)/(S[b]\NP)	0.000018	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000017	NP\NP	0.000010	(S\S)/(S[dcl]\NP)	0.000007
+T	2	is	(S[dcl]\NP)/NP	0.999945	((S[dcl]\NP)/PP)/NP	0.000012	(S[b]\NP)/NP	0.000008	S[dcl]\NP	0.000006	(S\NP)/(S\NP)	0.000003
+T	3	a	NP[nb]/N	0.999991	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	4	sterpus	N	0.999983	N/N	0.000010	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	5	and	conj	0.999988	(N/N)\(N/N)	0.000003	NP	0.000001	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	6	an	NP[nb]/N	0.999992	N/N	0.000001	NP	0.000001	(N/N)/N	0.000001	NP/NP	0.000001
+T	7	impus	N	0.999991	N/N	0.000004	,	0.000001	NP\NP	0.000001
+T	8	and	conj	0.999989	(N/N)\(N/N)	0.000002	NP	0.000001	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001	N/N	0.000001
+T	9	a	NP[nb]/N	0.999991	N/N	0.000001	NP	0.000001	(N/N)/N	0.000001	NP/NP	0.000001
+T	10	tumpus	N	0.999989	N/N	0.000005	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	11	is	(S[dcl]\NP)/NP	0.999947	S[dcl]\NP	0.000008	((S[dcl]\NP)/PP)/NP	0.000008	(S\NP)/(S\NP)	0.000004	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000003
+T	12	a	NP[nb]/N	0.999991	NP	0.000001	N/N	0.000001	NP/NP	0.000001	(N/N)/N	0.000001
+T	13	zumpus	N	0.999985	N/N	0.000007	,	0.000002	(S\NP)\(S\NP)	0.000001	N\N	0.000001
+T	14	and	conj	0.999988	(N/N)\(N/N)	0.000003	N/N	0.000001	NP	0.000001
+T	15	a	NP[nb]/N	0.999990	N/N	0.000001	NP	0.000001	NP/NP	0.000001	(N/N)/N	0.000001
+T	16	shumpus	N	0.999983	N/N	0.000010	,	0.000002	(S\NP)\(S\NP)	0.000001	NP\NP	0.000001
+T	17	and	conj	0.999988	(N/N)\(N/N)	0.000004	NP	0.000001	N/N	0.000001
+T	18	a	NP[nb]/N	0.999990	NP	0.000002	N/N	0.000001	NP/NP	0.000001	(N/N)/N	0.000001
+T	19	yumpus	N	0.999986	N/N	0.000007	,	0.000002	(S\NP)\(S\NP)	0.000001	NP\NP	0.000001
+T	20	.	.	0.999996	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:724c3d9112445d39	Amber Road is written by Mira Cole .
+T	0	Amber	N/N	0.999976	N	0.000005	NP[nb]/N	0.000005	(N/N)/(N/N)	0.000002	NP/NP	0.000001
+T	1	Road	N	0.999930	N/N	0.000060	NP\NP	0.000003	,	0.000001	N\N	0.000001
+T	2	is	(S[dcl]\NP)/(S[pss]\NP)	0.999877	(S[pss]\NP)/(S[pss]\NP)	0.000061	(S[dcl]\NP[expl])/(S[pss]\NP)	0.000012	(S[dcl]\NP)/(S[adj]\NP)	0.000009	(S[pt]\NP)/(S[pss]\NP)	0.000005
+T	3	written	S[pss]\NP	0.999897	S[adj]\NP	0.000018	(S[pss]\NP)/PP	0.000016	(S[pss]\NP)/(S[to]\NP)	0.000010	S[pt]\NP	0.000008
+T	4	by	((S\NP)\(S\NP))/NP	0.999947	(NP\NP)/NP	0.000012	PP/NP	0.000009	(((S\NP)\(S\NP))/NP)/NP	0.000007	(((S\NP)\(S\NP))/((S\NP)\(S\NP)))/NP	0.000003
+T	5	Mira	N/N	0.999866	NP[nb]/N	0.000037	N	0.000036	NP/NP	0.000018	(N/N)/(N/N)	0.000003
+T	6	Cole	N	0.999754	N/N	0.000209	NP\NP	0.000014	NP	0.000003	NP[nb]/N	0.000003
+T	7	.	.	0.999989	(NP[nb]/N)\NP	0.000004	S	0.000002	:	0.000001	NP[nb]/N	0.000001
+S	fnv1a64:7302badd14b17518	Fae is a brimpus , Fae is a jompus , and Fae is not a lempus .
+T	0	Fae	N	0.999471	N/N	0.000483	NP\NP	0.000016	N\N	0.000004	NP[nb]/N	0.000003
+T	1	is	(S[dcl]\NP)/NP	0.999930	S[dcl]\NP	0.000010	(S\NP)/(S\NP)	0.000008	((S[dcl]\NP)/PP)/NP	0.000007	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000006
+T	2	a	NP[nb]/N	0.999988	NP/NP	0.000002	N/N	0.000002	NP	0.000001	(N/N)/N	0.000001
+T	3	brimpus	N	0.999988	N/N	0.000005	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	4	,	,	0.999999
+T	5	Fae	N	0.999656	N/N	0.000234	NP\NP	0.000080	N\N	0.000004	,	0.000002
+T	6	is	(S[dcl]\NP)/NP	0.999942	S[dcl]\NP	0.000011	((S[dcl]\NP)/PP)/NP	0.000007	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005	(S\NP)/(S\NP)	0.000004
+T	7	a	NP[nb]/N	0.999989	NP/NP	0.000002	N/N	0.000002	NP	0.000001	(N/N)/N	0.000001
+T	8	jompus	N	0.999988	N/N	0.000005	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	9	,	,	1.000000
+T	10	and	conj	0.999978	(N/N)\(N/N)	0.000003	NP	0.000002	(PP\PP)/(PP\PP)	0.000002	N/N	0.000001
+T	11	Fae	N	0.999791	N/N	0.000176	NP\NP	0.000015	NP	0.000002	N\N	0.000002
+T	12	is	(S[dcl]\NP)/NP	0.999934	((S[dcl]\NP)/PP)/NP	0.000019	S[dcl]\NP	0.000007	(S[dcl]\NP)/(S[adj]\NP)	0.000003	(S\NP)/(S\NP)	0.000003
+T	13	not	(S\NP)\(S\NP)	0.999783	NP/NP	0.000081	(S[adj]\NP)/(S[adj]\NP)	0.000024	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000022	S[adj]\NP	0.000012
+T	14	a	NP[nb]/N	0.999988	N/N	0.000002	NP	0.000001	(N/N)/N	0.000001	NP/NP	0.000001
+T	15	lempus	N	0.999986	N/N	0.000006	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	16	.	.	0.999994	(NP[nb]/N)\NP	0.000001	S	0.000001	:	0.000001
+S	fnv1a64:734607e183cdf7e7	Something is red .
+T	0	Something	NP	0.999969	NP[expl]	0.000010	N	0.000004	N/N	0.000003	S/S	0.000002
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999859	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000034	S[dcl]\NP	0.000020	(S[dcl]\NP)/(S[pss]\NP)	0.000015	(S[dcl]\NP)/NP	0.000015
+T	2	red	S[adj]\NP	0.999835	N	0.000021	(S[adj]\NP)/PP	0.000014	(S\NP)\(S\NP)	0.000013	(S[adj]\NP)/NP	0.000013
+T	3	.	.	0.999992	S	0.000002	(NP[nb]/N)\NP	0.000001	N	0.000001	:	0.000001
+S	fnv1a64:74205f65df2db5ac	Alyssa is a geologist .
+T	0	Alyssa	N	0.999987	N/N	0.000002	NP\NP	0.000002	(S\NP)\(S\NP)	0.000002	,	0.000002
+T	1	is	(S[dcl]\NP)/NP	0.999935	((S[dcl]\NP)/PP)/NP	0.000010	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000007	S[dcl]\NP	0.000006	S[dcl]/NP	0.000005
+T	2	a	NP[nb]/N	0.999992	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	3	geologist	N	0.999988	N/N	0.000006	,	0.000002	NP\NP	0.000001
+T	4	.	.	0.999996	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:766f1d1a8b4624de	Every bird either knows the troposphere or reveres Joziah ( or both ) .
+T	0	Every	NP[nb]/N	0.999988	N/N	0.000004	NP/NP	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	1	bird	N	0.999911	N/N	0.000074	,	0.000003	NP\NP	0.000002	N\N	0.000001
+T	2	either	(S\NP)/(S\NP)	0.999862	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000048	(S[dcl]\NP)/(S[dcl]\NP)	0.000023	(S\NP)\(S\NP)	0.000007	NP\NP	0.000007
+T	3	knows	(S[dcl]\NP)/NP	0.999946	S[dcl]\NP	0.000011	(S\NP)/(S\NP)	0.000006	(S[b]\NP)/NP	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004
+T	4	the	NP[nb]/N	0.999956	N/N	0.000026	((S\NP)\(S\NP))/N	0.000004	NP	0.000003	(N/N)/N	0.000002
+T	5	troposphere	N	0.999965	N/N	0.000027	,	0.000002	N\N	0.000001	NP\NP	0.000001
+T	6	or	conj	0.999984	(N/N)\(N/N)	0.000003	NP	0.000002	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	7	reveres	(S[dcl]\NP)/NP	0.999933	S[dcl]\NP	0.000008	(S\NP)/(S\NP)	0.000007	((S[dcl]\NP)/S[em])/NP	0.000005	(S[dcl]\NP)/(S[adj]\NP)	0.000005
+T	8	Joziah	N	0.999974	N/N	0.000018	,	0.000002	N\N	0.000001	(S\NP)\(S\NP)	0.000001
+T	9	(	LRB	0.997418	((S\NP)\(S\NP))/(S[adj]\NP)	0.000494	(N/N)/(S[adj]\NP)	0.000244	((S\NP)\(S\NP))/(S[b]\NP)	0.000174	(N/N)/N	0.000128
+T	10	or	conj	0.999964	(N/N)\(N/N)	0.000003	(NP\NP)/(NP\NP)	0.000003	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000002	NP	0.000002
+T	11	both	NP	0.999754	N	0.000180	S[adj]\NP	0.000009	N/N	0.000007	NP[expl]	0.000005
+T	12	)	RRB	0.999971	LRB	0.000005	:	0.000004	N/N	0.000002	((S\NP)\(S\NP))/NP	0.000001
+T	13	.	.	0.999998	S	0.000001
+S	fnv1a64:780b209cec05c64a	Blue , furry people are kind .
+T	0	Blue	N/N	0.998967	(N/N)/(N/N)	0.000937	NP/NP	0.000017	N	0.000015	(NP\NP)/(NP\NP)	0.000009
+T	1	,	,	0.999998
+T	2	furry	N/N	0.999980	N	0.000009	(N/N)\(N/N)	0.000002	(N/N)/(N/N)	0.000001	NP[nb]/N	0.000001
+T	3	people	N	0.999988	N/N	0.000005	NP\NP	0.000001	,	0.000001	(S\NP)\(S\NP)	0.000001
+T	4	are	(S[dcl]\NP)/(S[adj]\NP)	0.999727	(S[dcl]\NP)/NP	0.000110	S[dcl]\NP	0.000071	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000014	(S[dcl]\NP)/(S[pss]\NP)	0.000010
+T	5	kind	S[adj]\NP	0.998080	N	0.001647	(S[adj]\NP)/PP	0.000104	S[pss]\NP	0.000016	NP\NP	0.000013
+T	6	.	.	0.999997	S	0.000001
+S	fnv1a64:784bd504eaa90790	Ada is not both tall and quiet .
+T	0	Ada	N	0.999917	NP\NP	0.000057	N/N	0.000011	(NP\NP)\(NP\NP)	0.000001	,	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999879	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000031	S[dcl]\NP	0.000021	(S[dcl]\NP)/(S[pss]\NP)	0.000012	(S[dcl]\NP)/NP	0.000011
+T	2	not	(S\NP)\(S\NP)	0.999946	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000010	(S[adj]\NP)/(S[adj]\NP)	0.000009	S[adj]\NP	0.000006	(S\NP)/(S\NP)	0.000005
+T	3	both	(S[adj]\NP)/(S[adj]\NP)	0.999749	(S\NP)\(S\NP)	0.000143	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000016	(S[adj]\NP)/PP	0.000012	S[adj]\NP	0.000008
+T	4	tall	S[adj]\NP	0.999844	N	0.000052	(S[adj]\NP)/PP	0.000027	(S[adj]\NP)/(S[adj]\NP)	0.000011	N/N	0.000010
+T	5	and	conj	0.999984	(N/N)\(N/N)	0.000005	NP	0.000001	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	6	quiet	S[adj]\NP	0.999759	N	0.000100	(S[adj]\NP)/PP	0.000037	(S[adj]\NP)/(S[adj]\NP)	0.000015	N/N	0.000015
+T	7	.	.	0.999995	(NP[nb]/N)\NP	0.000002	S	0.000001
+S	fnv1a64:7a969bf6a5e37188	If something is nice and young then it is cold .
+T	0	If	(S/S)/S[dcl]	0.999802	(S/S)/(S[dcl]\NP)	0.000072	((S/S)/(S[b]\NP))/NP	0.000042	((S/S)/(S[pt]\NP))/NP	0.000026	((S/S)\(S/S))/S[dcl]	0.000009
+T	1	something	NP	0.999976	NP[expl]	0.000006	N	0.000004	N/N	0.000003	S/S	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999844	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000035	S[dcl]\NP	0.000023	(S[dcl]\NP)/NP	0.000017	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000015
+T	3	nice	S[adj]\NP	0.999918	N	0.000014	(S\NP)\(S\NP)	0.000008	N/N	0.000007	(S[adj]\NP)/PP	0.000006
+T	4	and	conj	0.999973	(N/N)\(N/N)	0.000009	NP	0.000003	N/N	0.000002	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001
+T	5	young	S[adj]\NP	0.999894	N	0.000028	(S\NP)\(S\NP)	0.000007	S[pss]\NP	0.000007	(S[adj]\NP)/PP	0.000006
+T	6	then	S/S	0.999928	S\S	0.000006	N	0.000006	S	0.000006	(S/S)\(S/S)	0.000006
+T	7	it	NP	0.999979	NP[expl]	0.000010	N/N	0.000002	N	0.000002
+T	8	is	(S[dcl]\NP)/(S[adj]\NP)	0.999803	(S[dcl]\NP)/NP	0.000061	S[dcl]\NP	0.000045	(S[dcl]\NP)/(S[pss]\NP)	0.000017	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000016
+T	9	cold	S[adj]\NP	0.999827	N	0.000066	S[pss]\NP	0.000014	(S[adj]\NP)/PP	0.000010	(S\NP)\(S\NP)	0.000008
+T	10	.	.	0.999992	S	0.000003	:	0.000001
+S	fnv1a64:7c270b544e115fd1	Everything that is a lorpus and a tumpus and a rompus is a lempus and a vumpus and a wumpus .
+T	0	Everything	NP	0.999982	NP[expl]	0.000005	N	0.000004	N/N	0.000002	S/S	0.000001
+T	1	that	(NP\NP)/(S[dcl]\NP)	0.999879	(NP\NP)/(S[b]\NP)	0.000019	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000018	NP\NP	0.000014	(S\S)/(S[dcl]\NP)	0.000008
+T	2	is	(S[dcl]\NP)/NP	0.999944	((S[dcl]\NP)/PP)/NP	0.000012	S[dcl]\NP	0.000006	(S[b]\NP)/NP	0.000006	(S\NP)/(S\NP)	0.000003
+T	3	a	NP[nb]/N	0.999990	NP/NP	0.000002	N/N	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	4	lorpus	N	0.999980	N/N	0.000012	,	0.000002	(S\NP)\(S\NP)	0.000001	NP\NP	0.000001
+T	5	and	conj	0.999988	(N/N)\(N/N)	0.000003	N/N	0.000001	NP	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	6	a	NP[nb]/N	0.999991	N/N	0.000001	(N/N)/N	0.000001	NP/NP	0.000001	NP	0.000001
+T	7	tumpus	N	0.999986	N/N	0.000008	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	8	and	conj	0.999989	(N/N)\(N/N)	0.000002	NP	0.000001	N/N	0.000001	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001
+T	9	a	NP[nb]/N	0.999991	N/N	0.000001	NP	0.000001	(N/N)/N	0.000001	NP/NP	0.000001
+T	10	rompus	N	0.999990	N/N	0.000004	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	11	is	(S[dcl]\NP)/NP	0.999942	S[dcl]\NP	0.000009	((S[dcl]\NP)/PP)/NP	0.000008	(S\NP)/(S\NP)	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004
+T	12	a	NP[nb]/N	0.999991	N/N	0.000001	NP	0.000001	NP/NP	0.000001	(N/N)/N	0.000001
+T	13	lempus	N	0.999980	N/N	0.000012	,	0.000002	(S\NP)\(S\NP)	0.000001	NP\NP	0.000001
+T	14	and	conj	0.999988	(N/N)\(N/N)	0.000003	N/N	0.000001	NP	0.000001
+T	15	a	NP[nb]/N	0.999990	N/N	0.000001	NP/NP	0.000001	NP	0.000001	(N/N)/N	0.000001
+T	16	vumpus	N	0.999984	N/N	0.000008	,	0.000002	(S\NP)\(S\NP)	0.000001	NP\NP	0.000001
+T	17	and	conj	0.999987	(N/N)\(N/N)	0.000004	NP	0.000001	N/N	0.000001
+T	18	a	NP[nb]/N	0.999990	NP	0.000001	N/N	0.000001	NP/NP	0.000001	(N/N)/N	0.000001
+T	19	wumpus	N	0.999985	N/N	0.000007	,	0.000002	(S\NP)\(S\NP)	0.000001	N\N	0.000001
+T	20	.	.	0.999996	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:7ce34e0ef3553f04	If Kora is either cautious or impulsive ( but not both ) , then she is successful .
+T	0	If	(S/S)/S[dcl]	0.999721	(S/S)/(S[dcl]\NP)	0.000115	((S/S)/(S[b]\NP))/NP	0.000052	((S/S)/(S[pt]\NP))/NP	0.000024	S/S	0.000009
+T	1	Kora	N	0.999972	N/N	0.000013	NP	0.000002	,	0.000002	NP\NP	0.000002
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999857	(S[dcl]\NP)/NP	0.000044	S[dcl]\NP	0.000030	(S[dcl]\NP)/(S[pss]\NP)	0.000018	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000010
+T	3	either	(S[adj]\NP)/(S[adj]\NP)	0.999893	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000023	(S\NP)\(S\NP)	0.000014	(S[adj]\NP)/PP	0.000009	(S\NP)/(S\NP)	0.000009
+T	4	cautious	S[adj]\NP	0.999911	(S[adj]\NP)/PP	0.000020	N	0.000011	S[pss]\NP	0.000008	(S[adj]\NP)/(S[to]\NP)	0.000006
+T	5	or	conj	0.999981	(N/N)\(N/N)	0.000005	NP	0.000002	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	6	impulsive	S[adj]\NP	0.999901	(S[adj]\NP)/PP	0.000013	N	0.000010	(S[adj]\NP)/(S[to]\NP)	0.000009	S[pss]\NP	0.000009
+T	7	(	LRB	0.995093	(S/S)/S[dcl]	0.000506	((S\NP)\(S\NP))/S	0.000349	(((S\NP)\(S\NP))\((S\NP)\(S\NP)))/NP	0.000241	(N/N)/(S[adj]\NP)	0.000237
+T	8	but	conj	0.999612	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000030	conj/conj	0.000029	(NP\NP)/(NP\NP)	0.000025	(N/N)\(N/N)	0.000025
+T	9	not	NP/NP	0.952998	conj\conj	0.034252	S[frg]/NP	0.003995	S/S	0.002042	PP/NP	0.001054
+T	10	both	NP	0.910116	S[adj]\NP	0.068364	N	0.010803	S/S	0.001379	NP[nb]/N	0.001288
+T	11	)	RRB	0.999977	:	0.000003	LRB	0.000002	N/N	0.000002	((S\NP)\(S\NP))/NP	0.000001
+T	12	,	,	0.999998
+T	13	then	S/S	0.999960	(S/S)\(S/S)	0.000005	S	0.000004	N	0.000003	NP/NP	0.000003
+T	14	she	NP	0.999952	N	0.000029	N/N	0.000004	NP[expl]	0.000003	N\N	0.000002
+T	15	is	(S[dcl]\NP)/(S[adj]\NP)	0.999902	(S[dcl]\NP)/(S[pss]\NP)	0.000026	S[dcl]\NP	0.000019	(S[dcl]\NP)/NP	0.000011	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000008
+T	16	successful	S[adj]\NP	0.999893	(S[adj]\NP)/PP	0.000015	N	0.000014	S[pss]\NP	0.000013	(S[adj]\NP)/(S[to]\NP)	0.000007
+T	17	.	.	0.999993	S	0.000002	:	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:7ecc5f3ec529b309	Mira is quiet or tall .
+T	0	Mira	N	0.999892	NP	0.000022	NP\NP	0.000019	N/N	0.000017	N\N	0.000005
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999835	S[dcl]\NP	0.000046	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000036	(S[dcl]\NP)/NP	0.000013	(S[dcl]\NP)/(S[pss]\NP)	0.000009
+T	2	quiet	S[adj]\NP	0.999842	N	0.000057	(S[adj]\NP)/PP	0.000024	N/N	0.000012	(S[adj]\NP)/(S[adj]\NP)	0.000011
+T	3	or	conj	0.999987	(N/N)\(N/N)	0.000003	NP	0.000001	(NP\NP)/(NP\NP)	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	4	tall	S[adj]\NP	0.999863	N	0.000041	(S[adj]\NP)/PP	0.000021	N/N	0.000011	(S[adj]\NP)/(S[adj]\NP)	0.000008
+T	5	.	.	0.999993	(NP[nb]/N)\NP	0.000003	S	0.000001
+S	fnv1a64:7ee4175e03b7b99f	If someone chases Mira then they do not like Mira .
+T	0	If	(S/S)/S[dcl]	0.999823	(S/S)/(S[dcl]\NP)	0.000061	((S/S)/(S[b]\NP))/NP	0.000041	((S/S)/(S[pt]\NP))/NP	0.000021	((S/S)\(S/S))/S[dcl]	0.000006
+T	1	someone	NP	0.999982	N	0.000005	NP[expl]	0.000003	S/S	0.000001	N\N	0.000001
+T	2	chases	(S[dcl]\NP)/NP	0.999945	S[dcl]\NP	0.000007	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000006	((S[dcl]\NP)/PP)/NP	0.000005	(S[b]\NP)/NP	0.000004
+T	3	Mira	N	0.999173	NP	0.000701	N/N	0.000027	NP\NP	0.000015	(S\NP)\(S\NP)	0.000011
+T	4	then	S/S	0.999930	(S/S)\(S/S)	0.000008	NP\NP	0.000007	S\S	0.000007	N	0.000006
+T	5	they	NP	0.999988	N	0.000003	NP[expl]	0.000003	N/N	0.000002	S/S	0.000001
+T	6	do	(S[dcl]\NP)/(S[b]\NP)	0.995888	((S[dcl]\NP)\NP)/(S[b]\NP)	0.002674	(S[b]\NP)/(S[b]\NP)	0.001228	(S[pt]\NP)/(S[b]\NP)	0.000044	(S[dcl]\NP)/(S[dcl]\NP)	0.000029
+T	7	not	(S\NP)\(S\NP)	0.999929	(S[adj]\NP)/(S[adj]\NP)	0.000012	(S\NP)/(S\NP)	0.000009	S\S	0.000009	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000005
+T	8	like	(S[b]\NP)/NP	0.999915	((S[b]\NP)/(S[to]\NP))/NP	0.000017	((S[b]\NP)/PP)/NP	0.000014	(S[dcl]\NP)/NP	0.000009	((S[b]\NP)/S[qem])/NP	0.000006
+T	9	Mira	N	0.999093	NP	0.000784	N/N	0.000035	(S\NP)\(S\NP)	0.000012	NP\NP	0.000012
+T	10	.	.	0.999995	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:802b0cd674887e74	Either Edward is selfish or selfless , but not both .
+T	0	Either	S/S	0.999225	NP/NP	0.000109	(S/S)\(S/S)	0.000101	N	0.000098	(S\NP)/(S\NP)	0.000076
+T	1	Edward	N	0.999655	NP\NP	0.000121	N\N	0.000091	N/N	0.000049	NP	0.000024
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999904	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000017	(S[dcl]\NP)/(S[pss]\NP)	0.000015	S[dcl]\NP	0.000015	(S[dcl]\NP)/NP	0.000009
+T	3	selfish	S[adj]\NP	0.999841	(S[adj]\NP)/PP	0.000059	N	0.000028	S[pss]\NP	0.000012	(S[adj]\NP)/(S[adj]\NP)	0.000007
+T	4	or	conj	0.999989	(N/N)\(N/N)	0.000003	NP	0.000001	N/N	0.000001
+T	5	selfless	S[adj]\NP	0.999872	N	0.000031	(S[adj]\NP)/PP	0.000027	S[pss]\NP	0.000010	(S[adj]\NP)/(S[adj]\NP)	0.000007
+T	6	,	,	0.999999
+T	7	but	conj	0.862194	((S\NP)\(S\NP))/NP	0.066682	S[frg]/NP	0.009917	S/S	0.006429	S\S	0.005430
+T	8	not	S[frg]/NP	0.778590	PP/NP	0.028483	conj\conj	0.022230	NP/NP	0.021035	S/S	0.020613
+T	9	both	N	0.563590	NP	0.246540	S	0.047609	S[adj]\NP	0.041557	S/S	0.022023
+T	10	.	.	0.999994	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:8136356be2eddfa5	All blue , young people are not rough .
+T	0	All	(S[adj]\NP)/(S[adj]\NP)	0.999353	N/N	0.000084	S[adj]\NP	0.000065	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000050	N	0.000044
+T	1	blue	S[adj]\NP	0.836223	(S/S)\(S/S)	0.061343	(S[adj]\NP)/(S[adj]\NP)	0.014643	S/S	0.014370	S[intj]	0.009696
+T	2	,	,	0.999999
+T	3	young	N/N	0.999980	N	0.000004	(NP\NP)/(NP\NP)	0.000003	NP\NP	0.000002	(N/N)\(N/N)	0.000001
+T	4	people	N	0.999990	NP\NP	0.000003	N/N	0.000003	,	0.000001
+T	5	are	(S[dcl]\NP)/(S[adj]\NP)	0.999906	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000021	S[dcl]\NP	0.000013	(S[dcl]\NP)/(S[pss]\NP)	0.000011	(S[dcl]\NP)/PP	0.000008
+T	6	not	(S\NP)\(S\NP)	0.999940	(S[adj]\NP)/(S[adj]\NP)	0.000013	S[adj]\NP	0.000007	S\S	0.000007	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000006
+T	7	rough	S[adj]\NP	0.999890	N	0.000024	(S[adj]\NP)/PP	0.000014	S[pss]\NP	0.000009	(S[adj]\NP)/NP	0.000007
+T	8	.	.	0.999997	S	0.000001
+S	fnv1a64:82c71f6b67f054cd	Alex is not amenable .
+T	0	Alex	N	0.999919	N/N	0.000046	NP\NP	0.000018	NP	0.000003	,	0.000003
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999896	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000020	S[dcl]\NP	0.000017	(S[dcl]\NP)/(S[pss]\NP)	0.000015	(S[dcl]\NP)/PP	0.000010
+T	2	not	(S\NP)\(S\NP)	0.710151	(S[adj]\NP)/(S[adj]\NP)	0.288558	(S\NP)/(S\NP)	0.000327	((S\NP)\(S\NP))\((S\NP)\(S\NP))	0.000126	S\S	0.000119
+T	3	amenable	S[adj]\NP	0.999890	N	0.000020	(S[adj]\NP)/PP	0.000017	(S[adj]\NP)/(S[to]\NP)	0.000009	(S\NP)\(S\NP)	0.000008
+T	4	.	.	0.999996	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:8359b51337de1dbd	Everything that is a jompus and a vumpus and a lorpus is not a grimpus .
+T	0	Everything	NP	0.999980	N	0.000006	NP[expl]	0.000004	S/S	0.000002	N/N	0.000002
+T	1	that	(NP\NP)/(S[dcl]\NP)	0.999914	(NP\NP)/(S[b]\NP)	0.000015	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000014	NP\NP	0.000009	(S\S)/(S[dcl]\NP)	0.000006
+T	2	is	(S[dcl]\NP)/NP	0.999939	((S[dcl]\NP)/PP)/NP	0.000016	(S[b]\NP)/NP	0.000009	S[dcl]\NP	0.000004	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000002
+T	3	a	NP[nb]/N	0.999988	NP/NP	0.000002	N/N	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	4	jompus	N	0.999978	N/N	0.000014	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	5	and	conj	0.999987	(N/N)\(N/N)	0.000003	NP	0.000001	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	6	a	NP[nb]/N	0.999989	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	7	vumpus	N	0.999984	N/N	0.000008	,	0.000002	(S\NP)\(S\NP)	0.000001	NP\NP	0.000001
+T	8	and	conj	0.999989	(N/N)\(N/N)	0.000002	NP	0.000001	N/N	0.000001	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001
+T	9	a	NP[nb]/N	0.999989	NP/NP	0.000001	NP	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	10	lorpus	N	0.999987	N/N	0.000006	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	11	is	(S[dcl]\NP)/NP	0.999940	((S[dcl]\NP)/PP)/NP	0.000017	S[dcl]\NP	0.000006	(S[b]\NP)/NP	0.000004	S[dcl]/NP	0.000003
+T	12	not	(S\NP)\(S\NP)	0.999931	(S[adj]\NP)/(S[adj]\NP)	0.000009	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000009	NP/NP	0.000008	(S\NP)/(S\NP)	0.000007
+T	13	a	NP[nb]/N	0.999989	N/N	0.000002	NP/NP	0.000001	NP	0.000001	(N/N)/N	0.000001
+T	14	grimpus	N	0.999988	N/N	0.000005	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	15	.	.	0.999996	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:83891435f6d01fab	Legend is either a champion or fast .
+T	0	Legend	N	0.999984	N/N	0.000007	,	0.000002	NP\NP	0.000002	N\N	0.000001
+T	1	is	(S[dcl]\NP)/NP	0.999902	S[dcl]\NP	0.000026	((S[dcl]\NP)/PP)/NP	0.000018	(S\NP)/(S\NP)	0.000007	(S[dcl]\NP)/(S[adj]\NP)	0.000007
+T	2	either	NP/NP	0.998877	PP/NP	0.000505	N/NP	0.000102	N/N	0.000066	(S\NP)\(S\NP)	0.000060
+T	3	a	NP[nb]/N	0.999991	N/N	0.000001	(N/N)/N	0.000001	(PP\PP)/N	0.000001	NP/NP	0.000001
+T	4	champion	N	0.999960	N/N	0.000028	S[adj]\NP	0.000002	NP\NP	0.000002	NP	0.000001
+T	5	or	conj	0.999954	(N/N)\(N/N)	0.000007	NP	0.000007	conj/conj	0.000004	(PP\PP)/(PP\PP)	0.000004
+T	6	fast	N	0.892284	S[adj]\NP	0.091710	NP	0.006817	S/S	0.003102	S	0.001285
+T	7	.	.	0.999992	(NP[nb]/N)\NP	0.000003	S	0.000002	N	0.000001
+S	fnv1a64:86890bdc7ed44d6a	Family History is written by Dani Shapiro .
+T	0	Family	N/N	0.999985	N	0.000005	NP/NP	0.000002	(N/N)/(N/N)	0.000001	NP[nb]/N	0.000001
+T	1	History	N	0.999956	N/N	0.000036	NP\NP	0.000002	,	0.000002	N\N	0.000001
+T	2	is	(S[dcl]\NP)/(S[pss]\NP)	0.999920	(S[pss]\NP)/(S[pss]\NP)	0.000037	(S[dcl]\NP[expl])/(S[pss]\NP)	0.000007	(S[dcl]\NP)/(S[adj]\NP)	0.000007	(S[pt]\NP)/(S[pss]\NP)	0.000005
+T	3	written	S[pss]\NP	0.999910	S[adj]\NP	0.000018	(S[pss]\NP)/PP	0.000015	(S[pss]\NP)/S[qem]	0.000007	S[pt]\NP	0.000007
+T	4	by	((S\NP)\(S\NP))/NP	0.999944	PP/NP	0.000012	(NP\NP)/NP	0.000010	(((S\NP)\(S\NP))/NP)/NP	0.000007	(((S\NP)\(S\NP))/((S\NP)\(S\NP)))/NP	0.000002
+T	5	Dani	N/N	0.999959	N	0.000007	NP/NP	0.000007	NP[nb]/N	0.000006	(N/N)/(N/N)	0.000003
+T	6	Shapiro	N	0.999976	N/N	0.000017	,	0.000001	NP\NP	0.000001	NP	0.000001
+T	7	.	.	0.999992	(NP[nb]/N)\NP	0.000003	S	0.000002	:	0.000001
+S	fnv1a64:890d12879bd7c907	All cats are animals that jump .
+T	0	All	NP[nb]/N	0.999989	NP/NP	0.000003	N/N	0.000001	NP	0.000001	(N/N)/N	0.000001
+T	1	cats	N	0.999991	N/N	0.000003	NP\NP	0.000001	,	0.000001
+T	2	are	(S[dcl]\NP)/NP	0.999964	(S[b]\NP)/NP	0.000008	((S[dcl]\NP)/PP)/NP	0.000004	S[dcl]\NP	0.000003	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000002
+T	3	animals	N	0.999991	N/N	0.000003	NP\NP	0.000001	,	0.000001
+T	4	that	(NP\NP)/(S[dcl]\NP)	0.999901	(NP\NP)/(S[b]\NP)	0.000055	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000009	((NP\NP)\(NP\NP))/(S[dcl]\NP)	0.000006	NP\NP	0.000003
+T	5	jump	S[dcl]\NP	0.999771	S[b]\NP	0.000049	(S[dcl]\NP)/PP	0.000047	(S[dcl]\NP)/NP	0.000035	S\NP	0.000016
+T	6	.	.	0.999997	S	0.000001
+S	fnv1a64:8918a1756c5763b8	Stella is a yumpus .
+T	0	Stella	N	0.999981	N/N	0.000006	,	0.000003	NP\NP	0.000002	NP	0.000002
+T	1	is	(S[dcl]\NP)/NP	0.999950	S[dcl]\NP	0.000007	((S[dcl]\NP)/PP)/NP	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004	(S[b]\NP)/NP	0.000003
+T	2	a	NP[nb]/N	0.999990	NP/NP	0.000002	NP	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	3	yumpus	N	0.999983	N/N	0.000007	NP\NP	0.000003	N\N	0.000001	(S\NP)\(S\NP)	0.000001
+T	4	.	.	0.999996	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:89b520cddaf1e9cc	Someone is rational .
+T	0	Someone	NP	0.999980	NP[expl]	0.000005	N	0.000004	N/N	0.000001	S/S	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999897	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000021	S[dcl]\NP	0.000015	(S[dcl]\NP)/(S[pss]\NP)	0.000013	(S[dcl]\NP)/NP	0.000008
+T	2	rational	S[adj]\NP	0.999895	N	0.000029	(S[adj]\NP)/PP	0.000016	(S\NP)\(S\NP)	0.000006	S[pss]\NP	0.000006
+T	3	.	.	0.999984	S	0.000005	N	0.000002	(NP[nb]/N)\NP	0.000001	:	0.000001
+S	fnv1a64:8aaad58d3b7177d1	If something is red then it is kind .
+T	0	If	(S/S)/S[dcl]	0.999805	(S/S)/(S[dcl]\NP)	0.000075	((S/S)/(S[b]\NP))/NP	0.000040	((S/S)/(S[pt]\NP))/NP	0.000023	((S/S)\(S/S))/S[dcl]	0.000008
+T	1	something	NP	0.999970	NP[expl]	0.000011	N/N	0.000003	N	0.000003	S/S	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999812	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000042	(S[dcl]\NP)/NP	0.000032	S[dcl]\NP	0.000023	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000019
+T	3	red	S[adj]\NP	0.999635	N	0.000252	(S[adj]\NP)/PP	0.000023	S[pss]\NP	0.000010	(S[adj]\NP)/(S[to]\NP)	0.000007
+T	4	then	S/S	0.999915	S\S	0.000007	(S\NP)\(S\NP)	0.000007	S	0.000007	(S/S)\(S/S)	0.000006
+T	5	it	NP	0.999976	NP[expl]	0.000011	N/N	0.000003	N	0.000002
+T	6	is	(S[dcl]\NP)/(S[adj]\NP)	0.999839	(S[dcl]\NP)/NP	0.000047	S[dcl]\NP	0.000027	(S[dcl]\NP)/(S[pss]\NP)	0.000019	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000011
+T	7	kind	S[adj]\NP	0.999275	N	0.000562	(S[adj]\NP)/PP	0.000040	S[pss]\NP	0.000014	(S[adj]\NP)/(S[to]\NP)	0.000013
+T	8	.	.	0.999986	S	0.000005	:	0.000001	(NP[nb]/N)\NP	0.000001	N	0.000001
+S	fnv1a64:8c2af656f4139cf8	If an animal barks , then Jane does not like it .
+T	0	If	(S/S)/S[dcl]	0.999840	(S/S)/(S[dcl]\NP)	0.000050	((S/S)/(S[b]\NP))/NP	0.000035	((S/S)/(S[pt]\NP))/NP	0.000026	((S/S)\(S/S))/S[dcl]	0.000009
+T	1	an	NP[nb]/N	0.999992	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	2	animal	N	0.999989	N/N	0.000005	,	0.000001	NP\NP	0.000001	N\N	0.000001
+T	3	barks	S[dcl]\NP	0.999772	S[b]\NP	0.000062	(S[dcl]\NP)/PP	0.000038	S[pt]\NP	0.000033	S\NP	0.000016
+T	4	,	,	1.000000
+T	5	then	S/S	0.999963	(S/S)\(S/S)	0.000005	S	0.000003	NP/NP	0.000002	S\S	0.000002
+T	6	Jane	N	0.999987	N/N	0.000003	,	0.000003	NP	0.000001	N\N	0.000001
+T	7	does	(S[dcl]\NP)/(S[b]\NP)	0.999802	((S[dcl]\NP)\NP)/(S[b]\NP)	0.000157	(S[b]\NP)/(S[b]\NP)	0.000014	(S[dcl]\NP)/NP	0.000003	(S[dcl]\NP)/(S[dcl]\NP)	0.000003
+T	8	not	(S\NP)\(S\NP)	0.999928	(S[adj]\NP)/(S[adj]\NP)	0.000013	(S\NP)/(S\NP)	0.000010	S\S	0.000009	((S\NP)\(S\NP))\((S\NP)\(S\NP))	0.000005
+T	9	like	(S[b]\NP)/NP	0.999929	((S[b]\NP)/PP)/NP	0.000015	((S[b]\NP)/(S[to]\NP))/NP	0.000013	((S[b]\NP)/S[qem])/NP	0.000007	((S[b]\NP)/(S[ng]\NP))/NP	0.000007
+T	10	it	NP	0.999984	NP[expl]	0.000006	N	0.000003	N/N	0.000002
+T	11	.	.	0.999996	S	0.000001
+S	fnv1a64:8d18758100245ac2	Colin is not a bird .
+T	0	Colin	N	0.999978	N/N	0.000015	NP\NP	0.000002	,	0.000001	N\N	0.000001
+T	1	is	(S[dcl]\NP)/NP	0.999943	((S[dcl]\NP)/PP)/NP	0.000020	S[dcl]\NP	0.000004	(S[dcl]\NP)/(S[adj]\NP)	0.000003	(S[b]\NP)/NP	0.000003
+T	2	not	(S\NP)\(S\NP)	0.999920	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000013	(S[adj]\NP)/(S[adj]\NP)	0.000012	NP/NP	0.000010	(S\NP)/(S\NP)	0.000007
+T	3	a	NP[nb]/N	0.999991	NP	0.000001	NP/NP	0.000001	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	4	bird	N	0.999967	N/N	0.000023	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	5	.	.	0.999997	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:8d269046d0bfb4b1	All humans are mortal .
+T	0	All	NP[nb]/N	0.999990	NP/NP	0.000002	NP	0.000002	N/N	0.000001	(N/N)/N	0.000001
+T	1	humans	N	0.999990	N/N	0.000003	NP\NP	0.000002	,	0.000001
+T	2	are	(S[dcl]\NP)/(S[adj]\NP)	0.999911	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000016	(S[dcl]\NP)/(S[pss]\NP)	0.000016	S[dcl]\NP	0.000012	(S[dcl]\NP)/NP	0.000008
+T	3	mortal	S[adj]\NP	0.999856	N	0.000064	(S[adj]\NP)/PP	0.000016	S[pss]\NP	0.000011	PP	0.000004
+T	4	.	.	0.999996	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:8d831255513f2785	Some dogs that Nora does not chase are calm .
+T	0	Some	NP[nb]/N	0.999990	NP	0.000002	(N/N)/N	0.000001	N/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	1	dogs	N	0.999987	NP\NP	0.000003	N/N	0.000003	,	0.000001	NP	0.000001
+T	2	that	(NP\NP)/(S[dcl]/NP)	0.999761	((S\NP)\(S\NP))/(S[dcl]/NP)	0.000041	NP[nb]/N	0.000034	(NP\NP)/S[dcl]	0.000031	((NP\NP)/(S[dcl]\NP))/N	0.000029
+T	3	Nora	N	0.999972	NP\NP	0.000008	N/N	0.000005	NP	0.000003	,	0.000003
+T	4	does	(S[dcl]\NP)/(S[b]\NP)	0.999936	((S[dcl]\NP)\NP)/(S[b]\NP)	0.000031	S[dcl]\NP	0.000009	(S[dcl]\NP)/NP	0.000006	S[adj]\NP	0.000002
+T	5	not	(S\NP)\(S\NP)	0.999949	(S[adj]\NP)/(S[adj]\NP)	0.000007	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000006	(S\NP)/(S\NP)	0.000005	S\S	0.000004
+T	6	chase	(S[b]\NP)/NP	0.999924	((S[b]\NP)/PP)/NP	0.000014	((S[b]\NP)/(S[to]\NP))/NP	0.000009	((S[b]\NP)/S[qem])/NP	0.000007	S[b]\NP	0.000006
+T	7	are	(S[dcl]\NP)/(S[adj]\NP)	0.999819	S[dcl]\NP	0.000069	(S[dcl]\NP)/NP	0.000030	(S[dcl]\NP)/(S[pss]\NP)	0.000019	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000016
+T	8	calm	S[adj]\NP	0.999845	N	0.000028	(S[adj]\NP)/PP	0.000018	(S[adj]\NP)/(S[to]\NP)	0.000015	S[pss]\NP	0.000013
+T	9	.	.	0.999998
+S	fnv1a64:8db853762cf8a1e9	Mira is either quiet or tall .
+T	0	Mira	N	0.999919	NP\NP	0.000020	NP	0.000014	N/N	0.000009	,	0.000003
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999848	S[dcl]\NP	0.000041	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000032	(S[dcl]\NP)/NP	0.000014	(S[dcl]\NP)/PP	0.000011
+T	2	either	(S[adj]\NP)/(S[adj]\NP)	0.999776	(S\NP)\(S\NP)	0.000103	(S\NP)/(S\NP)	0.000017	(S[adj]\NP)/PP	0.000012	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000010
+T	3	quiet	S[adj]\NP	0.999850	N	0.000046	(S[adj]\NP)/PP	0.000031	(S[adj]\NP)/(S[adj]\NP)	0.000011	N/N	0.000009
+T	4	or	conj	0.999982	(N/N)\(N/N)	0.000005	N/N	0.000001	NP	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	5	tall	S[adj]\NP	0.999881	N	0.000026	(S[adj]\NP)/PP	0.000023	S[pss]\NP	0.000008	N/N	0.000008
+T	6	.	.	0.999995	(NP[nb]/N)\NP	0.000002	S	0.000001
+S	fnv1a64:8eb89fdb681a4ed9	Amiyah is a volunteer .
+T	0	Amiyah	N	0.999960	N/N	0.000029	NP\NP	0.000002	,	0.000001	N\N	0.000001
+T	1	is	(S[dcl]\NP)/NP	0.999959	((S[dcl]\NP)/PP)/NP	0.000006	S[dcl]\NP	0.000004	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004	((S[dcl]\NP)/S[em])/NP	0.000003
+T	2	a	NP[nb]/N	0.999993	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001	NP	0.000001
+T	3	volunteer	N	0.999992	N/N	0.000003	,	0.000001	NP\NP	0.000001
+T	4	.	.	0.999997	S	0.000001
+S	fnv1a64:9185d67dc451df48	Anne is furry .
+T	0	Anne	N	0.999889	N/N	0.000048	NP\NP	0.000028	NP	0.000007	N\N	0.000005
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999828	(S[dcl]\NP)/NP	0.000042	S[dcl]\NP	0.000031	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000021	(S[dcl]\NP)/(S[pss]\NP)	0.000016
+T	2	furry	S[adj]\NP	0.999669	N	0.000216	N/N	0.000027	(S[adj]\NP)/PP	0.000012	S[pss]\NP	0.000009
+T	3	.	.	0.999991	(NP[nb]/N)\NP	0.000003	S	0.000002	N	0.000001
+S	fnv1a64:9345eb641a14d62c	Fae is a tumpus and a grimpus .
+T	0	Fae	N	0.999890	N/N	0.000064	NP	0.000012	NP\NP	0.000006	S[adj]\NP	0.000004
+T	1	is	(S[dcl]\NP)/NP	0.999940	S[dcl]\NP	0.000010	((S[dcl]\NP)/PP)/NP	0.000007	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005	S[dcl]/NP	0.000004
+T	2	a	NP[nb]/N	0.999993	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001	NP	0.000001
+T	3	tumpus	N	0.999973	N/N	0.000019	,	0.000002	N\N	0.000001	(S\NP)\(S\NP)	0.000001
+T	4	and	conj	0.999987	(N/N)\(N/N)	0.000004	NP	0.000001	N/N	0.000001	N	0.000001
+T	5	a	NP[nb]/N	0.999992	NP/NP	0.000001	NP	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	6	grimpus	N	0.999986	N/N	0.000006	,	0.000002	N\N	0.000001	(S\NP)\(S\NP)	0.000001
+T	7	.	.	0.999997	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:9351dfdf675610b0	Someone is not rational .
+T	0	Someone	NP	0.999979	NP[expl]	0.000005	N	0.000004	S/S	0.000001	N/N	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999911	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000020	(S[dcl]\NP)/(S[pss]\NP)	0.000014	S[dcl]\NP	0.000010	(S[dcl]\NP)/NP	0.000007
+T	2	not	(S\NP)\(S\NP)	0.999822	(S[adj]\NP)/(S[adj]\NP)	0.000106	(S\NP)/(S\NP)	0.000012	S\S	0.000010	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000009
+T	3	rational	S[adj]\NP	0.999899	N	0.000020	(S[adj]\NP)/PP	0.000017	(S[adj]\NP)/(S[to]\NP)	0.000007	S[pss]\NP	0.000007
+T	4	.	.	0.999987	S	0.000004	(NP[nb]/N)\NP	0.000002	N	0.000001	:	0.000001
+S	fnv1a64:9367bf32a4865fd2	All plates that do not glow are not red .
+T	0	All	NP[nb]/N	0.999988	N/N	0.000002	NP	0.000001	(N/N)/N	0.000001	NP/NP	0.000001
+T	1	plates	N	0.999982	(S\NP)\(S\NP)	0.000004	NP\NP	0.000002	N/N	0.000002	,	0.000002
+T	2	that	(NP\NP)/(S[dcl]\NP)	0.999943	(NP\NP)/(S[b]\NP)	0.000014	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000011	NP\NP	0.000004	((NP\NP)\(NP\NP))/(S[dcl]\NP)	0.000004
+T	3	do	(S[dcl]\NP)/(S[b]\NP)	0.999084	((S[dcl]\NP)\NP)/(S[b]\NP)	0.000529	(S[b]\NP)/(S[b]\NP)	0.000163	(S[dcl]\NP)/NP	0.000049	(S[dcl]\NP)/(S[dcl]\NP)	0.000040
+T	4	not	(S\NP)\(S\NP)	0.999950	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000008	(S[adj]\NP)/(S[adj]\NP)	0.000007	S\S	0.000004	((S\NP)\(S\NP))\((S\NP)\(S\NP))	0.000004
+T	5	glow	S[b]\NP	0.999481	(S[b]\NP)/S[qem]	0.000287	(S[b]\NP)/PP	0.000045	(S[b]\NP)/NP	0.000033	N	0.000029
+T	6	are	(S[dcl]\NP)/(S[adj]\NP)	0.999704	(S[dcl]\NP)/(S[pss]\NP)	0.000116	(S[dcl]\NP)/NP	0.000049	S[dcl]\NP	0.000035	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000028
+T	7	not	(S\NP)\(S\NP)	0.999844	(S[adj]\NP)/(S[adj]\NP)	0.000064	S\S	0.000021	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000013	(S\NP)/(S\NP)	0.000010
+T	8	red	S[adj]\NP	0.999640	S[pss]\NP	0.000120	N	0.000035	(S[adj]\NP)/NP	0.000027	(S[adj]\NP)/PP	0.000024
+T	9	.	.	0.999998
+S	fnv1a64:95ab89ce4a6c09f4	John has at least one child .
+T	0	John	N	0.995874	NP	0.002955	N/N	0.000687	N\N	0.000216	NP\NP	0.000043
+T	1	has	(S[dcl]\NP)/NP	0.999869	((S[dcl]\NP)/PP)/NP	0.000028	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000019	S[dcl]\NP	0.000013	((S[dcl]\NP)/(S[adj]\NP))/NP	0.000010
+T	2	at	((N/N)/(N/N))/(S[asup]\NP)	0.997490	(N/N)/(S[asup]\NP)	0.001902	(N/N)/(S[adj]\NP)	0.000097	((((S\NP)\(S\NP))/((S\NP)\(S\NP)))/(((S\NP)\(S\NP))/((S\NP)\(S\NP))))/(S[asup]\NP)	0.000094	conj	0.000025
+T	3	least	S[asup]\NP	0.999856	S[adj]\NP	0.000045	((N/N)/(N/N))/(S[asup]\NP)	0.000030	(S\NP)\(S\NP)	0.000007	((((S\NP)\(S\NP))/((S\NP)\(S\NP)))/(((S\NP)\(S\NP))/((S\NP)\(S\NP))))/(S[asup]\NP)	0.000005
+T	4	one	N/N	0.999842	N	0.000088	NP[nb]/N	0.000023	NP/NP	0.000007	(NP\NP)/(NP\NP)	0.000006
+T	5	child	N	0.999970	(S\NP)\(S\NP)	0.000007	N/N	0.000006	NP\NP	0.000004	NP	0.000002
+T	6	.	.	0.999998
+S	fnv1a64:95c274248930f1c6	No restaurants that do not glow are quiet .
+T	0	No	NP[nb]/N	0.999987	NP/NP	0.000002	(N/N)/N	0.000002	N/N	0.000001	NP	0.000001
+T	1	restaurants	N	0.999989	N/N	0.000004	NP\NP	0.000002	,	0.000001	(S\NP)\(S\NP)	0.000001
+T	2	that	(NP\NP)/(S[dcl]\NP)	0.999949	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000011	(NP\NP)/(S[b]\NP)	0.000011	((NP\NP)\(NP\NP))/(S[dcl]\NP)	0.000004	NP\NP	0.000003
+T	3	do	(S[dcl]\NP)/(S[b]\NP)	0.999258	((S[dcl]\NP)\NP)/(S[b]\NP)	0.000405	(S[b]\NP)/(S[b]\NP)	0.000116	(S[dcl]\NP)/NP	0.000063	S[dcl]\NP	0.000039
+T	4	not	(S\NP)\(S\NP)	0.999937	(S[adj]\NP)/(S[adj]\NP)	0.000010	((S\NP)\(S\NP))\((S\NP)\(S\NP))	0.000008	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000007	S\S	0.000005
+T	5	glow	S[b]\NP	0.999532	(S[b]\NP)/S[qem]	0.000222	S[dcl]\NP	0.000039	N	0.000036	(S[b]\NP)/PP	0.000032
+T	6	are	(S[dcl]\NP)/(S[adj]\NP)	0.999905	S[dcl]\NP	0.000022	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000014	(S[dcl]\NP)/(S[pss]\NP)	0.000012	(S[dcl]\NP)/NP	0.000011
+T	7	quiet	S[adj]\NP	0.999836	N	0.000053	(S[adj]\NP)/PP	0.000019	S[pss]\NP	0.000011	(S[adj]\NP)/(S[adj]\NP)	0.000008
+T	8	.	.	0.999998
+S	fnv1a64:95d2138120d75023	Ali is gentle .
+T	0	Ali	N	0.999825	NP\NP	0.000088	N/N	0.000031	S[adj]\NP	0.000014	NP	0.000009
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999890	S[dcl]\NP	0.000020	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000018	(S[dcl]\NP)/(S[pss]\NP)	0.000014	(S[dcl]\NP)/NP	0.000012
+T	2	gentle	S[adj]\NP	0.999830	N	0.000065	(S[adj]\NP)/PP	0.000033	S[pss]\NP	0.000009	(S\NP)\(S\NP)	0.000006
+T	3	.	.	0.999995	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:9b23399a4d26e215	Sam is not a rompus .
+T	0	Sam	N	0.999954	N/N	0.000031	NP\NP	0.000004	,	0.000002	NP	0.000002
+T	1	is	(S[dcl]\NP)/NP	0.999887	((S[dcl]\NP)/PP)/NP	0.000058	S[dcl]\NP	0.000007	(S[dcl]\NP)/(S[adj]\NP)	0.000006	((S[dcl]\NP)/S[em])/NP	0.000003
+T	2	not	(S\NP)\(S\NP)	0.999925	(S[adj]\NP)/(S[adj]\NP)	0.000013	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000012	NP/NP	0.000008	(S\NP)/(S\NP)	0.000007
+T	3	a	NP[nb]/N	0.999991	NP/NP	0.000001	(N/N)/N	0.000001	NP	0.000001	N/N	0.000001
+T	4	rompus	N	0.999985	N/N	0.000007	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	5	.	.	0.999998	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:9b90dcdbfd6f0e3c	Dave is not an ostrich .
+T	0	Dave	N	0.999960	N/N	0.000018	NP\NP	0.000009	NP	0.000002	,	0.000002
+T	1	is	(S[dcl]\NP)/NP	0.999912	((S[dcl]\NP)/PP)/NP	0.000033	S[dcl]\NP	0.000008	(S[dcl]\NP)/(S[adj]\NP)	0.000007	((S[dcl]\NP)/S[em])/NP	0.000003
+T	2	not	(S\NP)\(S\NP)	0.999916	(S[adj]\NP)/(S[adj]\NP)	0.000016	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000014	NP/NP	0.000008	(S\NP)/(S\NP)	0.000007
+T	3	an	NP[nb]/N	0.999989	NP/NP	0.000002	NP	0.000002	N/N	0.000001	(N/N)/N	0.000001
+T	4	ostrich	N	0.999989	N/N	0.000004	,	0.000001	N\N	0.000001	NP\NP	0.000001
+T	5	.	.	0.999998
+S	fnv1a64:9c44cc7def7d7932	If Muffin is happy , then she is either curious or adventurous .
+T	0	If	(S/S)/S[dcl]	0.999726	(S/S)/(S[dcl]\NP)	0.000118	((S/S)/(S[b]\NP))/NP	0.000044	((S/S)/(S[pt]\NP))/NP	0.000025	((S/S)\(S/S))/S[dcl]	0.000010
+T	1	Muffin	N	0.999979	N/N	0.000012	NP\NP	0.000002	,	0.000001	N\N	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999884	S[dcl]\NP	0.000032	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000016	(S[dcl]\NP)/(S[pss]\NP)	0.000012	(S[dcl]\NP)/NP	0.000011
+T	3	happy	S[adj]\NP	0.999924	(S[adj]\NP)/PP	0.000014	N	0.000009	(S[adj]\NP)/(S[adj]\NP)	0.000007	S[pss]\NP	0.000005
+T	4	,	,	1.000000
+T	5	then	S/S	0.999960	(S/S)\(S/S)	0.000006	S	0.000003	N	0.000003	S[frg]	0.000002
+T	6	she	NP	0.999978	N	0.000009	NP[expl]	0.000003	N/N	0.000001	N\N	0.000001
+T	7	is	(S[dcl]\NP)/(S[adj]\NP)	0.999907	S[dcl]\NP	0.000020	(S[dcl]\NP)/(S[pss]\NP)	0.000016	(S[dcl]\NP)/NP	0.000012	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000010
+T	8	either	(S[adj]\NP)/(S[adj]\NP)	0.999867	(S\NP)\(S\NP)	0.000029	(S\NP)/(S\NP)	0.000014	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000012	(S[adj]\NP)/PP	0.000011
+T	9	curious	S[adj]\NP	0.999838	(S[adj]\NP)/PP	0.000044	N	0.000017	(S[adj]\NP)/(S[to]\NP)	0.000013	(S[adj]\NP)/(S[adj]\NP)	0.000012
+T	10	or	conj	0.999983	(N/N)\(N/N)	0.000005	NP	0.000002	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	11	adventurous	S[adj]\NP	0.999878	(S[adj]\NP)/PP	0.000023	N	0.000014	S[pss]\NP	0.000011	(S[adj]\NP)/(S[to]\NP)	0.000011
+T	12	.	.	0.999997	S	0.000001
+S	fnv1a64:9d03ea41d56927b9	A pirate matures .
+T	0	A	NP[nb]/N	0.999993	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	1	pirate	N	0.999968	N/N	0.000015	,	0.000006	N\N	0.000001	NP[nb]/N	0.000001
+T	2	matures	S[dcl]\NP	0.999870	(S[dcl]\NP)/PP	0.000030	(S[dcl]\NP)/NP	0.000016	S\NP	0.000013	S[b]\NP	0.000012
+T	3	.	.	0.999995	S	0.000002
+S	fnv1a64:9e712106cd0107b6	If someone is a tall researcher , then they are either methodical or perceptive .
+T	0	If	(S/S)/S[dcl]	0.999849	((S/S)/(S[b]\NP))/NP	0.000045	(S/S)/(S[dcl]\NP)	0.000042	((S/S)/(S[pt]\NP))/NP	0.000020	((S\NP)\(S\NP))/S[dcl]	0.000005
+T	1	someone	NP	0.999987	NP[expl]	0.000004	N	0.000002	N/N	0.000001	S/S	0.000001
+T	2	is	(S[dcl]\NP)/NP	0.999966	((S[dcl]\NP)/PP)/NP	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005	(S[b]\NP)/NP	0.000004	S[dcl]\NP	0.000003
+T	3	a	NP[nb]/N	0.999991	NP/NP	0.000002	(N/N)/N	0.000001	N/N	0.000001	NP	0.000001
+T	4	tall	N/N	0.999985	N	0.000008	(N/N)/(N/N)	0.000001	NP\NP	0.000001	NP/NP	0.000001
+T	5	researcher	N	0.999992	N/N	0.000002	,	0.000001	NP\NP	0.000001
+T	6	,	,	1.000000
+T	7	then	S/S	0.999961	(S/S)\(S/S)	0.000006	S	0.000004	NP\NP	0.000002	S[frg]	0.000002
+T	8	they	NP	0.999987	NP[expl]	0.000003	N	0.000003	N/N	0.000002	S/S	0.000001
+T	9	are	(S[dcl]\NP)/(S[adj]\NP)	0.999905	S[dcl]\NP	0.000023	(S[dcl]\NP)/(S[pss]\NP)	0.000014	(S[dcl]\NP)/NP	0.000011	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000009
+T	10	either	(S[adj]\NP)/(S[adj]\NP)	0.999716	(S\NP)\(S\NP)	0.000130	(S\NP)/(S\NP)	0.000034	(S[adj]\NP)/PP	0.000015	S[adj]\NP	0.000010
+T	11	methodical	S[adj]\NP	0.999874	(S[adj]\NP)/PP	0.000038	N	0.000020	(S[adj]\NP)/(S[adj]\NP)	0.000008	(S[adj]\NP)/(S[to]\NP)	0.000007
+T	12	or	conj	0.999986	(N/N)\(N/N)	0.000004	NP	0.000001	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	13	perceptive	S[adj]\NP	0.999894	(S[adj]\NP)/PP	0.000021	(S[adj]\NP)/(S[to]\NP)	0.000011	N	0.000009	(S\NP)\(S\NP)	0.000008
+T	14	.	.	0.999997	S	0.000001
+S	fnv1a64:9ff9385310a6f4e7	Everything that is red and a grimpus is a shumpus .
+T	0	Everything	NP	0.999983	NP[expl]	0.000004	N	0.000004	S/S	0.000002	N/N	0.000002
+T	1	that	(NP\NP)/(S[dcl]\NP)	0.999896	(NP\NP)/(S[b]\NP)	0.000019	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000018	NP\NP	0.000012	(S\S)/(S[dcl]\NP)	0.000008
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999499	(S[dcl]\NP)/NP	0.000303	S[dcl]\NP	0.000060	(S[dcl]\NP)/(S[pss]\NP)	0.000026	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000017
+T	3	red	S[adj]\NP	0.999518	N	0.000333	(S[adj]\NP)/PP	0.000020	S[pss]\NP	0.000018	(S\NP)\(S\NP)	0.000012
+T	4	and	conj	0.999986	(N/N)\(N/N)	0.000003	NP	0.000001	N/N	0.000001	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001
+T	5	a	NP[nb]/N	0.999969	(N/N)/N	0.000004	(PP\PP)/N	0.000004	(NP\NP)/N	0.000004	NP/NP	0.000002
+T	6	grimpus	N	0.999985	N/N	0.000008	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	7	is	(S[dcl]\NP)/NP	0.999936	S[dcl]\NP	0.000009	((S[dcl]\NP)/PP)/NP	0.000008	S[dcl]/NP	0.000006	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004
+T	8	a	NP[nb]/N	0.999990	NP	0.000002	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	9	shumpus	N	0.999988	N/N	0.000005	,	0.000002	(S\NP)\(S\NP)	0.000001	NP\NP	0.000001
+T	10	.	.	0.999997	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:a06c35ff6f9fb539	Mira is neither red nor young .
+T	0	Mira	N	0.999925	NP\NP	0.000024	N/N	0.000012	NP	0.000011	S/S	0.000003
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999833	S[dcl]\NP	0.000049	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000028	(S[dcl]\NP)/NP	0.000025	(S[dcl]\NP)/(S[pss]\NP)	0.000013
+T	2	neither	(S[adj]\NP)/(S[adj]\NP)	0.999866	(S\NP)\(S\NP)	0.000047	(S[adj]\NP)/PP	0.000013	S[adj]\NP	0.000011	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000008
+T	3	red	S[adj]\NP	0.999872	(S[adj]\NP)/PP	0.000025	N	0.000019	(S[adj]\NP)/(S[adj]\NP)	0.000010	S[pss]\NP	0.000009
+T	4	nor	conj	0.999965	(N/N)\(N/N)	0.000013	N/N	0.000002	NP	0.000002	(PP\PP)/(PP\PP)	0.000002
+T	5	young	S[adj]\NP	0.999871	(S[adj]\NP)/PP	0.000019	N	0.000014	N/N	0.000013	S[pss]\NP	0.000013
+T	6	.	.	0.999995	(NP[nb]/N)\NP	0.000002	S	0.000001
+S	fnv1a64:a3051aff68bfa551	Everything that is slow or an impus is a dumpus .
+T	0	Everything	NP	0.999983	NP[expl]	0.000005	N	0.000003	N/N	0.000002	S/S	0.000001
+T	1	that	(NP\NP)/(S[dcl]\NP)	0.999922	(NP\NP)/(S[b]\NP)	0.000017	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000016	NP\NP	0.000007	(S\S)/(S[dcl]\NP)	0.000006
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999800	(S[dcl]\NP)/NP	0.000067	S[dcl]\NP	0.000044	(S[dcl]\NP)/(S[pss]\NP)	0.000013	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000013
+T	3	slow	S[adj]\NP	0.999886	N	0.000045	(S[adj]\NP)/PP	0.000009	(S\NP)\(S\NP)	0.000006	S[pss]\NP	0.000005
+T	4	or	conj	0.999989	(N/N)\(N/N)	0.000002	NP	0.000001	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	5	an	NP[nb]/N	0.999907	(NP\NP)/N	0.000026	(PP\PP)/N	0.000012	(N/N)/N	0.000011	(S\S)/N	0.000006
+T	6	impus	N	0.999992	N/N	0.000002	NP\NP	0.000001	,	0.000001	(S\NP)\(S\NP)	0.000001
+T	7	is	(S[dcl]\NP)/NP	0.999943	S[dcl]\NP	0.000009	((S[dcl]\NP)/PP)/NP	0.000008	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004	S[dcl]/NP	0.000004
+T	8	a	NP[nb]/N	0.999991	NP	0.000001	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	9	dumpus	N	0.999992	N/N	0.000002	NP\NP	0.000001	,	0.000001	(S\NP)\(S\NP)	0.000001
+T	10	.	.	0.999998	S	0.000001
+S	fnv1a64:a3f371f5ef2f5d73	Yuri is American or tall .
+T	0	Yuri	N	0.999971	N/N	0.000010	NP\NP	0.000009	NP	0.000002	,	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999885	S[dcl]\NP	0.000020	(S[dcl]\NP)/NP	0.000016	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000016	(S[dcl]\NP)/(S[pss]\NP)	0.000016
+T	2	American	S[adj]\NP	0.999914	N	0.000012	(S[adj]\NP)/PP	0.000010	N/N	0.000009	(S\NP)\(S\NP)	0.000007
+T	3	or	conj	0.999983	(N/N)\(N/N)	0.000003	(NP\NP)/(NP\NP)	0.000001	NP	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	4	tall	S[adj]\NP	0.999908	N	0.000015	N/N	0.000013	(S[adj]\NP)/PP	0.000009	(S\NP)\(S\NP)	0.000006
+T	5	.	.	0.999996	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:a4f9716db411bb2f	Some pets are cows .
+T	0	Some	NP[nb]/N	0.999992	NP	0.000001	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	1	pets	N	0.999990	NP\NP	0.000003	N/N	0.000002	,	0.000001
+T	2	are	(S[dcl]\NP)/NP	0.999960	S[dcl]\NP	0.000005	(S[b]\NP)/NP	0.000004	((S[dcl]\NP)/PP)/NP	0.000004	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000003
+T	3	cows	N	0.999986	NP\NP	0.000005	N/N	0.000001	NP	0.000001	,	0.000001
+T	4	.	.	0.999997	S	0.000001
+S	fnv1a64:a544aa2d90c21617	Bill is an ostrich .
+T	0	Bill	N	0.999927	N/N	0.000059	NP\NP	0.000005	,	0.000001	NP	0.000001
+T	1	is	(S[dcl]\NP)/NP	0.999950	S[dcl]\NP	0.000008	((S[dcl]\NP)/PP)/NP	0.000006	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004	((S[dcl]\NP)/(S[adj]\NP))/NP	0.000003
+T	2	an	NP[nb]/N	0.999989	NP/NP	0.000002	NP	0.000001	N/N	0.000001	(N/N)/N	0.000001
+T	3	ostrich	N	0.999985	N/N	0.000007	,	0.000002	N\N	0.000001	(S\NP)\(S\NP)	0.000001
+T	4	.	.	0.999998
+S	fnv1a64:a67e740a83cbaf11	Charles does not have a pet .
+T	0	Charles	N	0.999947	N/N	0.000038	NP\NP	0.000005	,	0.000002	N\N	0.000002
+T	1	does	(S[dcl]\NP)/(S[b]\NP)	0.999717	((S[dcl]\NP)\NP)/(S[b]\NP)	0.000239	(S[b]\NP)/(S[b]\NP)	0.000008	S[dcl]\NP	0.000005	(S[dcl]\NP)/NP	0.000004
+T	2	not	(S\NP)\(S\NP)	0.999953	(S[adj]\NP)/(S[adj]\NP)	0.000006	S\S	0.000006	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000005	(S\NP)/(S\NP)	0.000005
+T	3	have	(S[b]\NP)/NP	0.999680	((S[b]\NP)/(S[to]\NP))/NP	0.000132	((S[b]\NP)/PP)/NP	0.000060	((S[b]\NP)/(S[ng]\NP))/NP	0.000026	(S[dcl]\NP)/NP	0.000022
+T	4	a	NP[nb]/N	0.999989	(N/N)/N	0.000001	NP/NP	0.000001	((S\NP)\(S\NP))/N	0.000001	N/N	0.000001
+T	5	pet	N	0.999974	N/N	0.000017	NP\NP	0.000003	,	0.000001	N\N	0.000001
+T	6	.	.	0.999997	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:a71a2c765bc3aeb9	Amara does not defend herself .
+T	0	Amara	N	0.999952	NP	0.000017	NP\NP	0.000009	N/N	0.000004	N/S[em]	0.000002
+T	1	does	(S[dcl]\NP)/(S[b]\NP)	0.999948	((S[dcl]\NP)\NP)/(S[b]\NP)	0.000030	S[dcl]\NP	0.000004	(S[dcl]\NP)/NP	0.000002	S[adj]\NP	0.000001
+T	2	not	(S\NP)\(S\NP)	0.999943	S\S	0.000009	(S\NP)/(S\NP)	0.000008	(S[adj]\NP)/(S[adj]\NP)	0.000006	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000006
+T	3	defend	(S[b]\NP)/NP	0.999910	((S[b]\NP)/PP)/NP	0.000043	S[b]\NP	0.000009	((S[b]\NP)/(S[to]\NP))/NP	0.000008	((S[b]\NP)/S[qem])/NP	0.000006
+T	4	herself	NP	0.999981	N	0.000006	NP[expl]	0.000003	N/N	0.000002	(S\NP)\(S\NP)	0.000001
+T	5	.	.	0.999997	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:a81fa91b9d2d371c	Something is not quiet .
+T	0	Something	NP	0.999973	NP[expl]	0.000007	N	0.000005	N/N	0.000003	S/S	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999884	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000029	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000012	(S[dcl]\NP)/(S[pss]\NP)	0.000011	S[dcl]\NP	0.000010
+T	2	not	(S\NP)\(S\NP)	0.999920	(S[adj]\NP)/(S[adj]\NP)	0.000024	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000011	S\S	0.000006	(S\NP)/(S\NP)	0.000006
+T	3	quiet	S[adj]\NP	0.999825	N	0.000073	(S[adj]\NP)/PP	0.000016	S[pss]\NP	0.000007	S[ng]\NP	0.000006
+T	4	.	.	0.999992	S	0.000002	(NP[nb]/N)\NP	0.000002	N	0.000001
+S	fnv1a64:a939db048ae13999	An alchemist excels .
+T	0	An	NP[nb]/N	0.999993	NP/NP	0.000001	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001	N/N	0.000001
+T	1	alchemist	N	0.999976	N/N	0.000014	,	0.000003	N\N	0.000001	(S\NP)\(S\NP)	0.000001
+T	2	excels	S[dcl]\NP	0.999845	(S[dcl]\NP)/PP	0.000065	S[b]\NP	0.000015	S\NP	0.000012	(S[dcl]\NP)/NP	0.000010
+T	3	.	.	0.999995	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:a974fdd70772fb9d	Arthur is a bird .
+T	0	Arthur	N	0.999962	N/N	0.000025	NP\NP	0.000003	NP	0.000002	,	0.000001
+T	1	is	(S[dcl]\NP)/NP	0.999950	S[dcl]\NP	0.000006	((S[dcl]\NP)/PP)/NP	0.000006	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004	S[dcl]/NP	0.000003
+T	2	a	NP[nb]/N	0.999993	NP/NP	0.000001	(N/N)/N	0.000001	NP	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	3	bird	N	0.999971	N/N	0.000019	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	4	.	.	0.999997	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:a9c926a6d258f603	Every tumpus is not angry .
+T	0	Every	NP[nb]/N	0.999992	N/N	0.000001	NP/NP	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	1	tumpus	N	0.999986	N/N	0.000008	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999910	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000018	S[dcl]\NP	0.000016	(S[dcl]\NP)/(S[pss]\NP)	0.000013	(S[dcl]\NP)/NP	0.000007
+T	3	not	(S\NP)\(S\NP)	0.990393	(S[adj]\NP)/(S[adj]\NP)	0.009269	(S\NP)/(S\NP)	0.000058	S\S	0.000041	S[adj]\NP	0.000032
+T	4	angry	S[adj]\NP	0.999932	(S[adj]\NP)/PP	0.000010	N	0.000009	S[pss]\NP	0.000006	(S[adj]\NP)/(S[to]\NP)	0.000005
+T	5	.	.	0.999998
+S	fnv1a64:abcab58239ae6206	Rex is a jompus , a grimpus , or an impus .
+T	0	Rex	N	0.999973	N/N	0.000016	,	0.000003	NP\NP	0.000002	N\N	0.000001
+T	1	is	(S[dcl]\NP)/NP	0.999945	S[dcl]\NP	0.000012	((S[dcl]\NP)/PP)/NP	0.000004	(S\NP)/(S\NP)	0.000004	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004
+T	2	a	NP[nb]/N	0.999992	N/N	0.000001	(N/N)/N	0.000001	NP/NP	0.000001
+T	3	jompus	N	0.999985	N/N	0.000008	,	0.000002	N\N	0.000001	NP\NP	0.000001
+T	4	,	,	0.999999
+T	5	a	NP[nb]/N	0.999993	(N/N)/N	0.000001	N/N	0.000001	NP/NP	0.000001	(PP\PP)/N	0.000001
+T	6	grimpus	N	0.999988	N/N	0.000006	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	7	,	,	1.000000
+T	8	or	conj	0.999990	(N/N)\(N/N)	0.000001	NP	0.000001
+T	9	an	NP[nb]/N	0.999993	(N/N)/N	0.000001	NP/NP	0.000001	N/N	0.000001	(PP\PP)/N	0.000001
+T	10	impus	N	0.999990	N/N	0.000005	,	0.000002	NP\NP	0.000001
+T	11	.	.	0.999998
+S	fnv1a64:ad5a2339158ec04f	Some birds are hawks .
+T	0	Some	NP[nb]/N	0.999993	NP/NP	0.000001	NP	0.000001	(N/N)/N	0.000001
+T	1	birds	N	0.999990	N/N	0.000003	NP\NP	0.000001	,	0.000001
+T	2	are	(S[dcl]\NP)/NP	0.999958	S[dcl]\NP	0.000005	(S[b]\NP)/NP	0.000005	((S[dcl]\NP)/PP)/NP	0.000004	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000003
+T	3	hawks	N	0.999989	N/N	0.000003	NP\NP	0.000002	,	0.000001
+T	4	.	.	0.999998
+S	fnv1a64:b08112a49d7aeca9	If Aarav is creative , then he is either famous or influential , but not both .
+T	0	If	(S/S)/S[dcl]	0.999601	(S/S)/(S[dcl]\NP)	0.000186	((S/S)/(S[b]\NP))/NP	0.000052	((S/S)/(S[pt]\NP))/NP	0.000028	S/S	0.000027
+T	1	Aarav	N	0.999981	N/N	0.000003	(S\NP)\(S\NP)	0.000002	,	0.000002	N\N	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999886	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000021	S[dcl]\NP	0.000020	(S[dcl]\NP)/(S[pss]\NP)	0.000013	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000011
+T	3	creative	S[adj]\NP	0.999918	N	0.000012	(S[adj]\NP)/PP	0.000011	S[pss]\NP	0.000006	(S[adj]\NP)/(S[adj]\NP)	0.000005
+T	4	,	,	1.000000
+T	5	then	S/S	0.999958	(S/S)\(S/S)	0.000007	S	0.000004	N	0.000003	NP\NP	0.000002
+T	6	he	NP	0.999982	N/N	0.000005	N	0.000003	NP[expl]	0.000003	S/S	0.000001
+T	7	is	(S[dcl]\NP)/(S[adj]\NP)	0.999904	S[dcl]\NP	0.000020	(S[dcl]\NP)/(S[pss]\NP)	0.000018	(S[dcl]\NP)/NP	0.000014	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000009
+T	8	either	(S[adj]\NP)/(S[adj]\NP)	0.999837	(S\NP)\(S\NP)	0.000041	(S\NP)/(S\NP)	0.000020	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000019	(S[adj]\NP)/PP	0.000009
+T	9	famous	S[adj]\NP	0.999922	(S[adj]\NP)/PP	0.000013	(S[adj]\NP)/NP	0.000006	S[pss]\NP	0.000006	(S[adj]\NP)/(S[to]\NP)	0.000006
+T	10	or	conj	0.999985	(N/N)\(N/N)	0.000003	NP	0.000002	(PP\PP)/(PP\PP)	0.000001	N/N	0.000001
+T	11	influential	S[adj]\NP	0.999913	(S[adj]\NP)/PP	0.000013	(S[adj]\NP)/NP	0.000009	(S[adj]\NP)/(S[to]\NP)	0.000007	S[pss]\NP	0.000007
+T	12	,	,	0.999999
+T	13	but	conj	0.999956	(N/N)\(N/N)	0.000008	N/N	0.000003	conj/conj	0.000003	(NP\NP)/(NP\NP)	0.000003
+T	14	not	NP/NP	0.927806	conj\conj	0.045516	(S\NP)\(S\NP)	0.006876	S[frg]/NP	0.003886	(S[adj]\NP)/(S[adj]\NP)	0.003490
+T	15	both	S[adj]\NP	0.635646	NP	0.311235	N	0.034570	S/S	0.002450	S	0.002079
+T	16	.	.	0.999996	S	0.000001
+S	fnv1a64:b11795ac5329a68d	Wren is earthy .
+T	0	Wren	N	0.999859	N/N	0.000056	S[adj]\NP	0.000012	S/S	0.000012	NP\NP	0.000010
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999889	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000020	S[dcl]\NP	0.000016	(S[dcl]\NP)/NP	0.000012	(S[dcl]\NP)/(S[pss]\NP)	0.000012
+T	2	earthy	S[adj]\NP	0.999837	N	0.000056	(S[adj]\NP)/(S[adj]\NP)	0.000015	(S[adj]\NP)\(S[adj]\NP)	0.000010	(S[adj]\NP)/PP	0.000009
+T	3	.	.	0.999995	(NP[nb]/N)\NP	0.000002	S	0.000001
+S	fnv1a64:b3d4d073a3d76cc2	Every bird reveres Azriel .
+T	0	Every	NP[nb]/N	0.999989	NP/NP	0.000002	((S\NP)\(S\NP))/N	0.000001	(N/N)/N	0.000001	(PP\PP)/N	0.000001
+T	1	bird	N	0.999964	N/N	0.000023	,	0.000004	NP\NP	0.000002	N\N	0.000001
+T	2	reveres	(S[dcl]\NP)/NP	0.999945	S[dcl]\NP	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005	((S[dcl]\NP)/PP)/NP	0.000005	(S\NP)/(S\NP)	0.000004
+T	3	Azriel	N	0.999990	N/N	0.000004	,	0.000002
+T	4	.	.	0.999998	S	0.000001
+S	fnv1a64:b47e4d8fea3e6fd6	Rex is hot .
+T	0	Rex	N	0.999915	NP\NP	0.000032	N/N	0.000022	,	0.000004	N\N	0.000004
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999852	(S[dcl]\NP)/NP	0.000035	S[dcl]\NP	0.000023	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000017	(S[dcl]\NP)/PP	0.000011
+T	2	hot	S[adj]\NP	0.999806	N	0.000079	S[pss]\NP	0.000012	N/N	0.000011	(S\NP)\(S\NP)	0.000010
+T	3	.	.	0.999990	(NP[nb]/N)\NP	0.000004	S	0.000002	N	0.000001
+S	fnv1a64:b5bef105f04ad4b9	If Erin is kind and Erin is rough then Erin is young .
+T	0	If	(S/S)/S[dcl]	0.999720	(S/S)/(S[dcl]\NP)	0.000123	((S/S)/(S[b]\NP))/NP	0.000044	((S/S)/(S[pt]\NP))/NP	0.000030	((S/S)\(S/S))/S[dcl]	0.000013
+T	1	Erin	N	0.999985	NP\NP	0.000005	N/N	0.000002	,	0.000001	NP	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999813	(S[dcl]\NP)/NP	0.000050	S[dcl]\NP	0.000028	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000024	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000012
+T	3	kind	S[adj]\NP	0.999910	N	0.000029	(S[adj]\NP)/PP	0.000009	S[pss]\NP	0.000006	(S[adj]\NP)/(S[adj]\NP)	0.000005
+T	4	and	conj	0.999987	(N/N)\(N/N)	0.000003	NP	0.000001	N/N	0.000001	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001
+T	5	Erin	N	0.999963	NP\NP	0.000013	N/N	0.000009	NP	0.000003	N\N	0.000002
+T	6	is	(S[dcl]\NP)/(S[adj]\NP)	0.999824	(S[dcl]\NP)/NP	0.000048	S[dcl]\NP	0.000035	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000025	(S[dcl]\NP)/(S[pss]\NP)	0.000010
+T	7	rough	S[adj]\NP	0.999885	N	0.000042	(S[adj]\NP)/PP	0.000007	N/N	0.000006	S[pss]\NP	0.000006
+T	8	then	S/S	0.999917	(S/S)\(S/S)	0.000008	N	0.000008	S	0.000006	NP/NP	0.000005
+T	9	Erin	N	0.999982	N/N	0.000005	NP\NP	0.000004	NP	0.000002	,	0.000001
+T	10	is	(S[dcl]\NP)/(S[adj]\NP)	0.999757	(S[dcl]\NP)/NP	0.000079	S[dcl]\NP	0.000039	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000026	(S[dcl]\NP)/PP	0.000021
+T	11	young	S[adj]\NP	0.999827	N	0.000070	N/N	0.000010	(S\NP)\(S\NP)	0.000009	(S[adj]\NP)/PP	0.000008
+T	12	.	.	0.999992	S	0.000002	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:b6905155d15f3de8	Something is quiet .
+T	0	Something	NP	0.999969	NP[expl]	0.000008	N	0.000006	N/N	0.000004	S/S	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999880	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000025	S[dcl]\NP	0.000019	(S[dcl]\NP)/(S[pss]\NP)	0.000014	(S[dcl]\NP)/NP	0.000012
+T	2	quiet	S[adj]\NP	0.999888	N	0.000025	(S[adj]\NP)/PP	0.000012	(S\NP)\(S\NP)	0.000010	(S[adj]\NP)/(S[to]\NP)	0.000005
+T	3	.	.	0.999991	S	0.000003	(NP[nb]/N)\NP	0.000001	N	0.000001	:	0.000001
+S	fnv1a64:b744389ae876a25b	All mammals are animals .
+T	0	All	NP[nb]/N	0.999989	NP/NP	0.000004	N/N	0.000001	NP	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	1	mammals	N	0.999985	N/N	0.000008	,	0.000001	NP\NP	0.000001
+T	2	are	(S[dcl]\NP)/NP	0.999952	((S[dcl]\NP)/PP)/NP	0.000007	(S[b]\NP)/NP	0.000006	S[dcl]\NP	0.000005	S[dcl]/NP	0.000003
+T	3	animals	N	0.999975	NP\NP	0.000008	N/N	0.000008	S[adj]\NP	0.000003	NP	0.000001
+T	4	.	.	0.999995	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:b78f4930dc6c81bf	Everything that is a dumpus or a zumpus or a lempus is a jompus and a sterpus and a vumpus .
+T	0	Everything	NP	0.999982	NP[expl]	0.000005	N	0.000004	N/N	0.000002	S/S	0.000001
+T	1	that	(NP\NP)/(S[dcl]\NP)	0.999916	(NP\NP)/(S[b]\NP)	0.000015	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000014	NP\NP	0.000008	(S\S)/(S[dcl]\NP)	0.000005
+T	2	is	(S[dcl]\NP)/NP	0.999953	(S[b]\NP)/NP	0.000009	((S[dcl]\NP)/PP)/NP	0.000008	S[dcl]\NP	0.000005	(S\NP)/(S\NP)	0.000002
+T	3	a	NP[nb]/N	0.999991	N/N	0.000001	NP/NP	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	4	dumpus	N	0.999990	N/N	0.000004	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	5	or	conj	0.999987	(N/N)\(N/N)	0.000002	(NP\NP)/(NP\NP)	0.000001	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	6	a	NP[nb]/N	0.999992	N/N	0.000001	(N/N)/N	0.000001	NP/NP	0.000001	(PP\PP)/N	0.000001
+T	7	zumpus	N	0.999989	N/N	0.000005	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	8	or	conj	0.999991	(N/N)\(N/N)	0.000002	(NP\NP)/(NP\NP)	0.000001	N/N	0.000001
+T	9	a	NP[nb]/N	0.999992	N/N	0.000001	(N/N)/N	0.000001	NP	0.000001	NP/NP	0.000001
+T	10	lempus	N	0.999990	N/N	0.000005	,	0.000001	NP\NP	0.000001
+T	11	is	(S[dcl]\NP)/NP	0.999945	S[dcl]\NP	0.000008	((S[dcl]\NP)/PP)/NP	0.000008	(S\NP)/(S\NP)	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004
+T	12	a	NP[nb]/N	0.999992	NP	0.000001	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001
+T	13	jompus	N	0.999987	N/N	0.000006	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	14	and	conj	0.999989	(N/N)\(N/N)	0.000003	N/N	0.000001	NP	0.000001
+T	15	a	NP[nb]/N	0.999991	NP/NP	0.000001	NP	0.000001	N/N	0.000001	(N/N)/N	0.000001
+T	16	sterpus	N	0.999988	N/N	0.000006	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	17	and	conj	0.999986	(N/N)\(N/N)	0.000004	N/N	0.000001	(NP\NP)/NP	0.000001	NP	0.000001
+T	18	a	NP[nb]/N	0.999991	NP	0.000001	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	19	vumpus	N	0.999987	N/N	0.000006	,	0.000002	(S\NP)\(S\NP)	0.000001	N\N	0.000001
+T	20	.	.	0.999996	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:b885e522384bbadc	No ugly person is handsome .
+T	0	No	NP[nb]/N	0.999992	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	1	ugly	N/N	0.999978	N	0.000013	NP[nb]/N	0.000001	NP\NP	0.000001	(N/N)/(N/N)	0.000001
+T	2	person	N	0.999990	N/N	0.000003	NP\NP	0.000001	,	0.000001	N\N	0.000001
+T	3	is	(S[dcl]\NP)/(S[adj]\NP)	0.999909	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000018	S[dcl]\NP	0.000014	(S[dcl]\NP)/(S[pss]\NP)	0.000012	(S[dcl]\NP)/NP	0.000007
+T	4	handsome	S[adj]\NP	0.999900	(S[adj]\NP)/PP	0.000017	N	0.000010	(S[adj]\NP)/(S[to]\NP)	0.000008	S[pss]\NP	0.000008
+T	5	.	.	0.999995	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:ba16c43d81c6b370	If Goofy is creative and determined , then he is successful .
+T	0	If	(S/S)/S[dcl]	0.999699	(S/S)/(S[dcl]\NP)	0.000133	((S/S)/(S[b]\NP))/NP	0.000045	((S/S)/(S[pt]\NP))/NP	0.000026	S/S	0.000014
+T	1	Goofy	N	0.999880	N/N	0.000062	NP	0.000022	N\N	0.000011	S[adj]\NP	0.000003
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999907	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000017	(S[dcl]\NP)/(S[pss]\NP)	0.000016	S[dcl]\NP	0.000015	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000007
+T	3	creative	S[adj]\NP	0.999903	S[pss]\NP	0.000013	N	0.000012	(S[adj]\NP)/PP	0.000012	(S[adj]\NP)/(S[to]\NP)	0.000007
+T	4	and	conj	0.999975	(N/N)\(N/N)	0.000008	NP	0.000002	N/N	0.000002	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001
+T	5	determined	S[adj]\NP	0.999905	N	0.000017	S[pss]\NP	0.000011	(S[adj]\NP)/PP	0.000010	(S[adj]\NP)/(S[to]\NP)	0.000007
+T	6	,	,	0.999999
+T	7	then	S/S	0.999949	(S/S)\(S/S)	0.000006	S	0.000005	N	0.000003	S[frg]	0.000003
+T	8	he	NP	0.999985	N	0.000004	N/N	0.000003	NP[expl]	0.000002	S/S	0.000001
+T	9	is	(S[dcl]\NP)/(S[adj]\NP)	0.999896	S[dcl]\NP	0.000023	(S[dcl]\NP)/(S[pss]\NP)	0.000020	(S[dcl]\NP)/NP	0.000016	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000009
+T	10	successful	S[adj]\NP	0.999900	N	0.000023	(S[adj]\NP)/PP	0.000010	S[pss]\NP	0.000009	(S[adj]\NP)/(S[to]\NP)	0.000006
+T	11	.	.	0.999995	S	0.000001
+S	fnv1a64:baa1f64e289a2c1f	Everything that is a shumpus or a dumpus or a yumpus is a rompus and a lempus and an impus .
+T	0	Everything	NP	0.999982	NP[expl]	0.000005	N	0.000004	N/N	0.000002	S/S	0.000001
+T	1	that	(NP\NP)/(S[dcl]\NP)	0.999922	(NP\NP)/(S[b]\NP)	0.000014	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000013	NP\NP	0.000006	(S\S)/(S[dcl]\NP)	0.000005
+T	2	is	(S[dcl]\NP)/NP	0.999952	(S[b]\NP)/NP	0.000010	((S[dcl]\NP)/PP)/NP	0.000008	S[dcl]\NP	0.000005	(S\NP)/(S\NP)	0.000002
+T	3	a	NP[nb]/N	0.999992	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	4	shumpus	N	0.999984	N/N	0.000009	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	5	or	conj	0.999987	(N/N)\(N/N)	0.000002	(NP\NP)/(NP\NP)	0.000001	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	6	a	NP[nb]/N	0.999992	N/N	0.000001	(N/N)/N	0.000001	NP/NP	0.000001	NP	0.000001
+T	7	dumpus	N	0.999991	N/N	0.000003	NP\NP	0.000001	,	0.000001	(S\NP)\(S\NP)	0.000001
+T	8	or	conj	0.999991	(N/N)\(N/N)	0.000002	(NP\NP)/(NP\NP)	0.000001	N/N	0.000001
+T	9	a	NP[nb]/N	0.999992	(N/N)/N	0.000001	N/N	0.000001	NP	0.000001	(PP\PP)/N	0.000001
+T	10	yumpus	N	0.999990	N/N	0.000005	NP\NP	0.000001	,	0.000001	(S\NP)\(S\NP)	0.000001
+T	11	is	(S[dcl]\NP)/NP	0.999949	S[dcl]\NP	0.000008	((S[dcl]\NP)/PP)/NP	0.000007	(S\NP)/(S\NP)	0.000004	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004
+T	12	a	NP[nb]/N	0.999993	NP/NP	0.000001	NP	0.000001	N/N	0.000001	(N/N)/N	0.000001
+T	13	rompus	N	0.999985	N/N	0.000008	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	14	and	conj	0.999989	(N/N)\(N/N)	0.000003	N/N	0.000001	NP	0.000001
+T	15	a	NP[nb]/N	0.999991	NP/NP	0.000001	NP	0.000001	N/N	0.000001	(N/N)/N	0.000001
+T	16	lempus	N	0.999983	N/N	0.000010	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	17	and	conj	0.999986	(N/N)\(N/N)	0.000004	N/N	0.000001	NP	0.000001	(NP\NP)/NP	0.000001
+T	18	an	NP[nb]/N	0.999992	NP	0.000001	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	19	impus	N	0.999991	N/N	0.000003	,	0.000001	NP\NP	0.000001
+T	20	.	.	0.999997	S	0.000001
+S	fnv1a64:bac0815cf70ee77b	If someone is red and young then they are big .
+T	0	If	(S/S)/S[dcl]	0.999814	(S/S)/(S[dcl]\NP)	0.000067	((S/S)/(S[b]\NP))/NP	0.000041	((S/S)/(S[pt]\NP))/NP	0.000023	((S/S)\(S/S))/S[dcl]	0.000007
+T	1	someone	NP	0.999985	NP[expl]	0.000004	N	0.000002	N/N	0.000002	S/S	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999863	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000030	S[dcl]\NP	0.000021	(S[dcl]\NP)/NP	0.000019	(S[dcl]\NP)/(S[pss]\NP)	0.000013
+T	3	red	S[adj]\NP	0.999917	N	0.000011	(S[adj]\NP)/PP	0.000009	(S\NP)\(S\NP)	0.000009	(S[adj]\NP)/(S[adj]\NP)	0.000006
+T	4	and	conj	0.999960	(N/N)\(N/N)	0.000014	NP	0.000004	N/N	0.000002	(PP\PP)/(PP\PP)	0.000001
+T	5	young	S[adj]\NP	0.999924	N	0.000012	(S[adj]\NP)/PP	0.000008	(S\NP)\(S\NP)	0.000006	S[pss]\NP	0.000005
+T	6	then	S/S	0.999942	(S/S)\(S/S)	0.000006	N	0.000005	S	0.000005	S\S	0.000004
+T	7	they	NP	0.999988	NP[expl]	0.000003	N	0.000002	N/N	0.000002
+T	8	are	(S[dcl]\NP)/(S[adj]\NP)	0.999874	S[dcl]\NP	0.000030	(S[dcl]\NP)/NP	0.000028	(S[dcl]\NP)/(S[pss]\NP)	0.000014	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000011
+T	9	big	S[adj]\NP	0.999912	N	0.000017	(S[adj]\NP)/PP	0.000009	S[pss]\NP	0.000007	(S[adj]\NP)/(S[to]\NP)	0.000005
+T	10	.	.	0.999991	S	0.000003	:	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:bd641630bcd07b9f	Everything that is angry or a lempus is a gorpus .
+T	0	Everything	NP	0.999984	NP[expl]	0.000005	N	0.000003	N/N	0.000002	S/S	0.000001
+T	1	that	(NP\NP)/(S[dcl]\NP)	0.999915	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000019	(NP\NP)/(S[b]\NP)	0.000017	(S\S)/(S[dcl]\NP)	0.000007	NP\NP	0.000007
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999859	(S[dcl]\NP)/NP	0.000030	S[dcl]\NP	0.000029	(S[dcl]\NP)/(S[pss]\NP)	0.000017	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000015
+T	3	angry	S[adj]\NP	0.999924	N	0.000018	(S[adj]\NP)/PP	0.000010	(S\NP)\(S\NP)	0.000005	N/N	0.000004
+T	4	or	conj	0.999988	(N/N)\(N/N)	0.000002	N/N	0.000001	NP	0.000001	(NP\NP)/(NP\NP)	0.000001
+T	5	a	NP[nb]/N	0.999653	(NP\NP)/N	0.000141	(N/N)/N	0.000035	(PP\PP)/N	0.000029	((S[adj]\NP)/(S[adj]\NP))/N	0.000024
+T	6	lempus	N	0.999984	N/N	0.000006	NP\NP	0.000002	(S\NP)\(S\NP)	0.000001	,	0.000001
+T	7	is	(S[dcl]\NP)/NP	0.999939	S[dcl]\NP	0.000009	((S[dcl]\NP)/PP)/NP	0.000009	S[dcl]/NP	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005
+T	8	a	NP[nb]/N	0.999990	NP	0.000002	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	9	gorpus	N	0.999990	N/N	0.000003	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	10	.	.	0.999997	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:be526f9a28b4b75a	The bald eagle sees the cat .
+T	0	The	NP[nb]/N	0.999993	NP/NP	0.000001	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001	N/N	0.000001
+T	1	bald	N/N	0.999977	N	0.000010	(N/N)/(N/N)	0.000001	NP[nb]/N	0.000001	NP/NP	0.000001
+T	2	eagle	N	0.999974	N/N	0.000016	,	0.000003	N\N	0.000001	NP\NP	0.000001
+T	3	sees	(S[dcl]\NP)/NP	0.999958	S[dcl]\NP	0.000006	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005	((S[dcl]\NP)/PP)/NP	0.000004	((S[dcl]\NP)/S[em])/NP	0.000003
+T	4	the	NP[nb]/N	0.999994	NP/NP	0.000001	((S\NP)\(S\NP))/N	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	5	cat	N	0.999978	N/N	0.000011	,	0.000003	NP\NP	0.000001	N\N	0.000001
+T	6	.	.	0.999998	S	0.000001
+S	fnv1a64:be8d3a8761957880	Amara defends herself .
+T	0	Amara	N	0.999965	NP	0.000010	N/N	0.000009	NP\NP	0.000004	N\N	0.000001
+T	1	defends	(S[dcl]\NP)/NP	0.999804	S[dcl]\NP	0.000044	((S[dcl]\NP)/PP)/NP	0.000032	(S[b]\NP)/NP	0.000022	N	0.000012
+T	2	herself	NP	0.999979	N	0.000005	NP[expl]	0.000004	N/N	0.000002	(S\NP)\(S\NP)	0.000001
+T	3	.	.	0.999995	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:bec3d90854ab1e0b	If something is kind then it is rough .
+T	0	If	(S/S)/S[dcl]	0.999800	(S/S)/(S[dcl]\NP)	0.000077	((S/S)/(S[b]\NP))/NP	0.000040	((S/S)/(S[pt]\NP))/NP	0.000024	((S/S)\(S/S))/S[dcl]	0.000008
+T	1	something	NP	0.999978	NP[expl]	0.000006	N/N	0.000003	N	0.000003	S/S	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999864	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000022	(S[dcl]\NP)/NP	0.000018	S[dcl]\NP	0.000018	(S[dcl]\NP)/(S[pss]\NP)	0.000015
+T	3	kind	S[adj]\NP	0.999896	N	0.000037	(S[adj]\NP)/PP	0.000009	S[pss]\NP	0.000009	(S[adj]\NP)/(S[to]\NP)	0.000004
+T	4	then	S/S	0.999909	S\S	0.000009	(S\NP)\(S\NP)	0.000009	S	0.000007	N	0.000007
+T	5	it	NP	0.999976	NP[expl]	0.000011	N	0.000002	N/N	0.000002	(S[dcl]\NP)/NP	0.000001
+T	6	is	(S[dcl]\NP)/(S[adj]\NP)	0.999903	(S[dcl]\NP)/(S[pss]\NP)	0.000015	S[dcl]\NP	0.000015	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000014	(S[dcl]\NP)/NP	0.000012
+T	7	rough	S[adj]\NP	0.999895	N	0.000024	S[pss]\NP	0.000015	(S[adj]\NP)/PP	0.000008	(S[adj]\NP)/NP	0.000005
+T	8	.	.	0.999981	S	0.000007	:	0.000002	(NP[nb]/N)\NP	0.000001	N	0.000001
+S	fnv1a64:c1329d3b08079e17	Clay has a beard .
+T	0	Clay	N	0.999984	NP\NP	0.000006	N/N	0.000004	,	0.000001	N\N	0.000001
+T	1	has	(S[dcl]\NP)/NP	0.999943	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000009	((S[dcl]\NP)/PP)/NP	0.000006	((S[dcl]\NP)/(S[adj]\NP))/NP	0.000005	S[dcl]\NP	0.000005
+T	2	a	NP[nb]/N	0.999984	NP/NP	0.000003	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001	,	0.000001
+T	3	beard	N	0.999988	N/N	0.000005	,	0.000002	NP\NP	0.000001
+T	4	.	.	0.999995	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:c17b1ce473ed53d3	Mira is not both red and young .
+T	0	Mira	N	0.999924	NP\NP	0.000032	N/N	0.000009	NP	0.000007	S/S	0.000003
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999879	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000027	S[dcl]\NP	0.000022	(S[dcl]\NP)/(S[pss]\NP)	0.000017	(S[dcl]\NP)/NP	0.000011
+T	2	not	(S\NP)\(S\NP)	0.999935	(S[adj]\NP)/(S[adj]\NP)	0.000014	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000010	S[adj]\NP	0.000008	(S\NP)/(S\NP)	0.000007
+T	3	both	(S[adj]\NP)/(S[adj]\NP)	0.999805	(S\NP)\(S\NP)	0.000089	(S[adj]\NP)/PP	0.000014	S[adj]\NP	0.000010	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000010
+T	4	red	S[adj]\NP	0.999881	(S[adj]\NP)/PP	0.000023	N	0.000018	(S[adj]\NP)/(S[adj]\NP)	0.000009	(S\NP)\(S\NP)	0.000007
+T	5	and	conj	0.999975	(N/N)\(N/N)	0.000008	NP	0.000002	N/N	0.000002	(PP\PP)/(PP\PP)	0.000001
+T	6	young	S[adj]\NP	0.999878	(S[adj]\NP)/PP	0.000017	N/N	0.000014	N	0.000014	S[pss]\NP	0.000009
+T	7	.	.	0.999995	(NP[nb]/N)\NP	0.000002	S	0.000001
+S	fnv1a64:c30d00b5443ef1a9	Jadiel has a proboscis .
+T	0	Jadiel	N	0.999975	N/N	0.000016	NP\NP	0.000002	,	0.000002	N\N	0.000001
+T	1	has	(S[dcl]\NP)/NP	0.999947	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000007	((S[dcl]\NP)/PP)/NP	0.000005	S[dcl]\NP	0.000005	((S[dcl]\NP)/(S[adj]\NP))/NP	0.000004
+T	2	a	NP[nb]/N	0.999990	NP/NP	0.000002	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001	N/N	0.000001
+T	3	proboscis	N	0.999985	N/N	0.000008	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	4	.	.	0.999996	(NP[nb]/N)\NP	0.000002
+S	fnv1a64:c4f6680be5692422	If a cat is nimble , then it is agile .
+T	0	If	(S/S)/S[dcl]	0.999830	(S/S)/(S[dcl]\NP)	0.000064	((S/S)/(S[b]\NP))/NP	0.000031	((S/S)/(S[pt]\NP))/NP	0.000021	((S/S)\(S/S))/S[dcl]	0.000009
+T	1	a	NP[nb]/N	0.999992	NP/NP	0.000002	N/N	0.000001	(N/N)/N	0.000001
+T	2	cat	N	0.999985	N/N	0.000005	,	0.000003	NP\NP	0.000001	N\N	0.000001
+T	3	is	(S[dcl]\NP)/(S[adj]\NP)	0.999903	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000019	S[dcl]\NP	0.000014	(S[dcl]\NP)/(S[pss]\NP)	0.000014	(S[dcl]\NP)/NP	0.000008
+T	4	nimble	S[adj]\NP	0.999910	S[pss]\NP	0.000012	N	0.000011	(S[adj]\NP)/PP	0.000008	(S[adj]\NP)/(S[to]\NP)	0.000008
+T	5	,	,	1.000000
+T	6	then	S/S	0.999943	(S/S)\(S/S)	0.000007	S	0.000005	S\S	0.000004	S[frg]	0.000003
+T	7	it	NP	0.999985	NP[expl]	0.000004	N	0.000003	N/N	0.000003
+T	8	is	(S[dcl]\NP)/(S[adj]\NP)	0.999908	S[dcl]\NP	0.000015	(S[dcl]\NP)/NP	0.000014	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000012	(S[dcl]\NP)/(S[pss]\NP)	0.000012
+T	9	agile	S[adj]\NP	0.999900	N	0.000021	(S[adj]\NP)/PP	0.000011	(S[adj]\NP)/(S[to]\NP)	0.000010	(S\NP)\(S\NP)	0.000007
+T	10	.	.	0.999995	S	0.000001
+S	fnv1a64:c61b4bb872a37131	If Cakes is dishonest , then he is either manipulative or isolated ( or both ) .
+T	0	If	(S/S)/S[dcl]	0.999534	(S/S)/(S[dcl]\NP)	0.000230	((S/S)/(S[b]\NP))/NP	0.000057	S/S	0.000032	((S/S)/(S[pt]\NP))/NP	0.000027
+T	1	Cakes	N	0.999983	N/N	0.000006	NP\NP	0.000004	,	0.000002	N\N	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999905	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000016	S[dcl]\NP	0.000015	(S[dcl]\NP)/(S[pss]\NP)	0.000014	(S[dcl]\NP)/NP	0.000011
+T	3	dishonest	S[adj]\NP	0.999895	N	0.000019	(S[adj]\NP)/PP	0.000012	S[pss]\NP	0.000011	(S[adj]\NP)/(S[to]\NP)	0.000007
+T	4	,	,	0.999999
+T	5	then	S/S	0.999958	(S/S)\(S/S)	0.000006	S	0.000004	N	0.000003	NP\NP	0.000002
+T	6	he	NP	0.999966	N	0.000015	N/N	0.000008	NP[expl]	0.000002	S/S	0.000001
+T	7	is	(S[dcl]\NP)/(S[adj]\NP)	0.999901	(S[dcl]\NP)/(S[pss]\NP)	0.000021	(S[dcl]\NP)/NP	0.000020	S[dcl]\NP	0.000016	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000007
+T	8	either	(S[adj]\NP)/(S[adj]\NP)	0.999834	(S\NP)\(S\NP)	0.000034	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000025	(S\NP)/(S\NP)	0.000023	(S[adj]\NP)/PP	0.000008
+T	9	manipulative	S[adj]\NP	0.999915	N	0.000013	(S[adj]\NP)/PP	0.000013	(S\NP)\(S\NP)	0.000008	(S[adj]\NP)/(S[to]\NP)	0.000005
+T	10	or	conj	0.999981	(N/N)\(N/N)	0.000006	NP	0.000002	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	11	isolated	S[adj]\NP	0.999905	N	0.000014	(S[adj]\NP)/PP	0.000013	(S\NP)\(S\NP)	0.000009	(S[adj]\NP)/(S[to]\NP)	0.000006
+T	12	(	LRB	0.968881	((S\NP)\(S\NP))/(S[adj]\NP)	0.006483	((S[adj]\NP)\(S[adj]\NP))/(S[adj]\NP)	0.005257	(N/N)/(S[adj]\NP)	0.005201	((S\NP)\(S\NP))/S	0.001504
+T	13	or	conj	0.999755	NP/NP	0.000020	(NP\NP)/(NP\NP)	0.000016	S[frg]/NP	0.000015	conj\conj	0.000014
+T	14	both	S[adj]\NP	0.985551	NP	0.006466	N	0.003661	S/S	0.000670	S	0.000537
+T	15	)	RRB	0.999962	:	0.000006	LRB	0.000006	N/N	0.000003	(NP\NP)/(NP\NP)	0.000001
+T	16	.	.	0.999993	S	0.000003	:	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:c6d77937a79e82f8	Noel is either young or red .
+T	0	Noel	N	0.999949	N/N	0.000023	NP\NP	0.000009	NP	0.000002	S/S	0.000002
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999853	S[dcl]\NP	0.000045	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000030	(S[dcl]\NP)/NP	0.000015	(S[dcl]\NP)/(S[pss]\NP)	0.000010
+T	2	either	(S[adj]\NP)/(S[adj]\NP)	0.999819	(S\NP)\(S\NP)	0.000065	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000014	(S[adj]\NP)/PP	0.000012	(S\NP)/(S\NP)	0.000010
+T	3	young	S[adj]\NP	0.999838	(S[adj]\NP)/PP	0.000040	(S[adj]\NP)/(S[adj]\NP)	0.000020	N	0.000014	S[pss]\NP	0.000012
+T	4	or	conj	0.999983	(N/N)\(N/N)	0.000005	NP	0.000002	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	5	red	S[adj]\NP	0.999775	(S[adj]\NP)/PP	0.000066	(S[adj]\NP)/(S[adj]\NP)	0.000025	N	0.000019	S[pss]\NP	0.000017
+T	6	.	.	0.999996	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:c83885049e4b1fd8	All monkeys are mammals .
+T	0	All	NP[nb]/N	0.999989	NP/NP	0.000004	N/N	0.000001	NP	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	1	monkeys	N	0.999986	N/N	0.000006	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	2	are	(S[dcl]\NP)/NP	0.999963	((S[dcl]\NP)/PP)/NP	0.000005	S[dcl]\NP	0.000004	(S[b]\NP)/NP	0.000004	S[dcl]/NP	0.000002
+T	3	mammals	N	0.999985	N/N	0.000006	NP\NP	0.000002	S[adj]\NP	0.000001	,	0.000001
+T	4	.	.	0.999996	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:c9258d0c7411d2c8	No dog that Mira likes is red .
+T	0	No	NP[nb]/N	0.999993	N/N	0.000001	(N/N)/N	0.000001	NP/NP	0.000001	NP	0.000001
+T	1	dog	N	0.999989	N/N	0.000004	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	2	that	(NP\NP)/(S[dcl]/NP)	0.999616	NP[nb]/N	0.000099	(NP\NP)/S[dcl]	0.000050	((S\NP)\(S\NP))/(S[dcl]/NP)	0.000047	((NP\NP)/(S[dcl]\NP))/N	0.000023
+T	3	Mira	N	0.999915	N/N	0.000032	NP	0.000013	NP\NP	0.000008	,	0.000006
+T	4	likes	(S[dcl]\NP)/NP	0.999932	S[dcl]\NP	0.000011	((S[dcl]\NP)/PP)/NP	0.000010	(S[b]\NP)/NP	0.000007	N	0.000005
+T	5	is	(S[dcl]\NP)/(S[adj]\NP)	0.999714	(S[dcl]\NP)/NP	0.000095	(S[dcl]\NP)/(S[pss]\NP)	0.000054	S[dcl]\NP	0.000053	(S[dcl]\NP)/PP	0.000016
+T	6	red	S[adj]\NP	0.999564	N	0.000236	(S[adj]\NP)/PP	0.000028	S[pss]\NP	0.000021	NP\NP	0.000016
+T	7	.	.	0.999998
+S	fnv1a64:cb29893788e392ac	Alex is not aggressive .
+T	0	Alex	N	0.999891	N/N	0.000065	NP\NP	0.000020	NP	0.000007	,	0.000002
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999887	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000021	S[dcl]\NP	0.000016	(S[dcl]\NP)/(S[pss]\NP)	0.000016	(S[dcl]\NP)/PP	0.000011
+T	2	not	(S\NP)\(S\NP)	0.998408	(S[adj]\NP)/(S[adj]\NP)	0.001430	(S\NP)/(S\NP)	0.000028	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000020	S[adj]\NP	0.000017
+T	3	aggressive	S[adj]\NP	0.999881	N	0.000042	(S[adj]\NP)/PP	0.000016	S[pss]\NP	0.000009	(S[adj]\NP)/(S[to]\NP)	0.000005
+T	4	.	.	0.999996	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:cb4f650f3be2e59d	Everyone who is driven is persistent .
+T	0	Everyone	NP	0.999986	NP[expl]	0.000003	N	0.000003	N/N	0.000001	S/S	0.000001
+T	1	who	(NP\NP)/(S[dcl]\NP)	0.999942	((NP\NP)\(NP\NP))/(S[dcl]\NP)	0.000014	(NP\NP)/(S[b]\NP)	0.000012	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000008	(S\S)/(S[dcl]\NP)	0.000003
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.996407	(S[dcl]\NP)/(S[pss]\NP)	0.003441	(S[dcl]\NP)/(S[pt]\NP)	0.000026	S[dcl]\NP	0.000018	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000016
+T	3	driven	S[adj]\NP	0.997459	S[pss]\NP	0.002213	S[pt]\NP	0.000073	N	0.000051	(S[adj]\NP)/PP	0.000028
+T	4	is	(S[dcl]\NP)/(S[adj]\NP)	0.999909	(S[dcl]\NP)/(S[pss]\NP)	0.000024	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000012	S[dcl]\NP	0.000010	(S[dcl]\NP)/NP	0.000010
+T	5	persistent	S[adj]\NP	0.999912	N	0.000019	(S[adj]\NP)/PP	0.000013	S[pss]\NP	0.000007	(S\NP)\(S\NP)	0.000005
+T	6	.	.	0.999994	S	0.000001	(NP[nb]/N)\NP	0.000001	:	0.000001
+S	fnv1a64:cd4ca0446dccd1ce	Mira stands out .
+T	0	Mira	N	0.999877	N/N	0.000036	NP	0.000017	NP\NP	0.000015	(S\NP)\(S\NP)	0.000009
+T	1	stands	S[dcl]\NP	0.999784	(S[dcl]\NP)/PP	0.000121	(S[dcl]\NP)/(S[adj]\NP)	0.000012	(S[dcl]\NP)/NP	0.000012	S\NP	0.000011
+T	2	out	(S\NP)\(S\NP)	0.999956	S[adj]\NP	0.000007	S\S	0.000005	PP	0.000005	N	0.000004
+T	3	.	.	0.999994	(NP[nb]/N)\NP	0.000002	S	0.000001
+S	fnv1a64:cdb1aed3d18d4770	Devin matures .
+T	0	Devin	N	0.999953	N/N	0.000028	NP\NP	0.000008	N\N	0.000002	,	0.000001
+T	1	matures	S[dcl]\NP	0.999879	(S[dcl]\NP)/PP	0.000027	S\NP	0.000015	S[b]\NP	0.000012	(S[dcl]\NP)/NP	0.000011
+T	2	.	.	0.999987	S	0.000004	(NP[nb]/N)\NP	0.000002	N	0.000001	:	0.000001
+S	fnv1a64:ceb2b7c71b88ba74	Colt matures .
+T	0	Colt	N	0.999975	N/N	0.000015	NP\NP	0.000001	,	0.000001	N\N	0.000001
+T	1	matures	S[dcl]\NP	0.999847	(S[dcl]\NP)/PP	0.000027	S[b]\NP	0.000024	S\NP	0.000022	(S[dcl]\NP)/NP	0.000011
+T	2	.	.	0.999992	S	0.000003	(NP[nb]/N)\NP	0.000001	N	0.000001
+S	fnv1a64:cf77b96c26e129ca	If Harry is furry and Harry is not kind then Harry is young .
+T	0	If	(S/S)/S[dcl]	0.999698	(S/S)/(S[dcl]\NP)	0.000143	((S/S)/(S[b]\NP))/NP	0.000040	((S/S)/(S[pt]\NP))/NP	0.000031	((S/S)\(S/S))/S[dcl]	0.000013
+T	1	Harry	N	0.999627	N/N	0.000302	NP\NP	0.000040	NP	0.000006	N\N	0.000005
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999850	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000028	(S[dcl]\NP)/NP	0.000026	S[dcl]\NP	0.000022	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000012
+T	3	furry	S[adj]\NP	0.999928	N	0.000014	(S[adj]\NP)/PP	0.000008	S[pss]\NP	0.000007	(S[adj]\NP)/(S[adj]\NP)	0.000005
+T	4	and	conj	0.999988	(N/N)\(N/N)	0.000002	NP	0.000001	N/N	0.000001	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001
+T	5	Harry	N	0.999451	N/N	0.000451	NP\NP	0.000059	NP	0.000008	N\N	0.000007
+T	6	is	(S[dcl]\NP)/(S[adj]\NP)	0.997773	(S[dcl]\NP)/NP	0.001043	S[dcl]\NP	0.000533	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000179	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000121
+T	7	not	(S\NP)\(S\NP)	0.991595	(S[adj]\NP)/(S[adj]\NP)	0.008030	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000088	(S\NP)/(S\NP)	0.000054	((S\NP)\(S\NP))\((S\NP)\(S\NP))	0.000029
+T	8	kind	S[adj]\NP	0.994888	N	0.004813	(S[adj]\NP)/PP	0.000060	NP\NP	0.000027	N/N	0.000024
+T	9	then	S/S	0.999926	(S/S)\(S/S)	0.000007	N	0.000006	S	0.000006	S\S	0.000004
+T	10	Harry	N	0.999806	N/N	0.000165	NP\NP	0.000008	NP	0.000005	N\N	0.000004
+T	11	is	(S[dcl]\NP)/(S[adj]\NP)	0.999740	(S[dcl]\NP)/NP	0.000083	S[dcl]\NP	0.000050	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000028	(S[dcl]\NP)/PP	0.000020
+T	12	young	S[adj]\NP	0.999874	N	0.000035	N/N	0.000009	(S\NP)\(S\NP)	0.000008	(S[adj]\NP)/(S[to]\NP)	0.000007
+T	13	.	.	0.999995	S	0.000002	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:d201f2117fb5fc11	All athletic horses are fast and strong-willed .
+T	0	All	NP[nb]/N	0.999984	NP/NP	0.000005	NP	0.000002	N/N	0.000001	(N/N)/N	0.000001
+T	1	athletic	N/N	0.999978	N	0.000005	(NP\NP)/(NP\NP)	0.000003	(N/N)/(N/N)	0.000002	NP\NP	0.000001
+T	2	horses	N	0.999979	N/N	0.000004	,	0.000002	NP	0.000001	N\N	0.000001
+T	3	are	(S[dcl]\NP)/(S[adj]\NP)	0.999900	S[dcl]\NP	0.000018	(S[dcl]\NP)/(S[pss]\NP)	0.000014	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000013	(S[dcl]\NP)/NP	0.000009
+T	4	fast	S[adj]\NP	0.999886	(S[adj]\NP)/(S[adj]\NP)	0.000017	(S[adj]\NP)/PP	0.000017	N	0.000016	N/N	0.000010
+T	5	and	conj	0.999975	(N/N)\(N/N)	0.000008	NP	0.000003	N/N	0.000001	N	0.000001
+T	6	strong-willed	S[adj]\NP	0.999894	(S[adj]\NP)/PP	0.000016	(S[adj]\NP)/(S[adj]\NP)	0.000014	(S[adj]\NP)/(S[to]\NP)	0.000013	N	0.000012
+T	7	.	.	0.999998
+S	fnv1a64:d2ae11e72a532a64	Everything that is a brimpus and a dumpus and a jompus is not a grimpus .
+T	0	Everything	NP	0.999981	N	0.000005	NP[expl]	0.000004	S/S	0.000002	N/N	0.000002
+T	1	that	(NP\NP)/(S[dcl]\NP)	0.999897	(NP\NP)/(S[b]\NP)	0.000017	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000016	NP\NP	0.000012	(S\S)/(S[dcl]\NP)	0.000007
+T	2	is	(S[dcl]\NP)/NP	0.999934	((S[dcl]\NP)/PP)/NP	0.000016	(S[b]\NP)/NP	0.000013	S[dcl]\NP	0.000005	N	0.000002
+T	3	a	NP[nb]/N	0.999990	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001	NP	0.000001
+T	4	brimpus	N	0.999983	N/N	0.000010	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	5	and	conj	0.999988	(N/N)\(N/N)	0.000003	NP	0.000001	N/N	0.000001
+T	6	a	NP[nb]/N	0.999989	N/N	0.000002	NP/NP	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	7	dumpus	N	0.999989	N/N	0.000004	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	8	and	conj	0.999990	(N/N)\(N/N)	0.000002	NP	0.000001	N/N	0.000001
+T	9	a	NP[nb]/N	0.999990	N/N	0.000001	(N/N)/N	0.000001	NP/NP	0.000001	NP	0.000001
+T	10	jompus	N	0.999989	N/N	0.000004	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	11	is	(S[dcl]\NP)/NP	0.999941	((S[dcl]\NP)/PP)/NP	0.000016	S[dcl]\NP	0.000006	(S[b]\NP)/NP	0.000004	S[dcl]/NP	0.000004
+T	12	not	(S\NP)\(S\NP)	0.999917	NP/NP	0.000013	(S[adj]\NP)/(S[adj]\NP)	0.000011	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000011	(S\NP)/(S\NP)	0.000008
+T	13	a	NP[nb]/N	0.999990	N/N	0.000001	NP	0.000001	NP/NP	0.000001	(N/N)/N	0.000001
+T	14	grimpus	N	0.999987	N/N	0.000005	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	15	.	.	0.999997	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:d3e0734beabc6871	Arthur does not see Arthur .
+T	0	Arthur	N	0.999932	N/N	0.000048	NP\NP	0.000006	NP	0.000003	N\N	0.000001
+T	1	does	(S[dcl]\NP)/(S[b]\NP)	0.999888	((S[dcl]\NP)\NP)/(S[b]\NP)	0.000086	S[dcl]\NP	0.000004	(S[b]\NP)/(S[b]\NP)	0.000003	(S[dcl]\NP)/NP	0.000003
+T	2	not	(S\NP)\(S\NP)	0.999957	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000006	(S[adj]\NP)/(S[adj]\NP)	0.000005	S\S	0.000005	(S\NP)/(S\NP)	0.000004
+T	3	see	(S[b]\NP)/NP	0.999891	((S[b]\NP)/(S[to]\NP))/NP	0.000028	((S[b]\NP)/PP)/NP	0.000017	((S[b]\NP)/S[qem])/NP	0.000010	(S[dcl]\NP)/NP	0.000008
+T	4	Arthur	N	0.999913	N/N	0.000052	NP\NP	0.000013	NP	0.000007	,	0.000002
+T	5	.	.	0.999996	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:d3e90dac39845524	Ada is neither tall nor quiet .
+T	0	Ada	N	0.999949	NP\NP	0.000034	N/N	0.000009	,	0.000001	(NP\NP)\(NP\NP)	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999858	S[dcl]\NP	0.000033	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000030	(S[dcl]\NP)/NP	0.000019	(S[dcl]\NP)/(S[pss]\NP)	0.000009
+T	2	neither	(S[adj]\NP)/(S[adj]\NP)	0.999794	(S\NP)\(S\NP)	0.000108	(S[adj]\NP)/PP	0.000014	S[adj]\NP	0.000010	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000009
+T	3	tall	S[adj]\NP	0.999871	N	0.000043	(S[adj]\NP)/PP	0.000017	(S[adj]\NP)/(S[adj]\NP)	0.000009	N/N	0.000008
+T	4	nor	conj	0.999983	(N/N)\(N/N)	0.000005	NP	0.000001	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	5	quiet	S[adj]\NP	0.999814	N	0.000077	(S[adj]\NP)/PP	0.000021	(S[adj]\NP)/(S[adj]\NP)	0.000012	N/N	0.000011
+T	6	.	.	0.999994	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:d6edd05b6cc4bdc5	Everyone who is tall is quiet .
+T	0	Everyone	NP	0.999985	NP[expl]	0.000003	N	0.000003	N/N	0.000001	S/S	0.000001
+T	1	who	(NP\NP)/(S[dcl]\NP)	0.999935	((NP\NP)\(NP\NP))/(S[dcl]\NP)	0.000019	(NP\NP)/(S[b]\NP)	0.000013	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000008	(S\S)/(S[dcl]\NP)	0.000004
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999828	(S[dcl]\NP)/NP	0.000036	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000030	S[dcl]\NP	0.000030	(S[dcl]\NP)/(S[pss]\NP)	0.000014
+T	3	tall	S[adj]\NP	0.999724	N	0.000178	(S[adj]\NP)/PP	0.000017	N/N	0.000008	S[pss]\NP	0.000006
+T	4	is	(S[dcl]\NP)/(S[adj]\NP)	0.999877	(S[dcl]\NP)/NP	0.000028	S[dcl]\NP	0.000020	(S[dcl]\NP)/(S[pss]\NP)	0.000017	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000015
+T	5	quiet	S[adj]\NP	0.999374	N	0.000478	(S[adj]\NP)/PP	0.000029	N/N	0.000015	(S[adj]\NP)/(S[adj]\NP)	0.000009
+T	6	.	.	0.999991	S	0.000002	(NP[nb]/N)\NP	0.000001	:	0.000001	N	0.000001
+S	fnv1a64:d72b041cc55fff84	Anne is cold .
+T	0	Anne	N	0.999940	NP\NP	0.000028	N/N	0.000015	N\N	0.000002	NP	0.000002
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999831	S[dcl]\NP	0.000051	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000036	(S[dcl]\NP)/NP	0.000015	(S[dcl]\NP)/(S[pss]\NP)	0.000010
+T	2	cold	S[adj]\NP	0.999811	N	0.000080	(S[adj]\NP)/PP	0.000025	(S\NP)\(S\NP)	0.000010	S[pss]\NP	0.000007
+T	3	.	.	0.999992	(NP[nb]/N)\NP	0.000002	S	0.000002	N	0.000001
+S	fnv1a64:d7f2b8878be80db8	If Mira is either tall or quiet , then Mira is red or young .
+T	0	If	(S/S)/S[dcl]	0.999679	(S/S)/(S[dcl]\NP)	0.000154	((S/S)/(S[b]\NP))/NP	0.000038	((S/S)/(S[pt]\NP))/NP	0.000032	S/S	0.000011
+T	1	Mira	N	0.999957	NP\NP	0.000013	N/N	0.000013	NP	0.000003	,	0.000002
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999843	S[dcl]\NP	0.000033	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000027	(S[dcl]\NP)/NP	0.000024	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000011
+T	3	either	(S[adj]\NP)/(S[adj]\NP)	0.999901	(S\NP)\(S\NP)	0.000020	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000013	(S[adj]\NP)/PP	0.000008	(S\NP)/(S\NP)	0.000007
+T	4	tall	S[adj]\NP	0.999906	(S[adj]\NP)/PP	0.000017	N	0.000013	(S[adj]\NP)/(S[adj]\NP)	0.000010	(S\NP)\(S\NP)	0.000006
+T	5	or	conj	0.999981	(N/N)\(N/N)	0.000005	NP	0.000002	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	6	quiet	S[adj]\NP	0.999901	(S[adj]\NP)/PP	0.000019	N	0.000012	(S[adj]\NP)/(S[adj]\NP)	0.000010	(S\NP)\(S\NP)	0.000007
+T	7	,	,	0.999999
+T	8	then	S/S	0.999945	(S/S)\(S/S)	0.000007	S	0.000004	NP/NP	0.000004	N	0.000004
+T	9	Mira	N	0.999954	N/N	0.000019	NP\NP	0.000013	,	0.000002	NP	0.000002
+T	10	is	(S[dcl]\NP)/(S[adj]\NP)	0.999881	S[dcl]\NP	0.000029	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000019	(S[dcl]\NP)/NP	0.000018	(S[dcl]\NP)/PP	0.000009
+T	11	red	S[adj]\NP	0.999905	(S[adj]\NP)/PP	0.000016	N	0.000009	(S[adj]\NP)/(S[adj]\NP)	0.000008	(S\NP)\(S\NP)	0.000008
+T	12	or	conj	0.999979	(N/N)\(N/N)	0.000007	NP	0.000002	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	13	young	S[adj]\NP	0.999907	(S[adj]\NP)/PP	0.000013	(S\NP)\(S\NP)	0.000008	(S[adj]\NP)/(S[adj]\NP)	0.000007	N	0.000007
+T	14	.	.	0.999996	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:d85ce96eb393fa15	Dave paints himself .
+T	0	Dave	N	0.999847	N/N	0.000098	NP\NP	0.000017	NP	0.000007	,	0.000005
+T	1	paints	(S[dcl]\NP)/NP	0.999893	S[dcl]\NP	0.000023	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000013	((S[dcl]\NP)/PP)/NP	0.000011	(S\NP)/(S\NP)	0.000010
+T	2	himself	NP	0.999979	N	0.000007	NP[expl]	0.000003	N/N	0.000002	(S\NP)\(S\NP)	0.000001
+T	3	.	.	0.999995	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:d86bd30b59a63c85	The tiger does not see the tiger .
+T	0	The	NP[nb]/N	0.999990	NP	0.000001	N/N	0.000001	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	1	tiger	N	0.999974	N/N	0.000016	,	0.000003	N\N	0.000001	NP	0.000001
+T	2	does	(S[dcl]\NP)/(S[b]\NP)	0.999919	((S[dcl]\NP)\NP)/(S[b]\NP)	0.000056	S[dcl]\NP	0.000005	(S[dcl]\NP)/NP	0.000003	(S[dcl]\NP)/(S[dcl]\NP)	0.000002
+T	3	not	(S\NP)\(S\NP)	0.999951	S\S	0.000006	(S[adj]\NP)/(S[adj]\NP)	0.000005	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000005	(S\NP)/(S\NP)	0.000004
+T	4	see	(S[b]\NP)/NP	0.999892	((S[b]\NP)/(S[to]\NP))/NP	0.000032	((S[b]\NP)/PP)/NP	0.000013	((S[b]\NP)/S[qem])/NP	0.000011	(S[dcl]\NP)/NP	0.000009
+T	5	the	NP[nb]/N	0.999988	NP	0.000002	((S\NP)\(S\NP))/N	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	6	tiger	N	0.999973	N/N	0.000017	,	0.000003	N\N	0.000001	NP	0.000001
+T	7	.	.	0.999998
+S	fnv1a64:d8aed3f0e8f3f3fa	No extraterrestrial is human .
+T	0	No	NP[nb]/N	0.999980	NP/NP	0.000003	((S\NP)\(S\NP))/N	0.000003	N/N	0.000003	(NP\NP)/N	0.000002
+T	1	extraterrestrial	N	0.999972	N/N	0.000020	,	0.000002	N\N	0.000001	NP\NP	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999883	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000020	(S[dcl]\NP)/(S[pss]\NP)	0.000017	S[dcl]\NP	0.000015	(S[dcl]\NP)/NP	0.000015
+T	3	human	S[adj]\NP	0.999906	(S[adj]\NP)/PP	0.000015	S[pss]\NP	0.000009	N	0.000008	(S[adj]\NP)/NP	0.000008
+T	4	.	.	0.999998	S	0.000001
+S	fnv1a64:dc7b3e9f28af17c1	If Aarav is charismatic , then he is either straightforward or diplomatic ( but not both ) .
+T	0	If	(S/S)/S[dcl]	0.999622	(S/S)/(S[dcl]\NP)	0.000178	((S/S)/(S[b]\NP))/NP	0.000048	((S/S)/(S[pt]\NP))/NP	0.000029	S/S	0.000023
+T	1	Aarav	N	0.999986	N/N	0.000002	NP\NP	0.000002	(S\NP)\(S\NP)	0.000002	,	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999878	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000019	S[dcl]\NP	0.000018	(S[dcl]\NP)/NP	0.000015	(S[dcl]\NP)/(S[pss]\NP)	0.000014
+T	3	charismatic	S[adj]\NP	0.999892	N	0.000039	(S[adj]\NP)/PP	0.000009	(S\NP)\(S\NP)	0.000009	S[pss]\NP	0.000005
+T	4	,	,	0.999999
+T	5	then	S/S	0.999955	(S/S)\(S/S)	0.000006	S	0.000004	N	0.000003	NP\NP	0.000003
+T	6	he	NP	0.999971	N/N	0.000009	N	0.000009	NP[expl]	0.000002	S/S	0.000002
+T	7	is	(S[dcl]\NP)/(S[adj]\NP)	0.999896	(S[dcl]\NP)/NP	0.000021	S[dcl]\NP	0.000019	(S[dcl]\NP)/(S[pss]\NP)	0.000018	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000008
+T	8	either	(S[adj]\NP)/(S[adj]\NP)	0.999854	(S\NP)\(S\NP)	0.000034	((S[adj]\NP)/(S[adj]\NP))/((S[adj]\NP)/(S[adj]\NP))	0.000022	(S\NP)/(S\NP)	0.000018	(S[adj]\NP)/PP	0.000009
+T	9	straightforward	S[adj]\NP	0.999826	(S[adj]\NP)/PP	0.000063	N	0.000037	(S[adj]\NP)/(S[adj]\NP)	0.000012	(S\NP)\(S\NP)	0.000006
+T	10	or	conj	0.999979	(N/N)\(N/N)	0.000006	NP	0.000002	(PP\PP)/(PP\PP)	0.000001	N/N	0.000001
+T	11	diplomatic	S[adj]\NP	0.999794	N	0.000058	(S[adj]\NP)/PP	0.000026	N/N	0.000014	(S[adj]\NP)/(S[adj]\NP)	0.000012
+T	12	(	LRB	0.994699	(N/N)/(S[adj]\NP)	0.000908	((S\NP)\(S\NP))/(S[adj]\NP)	0.000614	((S[adj]\NP)\(S[adj]\NP))/(S[adj]\NP)	0.000297	((S\NP)\(S\NP))/(S[b]\NP)	0.000247
+T	13	but	conj	0.999897	(N/N)\(N/N)	0.000012	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000009	S/S	0.000008	N/N	0.000005
+T	14	not	NP/NP	0.829694	(S[adj]\NP)/(S[adj]\NP)	0.059277	conj\conj	0.045102	(S\NP)\(S\NP)	0.024142	S[frg]/NP	0.008726
+T	15	both	S[adj]\NP	0.985076	NP	0.006388	N	0.004020	S/S	0.000628	S	0.000399
+T	16	)	RRB	0.999967	LRB	0.000004	:	0.000003	N/N	0.000003	(NP\NP)/(NP\NP)	0.000001
+T	17	.	.	0.999993	S	0.000003	:	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:dd5fc54a29fc2a21	Max is a yumpus .
+T	0	Max	N	0.999967	N/N	0.000016	NP\NP	0.000007	NP	0.000002	,	0.000001
+T	1	is	(S[dcl]\NP)/NP	0.999946	((S[dcl]\NP)/PP)/NP	0.000008	S[dcl]\NP	0.000008	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004	((S[dcl]\NP)/S[em])/NP	0.000003
+T	2	a	NP[nb]/N	0.999990	NP/NP	0.000002	(N/N)/N	0.000001	NP	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	3	yumpus	N	0.999974	N/N	0.000012	NP\NP	0.000005	N\N	0.000002	(S\NP)\(S\NP)	0.000001
+T	4	.	.	0.999997	S	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:e22ee8efac404332	If someone is influential , then they are patient .
+T	0	If	(S/S)/S[dcl]	0.999845	(S/S)/(S[dcl]\NP)	0.000053	((S/S)/(S[b]\NP))/NP	0.000036	((S/S)/(S[pt]\NP))/NP	0.000020	((S/S)\(S/S))/S[dcl]	0.000007
+T	1	someone	NP	0.999986	N	0.000003	NP[expl]	0.000003	N/N	0.000002	S/S	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999899	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000018	(S[dcl]\NP)/(S[pss]\NP)	0.000016	S[dcl]\NP	0.000015	(S[dcl]\NP)/NP	0.000008
+T	3	influential	S[adj]\NP	0.999846	N	0.000081	(S[adj]\NP)/PP	0.000015	(S\NP)\(S\NP)	0.000006	(S[adj]\NP)/(S[to]\NP)	0.000005
+T	4	,	,	0.999999
+T	5	then	S/S	0.999950	(S/S)\(S/S)	0.000007	S	0.000004	S\S	0.000004	NP/NP	0.000003
+T	6	they	NP	0.999988	NP[expl]	0.000002	N	0.000002	N/N	0.000002	S/S	0.000001
+T	7	are	(S[dcl]\NP)/(S[adj]\NP)	0.999837	(S[dcl]\NP)/NP	0.000043	S[dcl]\NP	0.000038	(S[dcl]\NP)/(S[pss]\NP)	0.000017	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000009
+T	8	patient	S[adj]\NP	0.997753	N	0.002012	(S[adj]\NP)/PP	0.000049	NP\NP	0.000018	(S\NP)\(S\NP)	0.000014
+T	9	.	.	0.999990	S	0.000003	:	0.000001	N	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:e3a2d888d080007f	Each numpus is a dumpus and a rompus .
+T	0	Each	NP[nb]/N	0.999993	N/N	0.000001	NP/NP	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	1	numpus	N	0.999955	N/N	0.000034	N\N	0.000002	,	0.000002	(S\NP)\(S\NP)	0.000001
+T	2	is	(S[dcl]\NP)/NP	0.999941	S[dcl]\NP	0.000011	((S[dcl]\NP)/PP)/NP	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004	(S\NP)/(S\NP)	0.000004
+T	3	a	NP[nb]/N	0.999992	N/N	0.000001	NP/NP	0.000001	(N/N)/N	0.000001	NP	0.000001
+T	4	dumpus	N	0.999986	N/N	0.000008	,	0.000001	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	5	and	conj	0.999990	(N/N)\(N/N)	0.000003	NP	0.000001	N/N	0.000001
+T	6	a	NP[nb]/N	0.999993	NP/NP	0.000001	(N/N)/N	0.000001	N/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	7	rompus	N	0.999988	N/N	0.000006	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	8	.	.	0.999999
+S	fnv1a64:e61a815e3967211b	Muffin grooms herself .
+T	0	Muffin	N	0.999932	N/N	0.000056	NP\NP	0.000003	,	0.000002	N\N	0.000001
+T	1	grooms	(S[dcl]\NP)/NP	0.999911	((S[dcl]\NP)/PP)/NP	0.000015	S[dcl]\NP	0.000015	(S[b]\NP)/NP	0.000007	(S\NP)/(S\NP)	0.000006
+T	2	herself	NP	0.999983	NP[expl]	0.000004	N	0.000004	N/N	0.000001	S[dcl]\NP	0.000001
+T	3	.	.	0.999997	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:e9ca2ff70418e39b	John says that Mary is tall .
+T	0	John	N	0.999958	N/N	0.000012	NP\NP	0.000008	NP	0.000003	,	0.000003
+T	1	says	(S[dcl]\NP)/S[em]	0.999956	(S[b]\NP)/S[em]	0.000011	(S[dcl]\NP)/S[dcl]	0.000011	S[dcl]\NP	0.000003	(S[dcl]\NP)/S[bem]	0.000002
+T	2	that	S[em]/S[dcl]	0.999970	S[em]/S[b]	0.000010	NP[nb]/N	0.000005	(NP\NP)/S[dcl]	0.000002	((S\NP)\(S\NP))/S[dcl]	0.000002
+T	3	Mary	N	0.999947	NP\NP	0.000023	N/N	0.000006	N\N	0.000003	(S\NP)\(S\NP)	0.000003
+T	4	is	(S[dcl]\NP)/(S[adj]\NP)	0.999906	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000022	S[dcl]\NP	0.000011	(S[dcl]\NP)/(S[pss]\NP)	0.000010	(S[dcl]\NP)/NP	0.000009
+T	5	tall	S[adj]\NP	0.999909	(S[adj]\NP)/PP	0.000013	N	0.000009	(S[adj]\NP)/(S[to]\NP)	0.000009	S[pss]\NP	0.000008
+T	6	.	.	0.999990	S	0.000003	(NP[nb]/N)\NP	0.000001	N	0.000001	:	0.000001
+S	fnv1a64:eabe0658a7d743a3	Everything that is earthy and an impus is a brimpus .
+T	0	Everything	NP	0.999983	N	0.000004	NP[expl]	0.000004	N/N	0.000002	S/S	0.000001
+T	1	that	(NP\NP)/(S[dcl]\NP)	0.999859	(NP\NP)/(S[b]\NP)	0.000025	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000022	NP\NP	0.000018	(S\S)/(S[dcl]\NP)	0.000012
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999856	(S[dcl]\NP)/NP	0.000029	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000021	S[dcl]\NP	0.000021	(S[dcl]\NP)/(S[pss]\NP)	0.000014
+T	3	earthy	S[adj]\NP	0.999925	N	0.000017	(S\NP)\(S\NP)	0.000007	(S[adj]\NP)/PP	0.000007	(S[adj]\NP)/(S[adj]\NP)	0.000004
+T	4	and	conj	0.999987	(N/N)\(N/N)	0.000003	N/N	0.000001	NP	0.000001	((S\NP)/(S\NP))\((S\NP)/(S\NP))	0.000001
+T	5	an	NP[nb]/N	0.999982	(PP\PP)/N	0.000002	(N/N)/N	0.000002	(NP\NP)/N	0.000002	NP/NP	0.000002
+T	6	impus	N	0.999989	N/N	0.000005	NP\NP	0.000001	,	0.000001	N\N	0.000001
+T	7	is	(S[dcl]\NP)/NP	0.999944	S[dcl]\NP	0.000009	((S[dcl]\NP)/PP)/NP	0.000008	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005	S[dcl]/NP	0.000004
+T	8	a	NP[nb]/N	0.999990	NP	0.000002	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001
+T	9	brimpus	N	0.999990	N/N	0.000003	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	10	.	.	0.999998
+S	fnv1a64:eb5112031f702e7e	Every cat grooms itself .
+T	0	Every	NP[nb]/N	0.999992	(N/N)/N	0.000001	NP/NP	0.000001	N/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	1	cat	N	0.999981	N/N	0.000010	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	2	grooms	(S[dcl]\NP)/NP	0.999924	S[dcl]\NP	0.000016	((S[dcl]\NP)/PP)/NP	0.000014	(S[b]\NP)/NP	0.000005	N	0.000004
+T	3	itself	NP	0.999984	N	0.000005	NP[expl]	0.000003	N/N	0.000002
+T	4	.	.	0.999997	S	0.000001
+S	fnv1a64:efd6c49f9c53ac14	If Bob is white then Bob is young .
+T	0	If	(S/S)/S[dcl]	0.999566	(S/S)/(S[dcl]\NP)	0.000231	((S/S)/(S[b]\NP))/NP	0.000040	((S/S)/(S[pt]\NP))/NP	0.000031	S/S	0.000018
+T	1	Bob	N	0.999883	N/N	0.000074	NP\NP	0.000012	NP	0.000007	N\N	0.000006
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999342	(S[dcl]\NP)/NP	0.000392	S[dcl]\NP	0.000086	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000032	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000025
+T	3	white	S[adj]\NP	0.999531	(S[adj]\NP)/PP	0.000180	N	0.000095	(S\NP)\(S\NP)	0.000025	S[pss]\NP	0.000021
+T	4	then	S/S	0.999929	(S/S)\(S/S)	0.000007	N	0.000006	S	0.000006	NP/NP	0.000004
+T	5	Bob	N	0.999934	N/N	0.000040	NP\NP	0.000009	N\N	0.000003	NP	0.000003
+T	6	is	(S[dcl]\NP)/(S[adj]\NP)	0.999834	(S[dcl]\NP)/NP	0.000046	S[dcl]\NP	0.000027	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000021	(S[dcl]\NP)/PP	0.000014
+T	7	young	S[adj]\NP	0.999883	N	0.000015	N/N	0.000010	(S\NP)\(S\NP)	0.000010	(S[adj]\NP)/PP	0.000008
+T	8	.	.	0.999991	S	0.000003	(NP[nb]/N)\NP	0.000001	:	0.000001	N	0.000001
+S	fnv1a64:f117e808dcb095b7	Winter Map is written by Nora Vale .
+T	0	Winter	N/N	0.999919	N	0.000036	NP[nb]/N	0.000013	NP/NP	0.000005	(NP/NP)/(NP/NP)	0.000003
+T	1	Map	N	0.999938	N/N	0.000047	N\N	0.000003	NP\NP	0.000003	,	0.000002
+T	2	is	(S[dcl]\NP)/(S[pss]\NP)	0.999819	(S[pss]\NP)/(S[pss]\NP)	0.000108	(S[dcl]\NP[expl])/(S[pss]\NP)	0.000013	(S[dcl]\NP)/(S[adj]\NP)	0.000010	(S[pt]\NP)/(S[pss]\NP)	0.000008
+T	3	written	S[pss]\NP	0.999922	(S[pss]\NP)/PP	0.000015	S[adj]\NP	0.000014	(S[pss]\NP)/S[qem]	0.000006	(S[pss]\NP)/NP	0.000006
+T	4	by	((S\NP)\(S\NP))/NP	0.999936	(NP\NP)/NP	0.000017	PP/NP	0.000009	(((S\NP)\(S\NP))/NP)/NP	0.000008	(((S\NP)\(S\NP))/((S\NP)\(S\NP)))/NP	0.000003
+T	5	Nora	N/N	0.999971	N	0.000009	NP[nb]/N	0.000005	NP/NP	0.000002	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000001
+T	6	Vale	N	0.999979	N/N	0.000010	NP\NP	0.000003	,	0.000001	(S\NP)\(S\NP)	0.000001
+T	7	.	.	0.999987	(NP[nb]/N)\NP	0.000005	S	0.000002	:	0.000001	N	0.000001
+S	fnv1a64:f1b69e0f6e5223b0	No pets are alligators .
+T	0	No	NP[nb]/N	0.999990	NP/NP	0.000002	(N/N)/N	0.000001	N/N	0.000001	NP	0.000001
+T	1	pets	N	0.999988	N/N	0.000003	,	0.000003	NP\NP	0.000001
+T	2	are	(S[dcl]\NP)/NP	0.999838	S[dcl]/NP	0.000049	S[dcl]\NP	0.000012	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000009	(S[b]\NP)/NP	0.000007
+T	3	alligators	N	0.999983	N/N	0.000007	NP\NP	0.000003	(S\NP)\(S\NP)	0.000001	N\N	0.000001
+T	4	.	.	0.999997	S	0.000001
+S	fnv1a64:f5b639a66fbafb2f	Yuri is tall or American .
+T	0	Yuri	N	0.999970	N/N	0.000012	NP\NP	0.000006	NP	0.000002	,	0.000002
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999892	S[dcl]\NP	0.000020	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000019	(S[dcl]\NP)/NP	0.000013	(S[dcl]\NP)/(S[pss]\NP)	0.000010
+T	2	tall	S[adj]\NP	0.999905	N/N	0.000012	(S[adj]\NP)/PP	0.000012	N	0.000009	(S[adj]\NP)/(S[adj]\NP)	0.000009
+T	3	or	conj	0.999984	(N/N)\(N/N)	0.000005	NP	0.000001	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	4	American	S[adj]\NP	0.999882	(S[adj]\NP)/PP	0.000013	N/N	0.000013	(S\NP)\(S\NP)	0.000011	(S[adj]\NP)/(S[adj]\NP)	0.000009
+T	5	.	.	0.999995	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:f80636cc5b3ea283	Mira does not stand out .
+T	0	Mira	N	0.999950	N/N	0.000014	NP\NP	0.000011	NP	0.000008	N\N	0.000002
+T	1	does	(S[dcl]\NP)/(S[b]\NP)	0.999931	((S[dcl]\NP)\NP)/(S[b]\NP)	0.000043	S[dcl]\NP	0.000007	(S[dcl]\NP)/NP	0.000003	(S[b]\NP)/(S[b]\NP)	0.000002
+T	2	not	(S\NP)\(S\NP)	0.999938	(S\NP)/(S\NP)	0.000012	(S[adj]\NP)/(S[adj]\NP)	0.000010	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000007	S\S	0.000007
+T	3	stand	S[b]\NP	0.999640	(S[b]\NP)/S[qem]	0.000131	(S[b]\NP)/(S[adj]\NP)	0.000048	(S[b]\NP)/PP	0.000043	S[pt]\NP	0.000036
+T	4	out	(S\NP)\(S\NP)	0.999956	S[adj]\NP	0.000011	S\S	0.000005	PP	0.000005	N	0.000004
+T	5	.	.	0.999996	(NP[nb]/N)\NP	0.000001	S	0.000001
+S	fnv1a64:f848ae2a3b9629f1	Everyone is methodical or creative .
+T	0	Everyone	NP	0.999986	NP[expl]	0.000005	N	0.000002	N/N	0.000001	S/S	0.000001
+T	1	is	(S[dcl]\NP)/(S[adj]\NP)	0.999901	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000024	S[dcl]\NP	0.000016	(S[dcl]\NP)/(S[pss]\NP)	0.000014	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000006
+T	2	methodical	S[adj]\NP	0.999906	(S[adj]\NP)/PP	0.000024	N	0.000014	S[pss]\NP	0.000006	(S[adj]\NP)/(S[adj]\NP)	0.000005
+T	3	or	conj	0.999986	(N/N)\(N/N)	0.000004	NP	0.000001	N/N	0.000001	(PP\PP)/(PP\PP)	0.000001
+T	4	creative	S[adj]\NP	0.999910	(S[adj]\NP)/PP	0.000020	N	0.000012	S[pss]\NP	0.000007	(S[adj]\NP)/(S[to]\NP)	0.000005
+T	5	.	.	0.999994	S	0.000002	N	0.000001	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:f9693b4173e3c6c9	Everyone who is not tall is quiet .
+T	0	Everyone	NP	0.999984	NP[expl]	0.000004	N	0.000004	N/N	0.000001	S/S	0.000001
+T	1	who	(NP\NP)/(S[dcl]\NP)	0.999928	((NP\NP)\(NP\NP))/(S[dcl]\NP)	0.000018	(NP\NP)/(S[b]\NP)	0.000012	((S\NP)\(S\NP))/(S[dcl]\NP)	0.000009	(S\S)/(S[dcl]\NP)	0.000004
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999847	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000037	(S[dcl]\NP)/NP	0.000025	S[dcl]\NP	0.000017	(S[dcl]\NP)/(S[pss]\NP)	0.000012
+T	3	not	(S\NP)\(S\NP)	0.997330	(S[adj]\NP)/(S[adj]\NP)	0.002453	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000054	(S\NP)/(S\NP)	0.000024	S[adj]\NP	0.000019
+T	4	tall	S[adj]\NP	0.999729	N	0.000166	(S[adj]\NP)/PP	0.000019	S[pss]\NP	0.000008	N/N	0.000007
+T	5	is	(S[dcl]\NP)/(S[adj]\NP)	0.999881	(S[dcl]\NP)/NP	0.000025	S[dcl]\NP	0.000019	(S[dcl]\NP)/(S[pss]\NP)	0.000019	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000016
+T	6	quiet	S[adj]\NP	0.999609	N	0.000257	(S[adj]\NP)/PP	0.000029	N/N	0.000010	S[pss]\NP	0.000009
+T	7	.	.	0.999994	S	0.000002	(NP[nb]/N)\NP	0.000001	:	0.000001	N	0.000001
+S	fnv1a64:fc3b42c6c6988e2c	If someone is red then they are cold .
+T	0	If	(S/S)/S[dcl]	0.999805	(S/S)/(S[dcl]\NP)	0.000078	((S/S)/(S[b]\NP))/NP	0.000037	((S/S)/(S[pt]\NP))/NP	0.000022	((S/S)\(S/S))/S[dcl]	0.000008
+T	1	someone	NP	0.999983	NP[expl]	0.000005	N	0.000003	N/N	0.000002	S/S	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999784	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000051	(S[dcl]\NP)/NP	0.000038	S[dcl]\NP	0.000023	((S[dcl]\NP)/(S[to]\NP))/(S[adj]\NP)	0.000022
+T	3	red	S[adj]\NP	0.999832	N	0.000059	(S[adj]\NP)/PP	0.000022	S[pss]\NP	0.000013	(S\NP)\(S\NP)	0.000006
+T	4	then	S/S	0.999941	N	0.000006	(S/S)\(S/S)	0.000005	S	0.000005	S\S	0.000005
+T	5	they	NP	0.999986	NP[expl]	0.000004	N	0.000002	N/N	0.000002	S/S	0.000001
+T	6	are	(S[dcl]\NP)/(S[adj]\NP)	0.999816	(S[dcl]\NP)/NP	0.000048	S[dcl]\NP	0.000047	(S[dcl]\NP)/(S[pss]\NP)	0.000019	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000012
+T	7	cold	S[adj]\NP	0.999785	N	0.000079	(S[adj]\NP)/PP	0.000025	S[pss]\NP	0.000022	(S[adj]\NP)/(S[to]\NP)	0.000009
+T	8	.	.	0.999987	S	0.000004	:	0.000001	(NP[nb]/N)\NP	0.000001	N	0.000001
+S	fnv1a64:fc679db293065b51	Rex is a shumpus or a jompus or a grimpus .
+T	0	Rex	N	0.999974	N/N	0.000016	,	0.000002	NP\NP	0.000001	NP	0.000001
+T	1	is	(S[dcl]\NP)/NP	0.999945	S[dcl]\NP	0.000010	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000005	((S[dcl]\NP)/PP)/NP	0.000004	(S\NP)/(S\NP)	0.000004
+T	2	a	NP[nb]/N	0.999992	N/N	0.000001	NP/NP	0.000001	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	3	shumpus	N	0.999981	N/N	0.000013	,	0.000002	N\N	0.000001	(S\NP)\(S\NP)	0.000001
+T	4	or	conj	0.999990	(N/N)\(N/N)	0.000002	N/N	0.000001	NP	0.000001
+T	5	a	NP[nb]/N	0.999992	NP/NP	0.000001	N/N	0.000001	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001
+T	6	jompus	N	0.999987	N/N	0.000007	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	7	or	conj	0.999990	(N/N)\(N/N)	0.000002	N/N	0.000001
+T	8	a	NP[nb]/N	0.999992	N/N	0.000001	NP/NP	0.000001	(N/N)/N	0.000001	(PP\PP)/N	0.000001
+T	9	grimpus	N	0.999989	N/N	0.000004	,	0.000002	NP\NP	0.000001	(S\NP)\(S\NP)	0.000001
+T	10	.	.	0.999998	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:fca7138639f3cddb	No animals are alligators .
+T	0	No	NP[nb]/N	0.999992	NP/NP	0.000001	NP	0.000001	(N/N)/N	0.000001	N/N	0.000001
+T	1	animals	N	0.999985	N/N	0.000008	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	2	are	(S[dcl]\NP)/NP	0.999938	S[dcl]/NP	0.000007	S[dcl]\NP	0.000007	((S[dcl]\NP)/PP)/NP	0.000005	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004
+T	3	alligators	N	0.999983	N/N	0.000008	NP\NP	0.000002	(S\NP)\(S\NP)	0.000001	,	0.000001
+T	4	.	.	0.999998	S	0.000001
+S	fnv1a64:fdc8aa60d7a64535	Every dog that Mira likes is quiet .
+T	0	Every	NP[nb]/N	0.999988	N/N	0.000002	NP/NP	0.000001	(N/N)/N	0.000001	(S/S)/N	0.000001
+T	1	dog	N	0.999987	N/N	0.000005	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	2	that	(NP\NP)/(S[dcl]/NP)	0.999700	(NP\NP)/S[dcl]	0.000066	((S\NP)\(S\NP))/(S[dcl]/NP)	0.000064	NP[nb]/N	0.000031	((NP\NP)/(S[dcl]\NP))/N	0.000016
+T	3	Mira	N	0.999850	NP	0.000043	N/N	0.000032	N\N	0.000012	NP\NP	0.000009
+T	4	likes	(S[dcl]\NP)/NP	0.999941	S[dcl]\NP	0.000009	((S[dcl]\NP)/PP)/NP	0.000009	(S[b]\NP)/NP	0.000006	((S[dcl]\NP)/(S[ng]\NP))/NP	0.000004
+T	5	is	(S[dcl]\NP)/(S[adj]\NP)	0.999884	(S[dcl]\NP)/(S[pss]\NP)	0.000025	S[dcl]\NP	0.000018	(S[dcl]\NP)/NP	0.000015	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000014
+T	6	quiet	S[adj]\NP	0.999789	N	0.000112	(S[adj]\NP)/PP	0.000024	(S\NP)\(S\NP)	0.000009	(S[adj]\NP)/(S[adj]\NP)	0.000007
+T	7	.	.	0.999997	(NP[nb]/N)\NP	0.000001

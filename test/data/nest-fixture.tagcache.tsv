@@ -1,0 +1,79 @@
+NL2PROOF-TAGCACHE	1
+H	nest_commit	5a1dbc28c84f9fabe3d34b84535de36f5f62e230
+H	checkpoint	NeST_CCG.BERT.425
+H	checkpoint_sha256	d6cf047fad787ec659bc6e78d4e8db8fd5cb5c3d856ec7fe8ee0e0fdfc494f84
+H	torch	2.15.0+cpu
+H	hardware	cpu 13th Gen Intel(R) Core(TM) i7-1360P; torch threads 12
+H	topk	5
+H	decimals	6
+H	nest_input	parser tokens one-for-one; brackets and double quotes in CCGbank spelling
+S	fnv1a64:0277f057a4df2dcb	All red things are big .
+T	0	All	NP[nb]/N	0.999952	NP/NP	0.000030	N/N	0.000004	NP	0.000003	(S/S)/N	0.000001
+T	1	red	N/N	0.999973	N	0.000013	NP[nb]/N	0.000002	(NP\NP)/(NP\NP)	0.000001	(N/N)/(N/N)	0.000001
+T	2	things	N	0.999961	N/N	0.000030	(S\NP)\(S\NP)	0.000001	N\N	0.000001	NP\NP	0.000001
+T	3	are	(S[dcl]\NP)/(S[adj]\NP)	0.999894	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000023	(S[dcl]\NP)/(S[pss]\NP)	0.000014	S[dcl]\NP	0.000013	(S[dcl]\NP)/NP	0.000009
+T	4	big	S[adj]\NP	0.999926	N	0.000010	(S[adj]\NP)/PP	0.000008	S[pss]\NP	0.000006	(S[adj]\NP)/(S[to]\NP)	0.000005
+T	5	.	.	0.999997	S	0.000001
+S	fnv1a64:37c965cf6effa70e	Bob says that the cat is red .
+T	0	Bob	N	0.999973	N/N	0.000015	NP\NP	0.000004	,	0.000001	NP	0.000001
+T	1	says	(S[dcl]\NP)/S[em]	0.999955	(S[b]\NP)/S[em]	0.000015	(S[dcl]\NP)/S[dcl]	0.000009	S[dcl]\NP	0.000002	(S[pt]\NP)/S[em]	0.000002
+T	2	that	S[em]/S[dcl]	0.999975	S[em]/S[b]	0.000008	NP[nb]/N	0.000003	(NP\NP)/S[dcl]	0.000002	((S\NP)\(S\NP))/S[dcl]	0.000002
+T	3	the	NP[nb]/N	0.999993	(N/N)/N	0.000001	N/N	0.000001	((S\NP)\(S\NP))/N	0.000001	NP/NP	0.000001
+T	4	cat	N	0.999974	N/N	0.000012	,	0.000003	N\N	0.000002	NP\NP	0.000001
+T	5	is	(S[dcl]\NP)/(S[adj]\NP)	0.999847	(S[dcl]\NP)/NP	0.000033	(S[dcl]\NP)/(S[pss]\NP)	0.000026	S[dcl]\NP	0.000023	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000019
+T	6	red	S[adj]\NP	0.999819	N	0.000059	(S[adj]\NP)/PP	0.000023	S[pss]\NP	0.000009	(S[adj]\NP)\(S[adj]\NP)	0.000008
+T	7	.	.	0.999996	S	0.000001
+S	fnv1a64:59e27f650e6ca091	Bob barks .
+T	0	Bob	N	0.997076	N/N	0.002790	NP	0.000021	N\N	0.000019	(S\NP)\(S\NP)	0.000013
+T	1	barks	S[dcl]\NP	0.999052	(S[dcl]\NP)/PP	0.000193	N	0.000170	S[b]\NP	0.000128	(S[dcl]\NP)/NP	0.000124
+T	2	.	.	0.999992	S	0.000003	(NP[nb]/N)\NP	0.000001	N	0.000001
+S	fnv1a64:b7f8005b8908be15	Alice excels .
+T	0	Alice	N	0.999930	N/N	0.000048	NP\NP	0.000005	,	0.000003	NP	0.000002
+T	1	excels	S[dcl]\NP	0.999845	(S[dcl]\NP)/PP	0.000063	S[b]\NP	0.000014	S\NP	0.000013	(S[dcl]\NP)/NP	0.000010
+T	2	.	.	0.999988	S	0.000003	(NP[nb]/N)\NP	0.000002	N	0.000001	:	0.000001
+S	fnv1a64:b80b3a39e9e13639	The cat is not red .
+T	0	The	NP[nb]/N	0.999990	NP	0.000001	N/N	0.000001	((S\NP)\(S\NP))/N	0.000001	NP/NP	0.000001
+T	1	cat	N	0.999975	N/N	0.000012	,	0.000003	NP\NP	0.000001	N\N	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999675	(S[dcl]\NP)/NP	0.000138	S[dcl]\NP	0.000043	(S[dcl]\NP)/(S[pss]\NP)	0.000033	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000025
+T	3	not	(S\NP)\(S\NP)	0.999917	(S[adj]\NP)/(S[adj]\NP)	0.000026	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.000012	(S\NP)/(S\NP)	0.000010	S\S	0.000005
+T	4	red	S[adj]\NP	0.999737	N	0.000129	S[pss]\NP	0.000020	(S[adj]\NP)/PP	0.000016	(S\NP)\(S\NP)	0.000008
+T	5	.	.	0.999998
+S	fnv1a64:d2fe8d294935e392	Mary says " the cat is red " .
+T	0	Mary	N	0.999954	NP\NP	0.000017	N/N	0.000013	NP	0.000002	,	0.000002
+T	1	says	(S[dcl]\NP)/S[dcl]	0.992718	S[dcl]\NP	0.003580	((S[dcl]\NP)/(S[b]\NP))/NP	0.001332	(S[dcl]\NP)/(S[dcl]\NP)	0.000618	(S[dcl]\NP)/S[b]	0.000480
+T	2	"	(S\NP)\(S\NP)	0.732053	NP/NP	0.123484	:	0.038087	((S\NP)\(S\NP))/((S\NP)\(S\NP))	0.016980	S\S	0.015708
+T	3	the	NP[nb]/N	0.999989	N/N	0.000002	(N/N)/N	0.000001	((S\NP)\(S\NP))/N	0.000001	NP/NP	0.000001
+T	4	cat	N	0.999967	N/N	0.000020	,	0.000003	NP\NP	0.000002	N\N	0.000001
+T	5	is	(S[dcl]\NP)/(S[adj]\NP)	0.999843	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000037	S[dcl]\NP	0.000028	(S[dcl]\NP)/NP	0.000016	(S[dcl]\NP)/(S[pss]\NP)	0.000014
+T	6	red	S[adj]\NP	0.999652	N	0.000123	(S[adj]\NP)/PP	0.000041	(S[adj]\NP)\(S[adj]\NP)	0.000021	S[pss]\NP	0.000018
+T	7	"	(S\NP)\(S\NP)	0.527141	:	0.253962	.	0.064315	PP	0.024794	((S\NP)\(S\NP))\((S\NP)\(S\NP))	0.016916
+T	8	.	.	0.999911	S	0.000044	(NP[nb]/N)\NP	0.000011	:	0.000006	N	0.000002
+S	fnv1a64:ed2533cb4ea7d502	The cat is kind .
+T	0	The	NP[nb]/N	0.999993	NP/NP	0.000001	N/N	0.000001	((S\NP)\(S\NP))/N	0.000001	(N/N)/N	0.000001
+T	1	cat	N	0.999978	N/N	0.000010	,	0.000003	NP\NP	0.000001	N\N	0.000001
+T	2	is	(S[dcl]\NP)/(S[adj]\NP)	0.999883	S[dcl]\NP	0.000023	(S[dcl]\NP)/NP	0.000018	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000016	(S[dcl]\NP)/(S[pss]\NP)	0.000012
+T	3	kind	S[adj]\NP	0.999704	N	0.000186	(S[adj]\NP)/PP	0.000023	(S[adj]\NP)/(S[adj]\NP)	0.000010	(S[adj]\NP)/(S[to]\NP)	0.000009
+T	4	.	.	0.999996	S	0.000001
+S	fnv1a64:fb585f4991641273	If the cat is red then Bob is happy .
+T	0	If	(S/S)/S[dcl]	0.999788	(S/S)/(S[dcl]\NP)	0.000087	((S/S)/(S[b]\NP))/NP	0.000031	((S/S)/(S[pt]\NP))/NP	0.000022	((S/S)\(S/S))/S[dcl]	0.000007
+T	1	the	NP[nb]/N	0.999993	N/N	0.000001	NP	0.000001	NP/NP	0.000001	(N/N)/N	0.000001
+T	2	cat	N	0.999967	N/N	0.000017	,	0.000003	N\N	0.000002	NP\NP	0.000002
+T	3	is	(S[dcl]\NP)/(S[adj]\NP)	0.999795	(S[dcl]\NP)/NP	0.000064	S[dcl]\NP	0.000035	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000024	(S[dcl]\NP)/(S[pss]\NP)	0.000015
+T	4	red	S[adj]\NP	0.999841	N	0.000059	(S[adj]\NP)/PP	0.000018	S[pss]\NP	0.000015	(S\NP)\(S\NP)	0.000006
+T	5	then	S/S	0.999949	N	0.000006	(S/S)\(S/S)	0.000005	S	0.000004	NP\NP	0.000003
+T	6	Bob	N	0.999916	N/N	0.000044	NP	0.000011	NP\NP	0.000008	N\N	0.000004
+T	7	is	(S[dcl]\NP)/(S[adj]\NP)	0.999912	S[dcl]\NP	0.000014	(S[dcl]\NP)/NP	0.000013	(S[dcl]\NP)/(S[pss]\NP)	0.000010	((S[dcl]\NP)/PP)/(S[adj]\NP)	0.000010
+T	8	happy	S[adj]\NP	0.999918	(S[adj]\NP)/PP	0.000014	N	0.000009	(S\NP)\(S\NP)	0.000006	(S[adj]\NP)/(S[to]\NP)	0.000006
+T	9	.	.	0.999992	S	0.000002	(NP[nb]/N)\NP	0.000001
+S	fnv1a64:fb8f6c03f6067abb	John's well-known dog ( the big one ) is red .
+T	0	John's	N	0.999524	N/N	0.000377	,	0.000023	N\N	0.000021	NP	0.000007
+T	1	well-known	N/N	0.999987	N	0.000005	(N/N)/(N/N)	0.000001	(N/N)\(N/N)	0.000001	NP/NP	0.000001
+T	2	dog	N	0.999982	N/N	0.000009	,	0.000002	NP\NP	0.000001	N\N	0.000001
+T	3	(	(NP\NP)/NP	0.999265	((S\NP)/(S\NP))/NP	0.000247	(NP\NP)/S	0.000141	LRB	0.000038	(PP\PP)/NP	0.000037
+T	4	the	NP[nb]/N	0.998107	N/N	0.001781	((S\NP)\(S\NP))/N	0.000020	(N/N)/N	0.000017	NP/NP	0.000010
+T	5	big	N/N	0.999967	N	0.000021	NP\NP	0.000002	(N/N)\(N/N)	0.000001	(N/N)/(N/N)	0.000001
+T	6	one	N	0.999967	N/N	0.000023	,	0.000002	N\N	0.000002	NP\NP	0.000001
+T	7	)	RRB	0.999972	:	0.000005	LRB	0.000003	N/N	0.000002	((S\NP)\(S\NP))/NP	0.000001
+T	8	is	(S[dcl]\NP)/(S[adj]\NP)	0.998232	(S[dcl]\NP)/NP	0.001377	S[dcl]\NP	0.000137	(S[dcl]\NP)/(S[pss]\NP)	0.000059	(S[dcl]\NP)/PP	0.000035
+T	9	red	S[adj]\NP	0.999584	N	0.000206	(S[adj]\NP)/PP	0.000042	S[pss]\NP	0.000016	(S[adj]\NP)\(S[adj]\NP)	0.000016
+T	10	.	.	0.999998

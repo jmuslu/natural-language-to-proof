@@ -106,7 +106,9 @@ want "hand graph: an unparsed sentence leaves a partial graph" "$G4" \
 for args in "--hand --nominal-policy=known-only" "--nominal-policy=context-unknown --hand" \
             "--nominal-policy=bogus" "--nominal-policy=known-only --nominal-policy=known-only" \
             "--oracle=maybe" "--oracle=none --oracle=none" "--retract=x" "--retract=s0" \
-            "--retract=s1 --retract=1" "--stage=nope"; do
+            "--retract=s1 --retract=1" "--stage=nope" \
+            "--tagger=bert" "--tagger=nest --tagger=nest" "--hand --tagger=nest" \
+            "--tagger=baseline --tag-cache=x.tsv" "--tag-cache=/nonexistent/tags.tsv"; do
   # shellcheck disable=SC2086
   if out="$(CCGBANK_DIR=/nonexistent "$BIN" $args "Mary smiles." 2>&1)" || printf '%s' "$out" | grep -q "loading CCGbank"; then
     fail "rejects '$args' before loading"
@@ -164,6 +166,8 @@ want "mini (d): --nominal-policy parses, configures, default = known-only output
 [ "$(mini d-nominal | grep -c True)" = 5 ] || fail "mini (d): expected 5 result lines"
 
 # --- CCGbank parser --------------------------------------------------------
+# These checks pin outputs of the naive frequency baseline, so they select it
+# explicitly (--tagger baseline); the default tagger is NeST, from its cache.
 DATA="${CCGBANK_DIR:-$HOME/ccgbank/ccgbank_1_1/data}"
 if [ ! -d "$DATA/AUTO" ]; then
   echo "skip explain: no CCGbank at $DATA (set CCGBANK_DIR); CCGbank checks not run"
@@ -173,9 +177,9 @@ else
   KO_TEXTS=("The cat is red. If the cat is red then Bob is happy." "Bob says that the cat is not red." "All red things are big.")
   KO_DIR="$(mktemp -d)"; trap 'rm -rf "$KO_DIR"' EXIT
   printf '%s\n' "${KO_TEXTS[@]}" ":q" > "$KO_DIR/in"
-  "$BIN" --nominal-policy=known-only < "$KO_DIR/in" > "$KO_DIR/known-only" 2>/dev/null &
+  "$BIN" --tagger baseline --nominal-policy=known-only < "$KO_DIR/in" > "$KO_DIR/known-only" 2>/dev/null &
   KO_PID=$!
-  "$BIN" < "$KO_DIR/in" > "$KO_DIR/default" 2>/dev/null &
+  "$BIN" --tagger baseline < "$KO_DIR/in" > "$KO_DIR/default" 2>/dev/null &
   DF_PID=$!
   mapfile -d '' C < <(printf '%s\n' \
     "The cat is not red." \
@@ -190,7 +194,7 @@ else
     "Bob says that the cat is red." \
     ":retract 1" \
     "The cat is red. If the cat is red then Bob is happy." \
-    ":q" | run_blocks)
+    ":q" | run_blocks --tagger baseline)
   check "ccg: The cat is not red." "${C[0]:-}" \
     'has:Asserted:^~\[ \| red\(cat\)\]$' 'not:Asserted:^red\(' 'has:Embedded:^red\(cat\)$' 'not:Reported:.' 'not:Presupposed:.'
   check "ccg: If the cat is red then Bob is happy." "${C[1]:-}" \
