@@ -4,8 +4,10 @@
 -- root; its cells are sets of categories and it keeps no derivations. This
 -- module runs the same grammar — the same 'NL2Proof.Syntax.CCGRules' combinators
 -- with the same feature unification, the same learned unary type-change
--- inventory, the same frequency supertagger and log-probability scores — but
--- each chart item is a /sign/: category, lambda term, provenance tree, score.
+-- inventory and log-probability scores — but each chart item is a /sign/:
+-- category, lambda term, provenance tree, score. Supertag candidates come from
+-- the model's tag source ('smTagSource'): NeST-CCG from its cache in the tools,
+-- the naive frequency baseline by default in the library.
 -- Ordinary meanings come from "NL2Proof.Semantics.CCGSem"; the bounded
 -- nominal pair below carries explicit, occurrence-certified internal meanings.
 --
@@ -1077,7 +1079,7 @@ semParseWith sentenceTags m src toks =
       , map toLower (tokText copula)=="is"
       , map toLower (tokText article) `elem` ["a","an"]
       , (cc,cs) <- tagsAt i, cc==nominalCopulaSource
-      , (ac,as) <- tagsAt (i+1), ac==nominalArticleSource
+      , (ac,as) <- tagsAt (i+2), ac==nominalArticleSource
       , (_,ClosedNotChoice j word category) <- choices !! (i+1)
       , j==i+1, word==tokText negator, category==nominalNotSource
       , let origin=NominalNegationOrigin (ProvLex src (tokSpan negator) word) j category
