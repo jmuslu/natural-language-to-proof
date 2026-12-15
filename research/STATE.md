@@ -11,6 +11,15 @@ this refresh observed root plus eight running specialists; not all32 slots teste
 Root alone STATE/LOG/cabal/integration; workers own separate astra branches/worktrees.
 Never main/tags/raw datasets/secrets. Explicit staging and all gates before push.
 
+## Supertagger
+
+Standard tagger: NeST-CCG (contextual, from `tagger/nest` cache via
+`NL2Proof.Syntax.TagSource`). The CCGbank frequency tagger is a naive count-based
+baseline (`--tagger baseline`): comparison, fallback (NeST ∪ baseline when NeST
+tags give no parse) and model-free tests. Frozen-panel numbers below are baseline
+numbers; NeST on the same 208: 77/40/90/1, no exact regressions
+(research/NEST_TAGGER_RESULT.md).
+
 ## Next three actions
 
 1. Source/result/prose approved (87d1658), committed and pushed0bc2323.

@@ -1,13 +1,14 @@
--- | A frequency (unigram) supertagger: assign each word its candidate CCG
--- categories, so the chart parser can run from raw words rather than gold supertags.
+-- | The naive frequency (unigram) supertagger: the project's /baseline/, kept
+-- for comparison, as the fallback candidate set and for model-free tests. The
+-- standard tagger is NeST-CCG, read from its cache ("NL2Proof.Syntax.TagSource").
 --
--- This is the standard lexical baseline for CCG supertagging, made honest about what
--- it is: for each word it offers the categories that word was attested with in
+-- For each word it offers the categories that word was attested with in
 -- training, most-frequent first; for an out-of-vocabulary word it backs off to the
--- global category prior. It is deterministic and corpus-attested (no learned
--- weights, no features beyond the word), which is a real model and the right first
--- rung — not a neural supertagger, and labelled as such. Trained on the /train/
--- split only, so measuring parse coverage on held-out sentences is leakage-free.
+-- global category prior. It is context-free: it cannot tell predicative @kind@
+-- from nominal @kind@, and an unseen verb gets no verbal category. On CCGbank
+-- section 00 it offers 8.5 tags/word, includes the gold tag for 97.0% of words
+-- but only 58.6% of sentences, and its top tag is right for 71.9% of words
+-- (NeST: ~96%). Trained on the /train/ split only.
 --
 -- The number that bounds everything downstream is __oracle inclusion__: if the gold
 -- category is not among a word's top-k offered tags, no parse can recover it. The

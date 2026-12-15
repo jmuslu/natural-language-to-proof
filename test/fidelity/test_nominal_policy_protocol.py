@@ -129,6 +129,7 @@ class NominalPolicyProtocol(unittest.TestCase):
         argv=['run.py','--cases',str(self.gold_path),'--binary',str(self.binary),
               '--parser',parser,'--output',str(output)]
         if requested is not None:argv+=['--nominal-nouns',requested]
+        if parser != 'hand':argv+=['--tagger','baseline']  # pinned legacy echo: naive baseline tagger
         responses=[copy.deepcopy(o['response']) for o in self.observations]
         for response in responses:
             if echoed is not None:response['execution']=echoed

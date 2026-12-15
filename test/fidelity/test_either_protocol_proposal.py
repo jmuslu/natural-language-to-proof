@@ -78,7 +78,8 @@ class EitherProtocolProposal(unittest.TestCase):
     def invoke_scorer(self, policy, echo, error=False):
         output=self.root/'producer.json'
         argv=['run.py','--cases',str(self.gold_path),'--binary',str(self.binary),
-              '--parser','default','--output',str(output)]
+              '--parser','default','--output',str(output),
+              '--tagger','baseline']  # pinned legacy echo: explicitly the naive baseline tagger
         if policy is not None:argv+=['--either-policy',policy]
         responses=[copy.deepcopy(o['response']) for o in self.observations]
         for response in responses:

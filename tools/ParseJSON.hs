@@ -62,7 +62,9 @@ loop choice cap = do
       (f : _, _) -> do
         -- NeST was selected and cannot serve this request: a typed error, then
         -- stop. Never fall back to the baseline for a missing cache entry.
-        putStrLn (renderJSON (JObj [("schema",JNum 1),("error",JStr (renderTagFailure f))
+        putStrLn (renderJSON (JObj [("schema",JNum 1)
+                                   ,("id",either (const JNull) (maybe JNull id . field "id") (parseJSON line))
+                                   ,("error",JStr (renderTagFailure f))
                                    ,("tag_failures",JArr (map tagFailureJSON missing))]))
         hFlush stdout
         hPutStrLn stderr (renderTagFailure f)

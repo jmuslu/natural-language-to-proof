@@ -2,6 +2,8 @@
 
 `nl2proof-parse-json` loads the local CCGbank model once, then accepts one JSON object per line and emits one JSON object per line. Model progress goes to stderr. `--hand` uses the miniature attitude lexicon; `--pos-backoff` enables the experimental lexical option. `--max-combinations N` accepts 1–64, default 64.
 
+Supertags come from NeST-CCG by default (`--tagger nest`, cache `--tag-cache FILE`, default `tagger/nest/cache/tags.tsv`); `--tagger baseline` selects the naive frequency tagger. With NeST, a missing cache stops the process at startup, and a request containing a sentence the cache lacks gets one error object (`error`, `tag_failures`) and the process exits non-zero; it never falls back to the baseline for a missing entry.
+
 Requests have exactly these fields; unknown or repeated keys are rejected:
 
 ```json
@@ -11,6 +13,8 @@ Requests have exactly these fields; unknown or repeated keys are rejected:
 `context` may be one string or an ordered string array. An array is joined with newlines before sentence splitting. Its exported character spans refer to that joined text. `statement` must parse as exactly one sentence for the initial query interface. No gold logical forms, labels or answers enter this process.
 
 The response contains `id`, `schema`, `context`, `statement`, `theories`, `truncated`, `search`, and `residuals`. Each document contains text, sentence results, the ordinary selected discourse DRS, and its trace. Each sentence contains every returned candidate's category, normal form, type-validation result, local DRS, score, trace, provenance and residuals. Scores rank parser search; they are not probabilities of truth or evidence strengths.
+
+Schema 1 extension (tag source): on the CCGbank path each sentence also has `tagging` = `{tagger, source, fallback_tried, rescued, candidates_per_token, failures}`. `tagger` is `nest` or `baseline`; `source` is the candidate set of the returned readings (`nest`, `nest+baseline`, `baseline`, or null after a fatal tagging failure). `fallback_tried` means NeST candidates alone gave no parse and NeST ∪ baseline was tried (baseline-only candidates rank below every NeST tag); `rescued` means that retry returned readings. `failures` are typed (`kind`: `cache-missing`, `cache-malformed`, `cache-miss`, `token-mismatch`, `unparseable-category`, `no-candidates`; plus `message` and, where applicable, `token_index`, `category`, `key`). The same failures appear as `TagSourceFailure` trace diagnostics, and a NeST sentence's trace has a `tag-source` decision. Hand-lexicon sentences have no `tagging` key. Tag probabilities only rank search.
 
 Each `theories` entry has:
 

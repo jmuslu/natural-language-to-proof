@@ -191,7 +191,7 @@ Fix the deviations that change meaning, each with failing tests written first:
 5. **Factive double listing.** A factive complement should be Presupposed only, not also Reported.
 6. **Lemmatization** ("added" → "add"), without breaking the that-clause attestation set.
 7. **The oracle loophole.** `confirm` accepts a bare `CanonCond`, so a literal could be extracted from inside a negated claim and confirmed. Close it so that only `Claim 'Asserted` (or an equivalent proof of top-levelness) is confirmable, and add a compile-fail case.
-8. **round/kind lexicon gap.** Experiment with a POS-based backoff for predicative adjectives (and generally for open-class words missing from the tag dictionary). Measure ProofWriter coverage before and after, and the number of silent (wrong-but-well-typed) errors. Report the trade-off; this is an open owner decision, so implement it behind a flag.
+8. **round/kind lexicon gap.** Experiment with a POS-based backoff for predicative adjectives (and generally for open-class words missing from the tag dictionary). Measure ProofWriter coverage before and after, and the number of silent (wrong-but-well-typed) errors. Report the trade-off; this is an open owner decision, so implement it behind a flag. (Superseded as the primary fix: the gap is a symptom of the naive frequency tagger; NeST-CCG, now the standard tagger, offers these categories in context. The POS backoff remains an optional layer.)
 9. **Quote tagging.** "The cat is red, boasted Bob." currently asserts `red(cat)`. Find a fail-closed fix.
 
 Also check: "Bob sees that the cat is red." Is perception-"see that" factive? Decide using the literature (STUDY_PLAN Unit 5) and the data, and document the choice.
