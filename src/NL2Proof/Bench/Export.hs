@@ -7,6 +7,8 @@ module NL2Proof.Bench.Export
   , drsResiduals
   , traceJSON
   , provenanceJSON
+  , tagReportJSON
+  , tagFailureJSON
   ) where
 
 import Data.Char (isAlphaNum, toLower)
@@ -21,6 +23,7 @@ import NL2Proof.Provenance
 import NL2Proof.Semantics.Lambda (isAnaphorName, pretty)
 import NL2Proof.Syntax.CCG (Sign(..))
 import NL2Proof.Syntax.CCGSemParse (SemModel(..))
+import NL2Proof.Syntax.TagSource
 import NL2Proof.Syntax.Tokenize (Sentence(..))
 import NL2Proof.Trace
 
@@ -131,13 +134,36 @@ documentJSON result = JObj
   ]
 
 sentenceJSON :: Int -> SentenceResult -> JValue
-sentenceJSON i result = JObj
+sentenceJSON i result = JObj (
   [ ("id", JNum (fromIntegral i))
   , ("text", JStr (sentText (srSentence result)))
   , ("span", spanJSON (sentSpan (srSentence result)))
   , ("readings", JArr (zipWith readingJSON [0..] (srReadings result)))
   , ("trace", traceJSON (srTrace result))
+  ] ++ [ ("tagging", tagReportJSON tr) | Just tr <- [srTagging result] ])
+
+-- | Which tag source produced a sentence's candidates (CCGbank path only).
+-- @source@ is null after a fatal tagging failure; @rescued@ means NeST alone
+-- gave no parse and the NeST ∪ baseline retry did.
+tagReportJSON :: TagReport -> JValue
+tagReportJSON tr = JObj
+  [ ("tagger", JStr (taggerName (trTagger tr)))
+  , ("source", maybe JNull (JStr . readingSourceName) (trSource tr))
+  , ("fallback_tried", JBool (trFallbackTried tr))
+  , ("rescued", JBool (trRescued tr))
+  , ("candidates_per_token", JArr (map (JNum . fromIntegral) (trFirstPass tr)))
+  , ("failures", JArr (map tagFailureJSON (trFailures tr)))
   ]
+
+tagFailureJSON :: TagFailure -> JValue
+tagFailureJSON f = JObj
+  ([ ("kind", JStr (tagFailureKind f)), ("message", JStr (renderTagFailure f)) ]
+   ++ case f of
+        TagTokenMismatch i _ _ -> [("token_index", JNum (fromIntegral i))]
+        TagUnparseableCategory i _ c -> [("token_index", JNum (fromIntegral i)), ("category", JStr c)]
+        TagNoCandidates i _ -> [("token_index", JNum (fromIntegral i))]
+        TagCacheMiss k _ -> [("key", JStr k)]
+        _ -> [])
 
 readingJSON :: Int -> ReadingResult -> JValue
 readingJSON i reading = JObj

@@ -12,7 +12,7 @@ import System.Environment (getArgs)
 import System.Exit (exitFailure)
 import System.IO (hFlush, hPutStrLn, isEOF, stderr, stdout)
 
-import NL2Proof.Bench.Export (drsJSON, traceJSON)
+import NL2Proof.Bench.Export (drsJSON, tagReportJSON, traceJSON)
 import NL2Proof.Bench.JSON
 import NL2Proof.DRT.Build (dscDRS)
 import NL2Proof.DRT.Canonical
@@ -24,19 +24,21 @@ import NL2Proof.Syntax.CCG (Sign(..))
 import NL2Proof.Syntax.CCGSemParse
 import NL2Proof.Syntax.CCGSupertag (TagModel(..))
 import NL2Proof.Syntax.Lexicon (attitudeLexicon)
+import NL2Proof.Syntax.TagSource
 import NL2Proof.Verify.ClaimKind (claimCond)
 import NL2Proof.Verify.Claims
 import NL2Proof.Verify.Reported
 
 main :: IO ()
 main = do
-  args <- getArgs
+  args0 <- getArgs
+  (taggerOptions,args) <- either die pure (splitTaggerArgs args0)
   let eitherFlags = filter (`elem` ["--either-policy=legacy-disabled", "--either-policy=surface-inclusive-v1"]) args
       nominalFlags = filter (`elem` ["--nominal-nouns=known-only", "--nominal-nouns=context-unknown"]) args
   if length args /= length (nub args) || length nominalFlags > 1 || length eitherFlags > 1
     then die "duplicate or conflicting options" else pure ()
   if any (`notElem` ["--hand", "--pos-backoff", "--nominal-nouns=known-only", "--nominal-nouns=context-unknown", "--either-policy=legacy-disabled", "--either-policy=surface-inclusive-v1"]) args
-    then die "usage: nl2proof-fidelity-json [--hand | --pos-backoff] [--nominal-nouns=known-only|context-unknown] [--either-policy=legacy-disabled|surface-inclusive-v1]"
+    then die "usage: nl2proof-fidelity-json [--hand | --pos-backoff] [--nominal-nouns=known-only|context-unknown] [--either-policy=legacy-disabled|surface-inclusive-v1] [--tagger=nest|baseline] [--tag-cache=FILE]"
     else pure ()
   if "--hand" `elem` args && "--pos-backoff" `elem` args
     then die "hand and POS modes are separate front ends"
@@ -45,6 +47,10 @@ main = do
     then die "hand parser does not accept nominal policy" else pure ()
   if "--hand" `elem` args && not (null eitherFlags)
     then die "hand parser does not accept either policy" else pure ()
+  if "--hand" `elem` args && taggerOptions /= TaggerOptions Nothing Nothing
+    then die "hand parser does not accept a tagger" else pure ()
+  source <- if "--hand" `elem` args then pure TagBaseline else
+    resolveTagSource taggerOptions >>= either (die . renderTagFailure) (pure . snd)
   let execution = if null eitherFlags then ImplicitLegacy else ExplicitPolicy
       eitherPolicy = if "--either-policy=surface-inclusive-v1" `elem` args then EitherSurfaceInclusiveV1 else EitherLegacyDisabled
       policy = if "--nominal-nouns=context-unknown" `elem` args then ContextUnknownNouns else KnownNounsOnly
@@ -54,7 +60,7 @@ main = do
     (model,trainingCount) <- loadSemModel dir
     _ <- evaluate (M.size (tmWord (smTags model)))
     if trainingCount == 0 then die "no CCGbank training trees found" else pure ()
-    pure (CCGBankParser model {smPOSBackoff="--pos-backoff" `elem` args, smNominalPolicy=policy, smEitherPolicy=eitherPolicy})
+    pure (CCGBankParser model {smPOSBackoff="--pos-backoff" `elem` args, smNominalPolicy=policy, smEitherPolicy=eitherPolicy, smTagSource=source})
   loop execution choice
   where die message = hPutStrLn stderr message >> exitFailure
 
@@ -69,10 +75,16 @@ loop execution choice = do
         ident = either (const JNull) (maybe JNull id . field "id") parsed
         errorJSON message = JObj [("id",ident),("error",JStr message),("execution",executionJSON execution choice)]
         rendered = renderJSON (either errorJSON id (parsed >>= observe execution choice))
+        missing = case (choice, parsed >>= maybe (Left "") Right . (\v -> field "text" v >>= str)) of
+          (CCGBankParser model, Right text) -> textTagFailures model text
+          _ -> []
     forced <- try (evaluate (length rendered)) :: IO (Either SomeException Int)
-    case forced of
-      Left err -> putStrLn (renderJSON (errorJSON (show err)))
-      Right _ -> putStrLn rendered
+    case (missing, forced) of
+      -- NeST cannot serve this text: a typed error, then stop. Never fall
+      -- back to the baseline for a missing cache entry.
+      (f : _, _) -> hPutStrLn stderr (renderTagFailure f) >> exitFailure
+      (_, Left err) -> putStrLn (renderJSON (errorJSON (show err)))
+      (_, Right _) -> putStrLn rendered
     hFlush stdout
     loop execution choice
 
@@ -90,7 +102,7 @@ observe execution choice request = do
       nParsed = length (filter (isJust . srChosen) sentences)
       nTyped = length (filter (isJust . srForm) sentences)
       nDRS = length (filter (isJust . srDRS) sentences)
-  pure $ JObj
+  pure $ JObj $
     [ ("schema",JNum 1), ("id",JStr ident), ("execution",executionJSON execution choice)
     , ("sentence_count",count (length sentences))
     , ("parsed_sentences",count nParsed), ("typed_sentences",count nTyped)
@@ -99,13 +111,20 @@ observe execution choice request = do
     , ("readings",JArr [readingJSON s i r | (s,sentence) <- zip [0..] sentences,
                                            (i,r) <- zip [0..] (srReadings sentence)])
     , ("trace",traceJSON (prTrace result))
-    , ("scope",JStr "selected is discourse-resolved; returned alternatives are sentence-local")
+    ] ++ [ ("tagging",JArr [tagReportJSON tr | s <- sentences, Just tr <- [srTagging s]])
+         | any (isJust . srTagging) sentences ] ++
+    [ ("scope",JStr "selected is discourse-resolved; returned alternatives are sentence-local")
     ]
   where required key = maybe (Left (key ++ " must be a string")) Right (field key request >>= str)
 
 executionJSON :: EitherExecution -> ParserChoice -> JValue
-executionJSON execution choice = JObj ([("schema",JStr schema),("parser",JStr parser),("nominal_nouns",JStr policy)] ++ extra)
+executionJSON execution choice = JObj ([("schema",JStr schema),("parser",JStr parser),("nominal_nouns",JStr policy)] ++ extra ++ tagger)
   where
+    -- NeST is disclosed; the baseline keeps the legacy echo (every report
+    -- without a tagger key was produced by the frequency baseline).
+    tagger = case choice of
+      CCGBankParser model | TagNeST _ <- smTagSource model -> [("tagger",JStr "nest")]
+      _ -> []
     (schema,extra) = case execution of
       ImplicitLegacy -> ("nominal-policy-v1",[])
       ExplicitPolicy -> ("parser-policy-v2",[("either_policy",JStr eitherPolicy)])

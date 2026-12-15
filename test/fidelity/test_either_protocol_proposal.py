@@ -184,8 +184,9 @@ class ActualExporterEitherProtocol(unittest.TestCase):
     def test_actual_v2_renderer_and_error_echo_without_model_load(self):
         # Partial records expose only configuration fields. No sentence parse is
         # attempted; malformed request rejection must precede model access.
-        default='(CCGBankParser (SemModel {smPOSBackoff=False,smNominalPolicy=KnownNounsOnly,smEitherPolicy=EitherLegacyDisabled}))'
-        pos='(CCGBankParser (SemModel {smPOSBackoff=True,smNominalPolicy=ContextUnknownNouns,smEitherPolicy=EitherLegacyDisabled}))'
+        # Pinned legacy echo: explicitly the naive baseline tagger.
+        default='(CCGBankParser (SemModel {smPOSBackoff=False,smNominalPolicy=KnownNounsOnly,smEitherPolicy=EitherLegacyDisabled,smTagSource=TagBaseline}))'
+        pos='(CCGBankParser (SemModel {smPOSBackoff=True,smNominalPolicy=ContextUnknownNouns,smEitherPolicy=EitherLegacyDisabled,smTagSource=TagBaseline}))'
         expression='do { mapM_ (putStrLn . renderJSON) [executionJSON ExplicitPolicy '+default+', executionJSON ExplicitPolicy '+pos+']; loop ExplicitPolicy '+default+' }'
         root=Path(__file__).resolve().parents[2]
         result=subprocess.run(['ghc','-package-env','-','-isrc',

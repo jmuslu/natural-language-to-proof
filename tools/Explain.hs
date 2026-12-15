@@ -55,6 +55,7 @@ import NL2Proof.Syntax.CCGSemParse
 import NL2Proof.Syntax.CCGSupertag (TagModel(..))
 import NL2Proof.Syntax.Category (catTy)
 import NL2Proof.Syntax.Lexicon (Entry(..), Lexicon, attitudeLexicon, lookupWord)
+import NL2Proof.Syntax.TagSource
 import NL2Proof.Syntax.Tokenize
 import NL2Proof.Trace
 import qualified NL2Proof.Fusion as F
@@ -113,11 +114,12 @@ data Opts = Opts
   , oOracle :: Maybe OracleMode
   , oRetract :: [Int]
   , oText  :: [String]
+  , oTagger :: TaggerOptions
   }
 
 usage :: String
 usage = unlines
-  [ "usage: nl2proof-explain [--all-readings] [--stage=tags|deriv|lambda|drs|claims|graph] [--hand] [--pos-backoff] [--either-policy=POLICY] [--nominal-policy=POLICY] [--oracle=MODE] [--retract=sN ...] [TEXT]"
+  [ "usage: nl2proof-explain [--all-readings] [--stage=tags|deriv|lambda|drs|claims|graph] [--hand] [--pos-backoff] [--either-policy=POLICY] [--nominal-policy=POLICY] [--tagger nest|baseline] [--tag-cache FILE] [--oracle=MODE] [--retract=sN ...] [TEXT]"
   , ""
   , "  TEXT            a sentence or short text; omitted: interactive REPL (:q quits)"
   , "  --all-readings  every reading (and every candidate supertag), selected one marked"
@@ -126,6 +128,9 @@ usage = unlines
   , "  --pos-backoff   experimental POS-dictionary lexical backoff (CCGbank only)"
   , "  --either-policy=legacy-disabled|surface-inclusive-v1 (CCGbank only; default disabled)"
   , "  --nominal-policy=known-only|context-unknown (CCGbank only; default known-only)"
+  , "  --tagger nest|baseline  supertagger (CCGbank only; default nest = NeST-CCG from"
+  , "                  its cache; baseline = naive frequency tagger)"
+  , "  --tag-cache FILE  NeST cache (default tagger/nest/cache/tags.tsv)"
   , "  --oracle=none|confirm-asserted  section 7 oracle (default none: nothing is grounded);"
   , "                  confirm-asserted confirms every closed top-level asserted claim"
   , "  --retract=sN    section 7: withdraw sentence N as a source and show the graph again"
@@ -148,9 +153,12 @@ parseStage s = case s of
   _        -> Nothing
 
 parseOpts :: [String] -> Either String Opts
-parseOpts = go (Opts False Nothing False False Nothing Nothing Nothing [] [])
+parseOpts args0 = do
+  (t, args) <- splitTaggerArgs args0
+  go (Opts False Nothing False False Nothing Nothing Nothing [] [] t) args
   where
     go o []
+      | oHand o, oTagger o /= TaggerOptions Nothing Nothing = Left "--tagger/--tag-cache are incompatible with --hand"
       | oHand o, Just _ <- oEitherPolicy o = Left "--either-policy is incompatible with --hand"
       | oHand o, Just _ <- oNominalPolicy o = Left "--nominal-policy is incompatible with --hand"
       | otherwise = Right o { oText = reverse (oText o), oRetract = reverse (oRetract o) }
@@ -205,6 +213,10 @@ main = do
     Right o -> pure o
     Left "" -> putStr usage >> exitSuccess
     Left e -> hPutStrLn stderr e >> hPutStr' usage >> exitFailure
+  source <- if oHand opts then pure TagBaseline else
+    resolveTagSource (oTagger opts) >>= either
+      (\f -> hPutStrLn stderr ("FAILURE (stage: tagging): " ++ renderTagFailure f) >> exitFailure)
+      (pure . snd)
   choice <-
     if oHand opts
       then pure (HandLexicon attitudeLexicon)
@@ -221,7 +233,7 @@ main = do
           exitFailure
         hPutStrLn stderr (printf "  %d trees, %d word forms, loaded in %.1fs"
           ntrees (M.size (tmWord (smTags m))) (t1 - t0))
-        pure (CCGBankParser (configureModel opts m))
+        pure (CCGBankParser ((configureModel opts m) { smTagSource = source }))
   if null (oText opts)
     then repl choice opts
     else explainSafe choice opts (unwords (oText opts))
@@ -418,7 +430,7 @@ explainSentence choice o r = SentenceExplain
 
     -- 1. Tokens and supertags ------------------------------------------------
     tagLines = case choice of
-      CCGBankParser m -> ccgTagLines m
+      CCGBankParser m -> tagSourceLines ++ ccgTagLines m
       HandLexicon lx  -> handTagLines lx
 
     ccgTagLines m =
@@ -451,12 +463,25 @@ explainSentence choice o r = SentenceExplain
               [ "      --- " ++ padR 26 (show c) ++ printf "logP %6.2f" s ++ "   "
                   ++ (if isName && isN c then "read as the proper name NP above (CCGSem.nameItem)"
                       else "offered by the tagger, no meaning (dropped)")
-              | (c, s) <- offeredTags m' (i == 0) (tokText t)
+              | (c, s) <- tagsIn m' i t
               , show c `notElem` [ show c' | LexSign c' _ _ <- ls ] ]
             isN (CAtom "N" _) = True
             isN _ = False
 
-    lexsOf m = [ lexicalSigns m i (tokText t) | (i, t) <- zip [0 ..] (srTokens r) ]
+    lexsOf m = [ lexicalSignsWith (tagsIn m i t) m i (tokText t) | (i, t) <- zip [0 ..] (srTokens r) ]
+
+    -- The candidates this sentence was actually parsed with (NeST, or NeST ∪
+    -- baseline after a fallback, or the baseline), so chosen-over-discarded
+    -- alternatives reflect the real tag source.
+    tagsIn m i t = sentenceTags m r i t
+    tagSourceLines = case srTagging r of
+      Just tr | trTagger tr == TaggerNeST ->
+        [ "  tagger: NeST" ++ case trSource tr of
+            Just FromNeSTPlusBaseline | trRescued tr -> " -- no parse with NeST tags alone; NeST + baseline candidates rescued it"
+                                      | otherwise -> " -- no parse with NeST tags alone, nor with NeST + baseline candidates"
+            Just _ -> ""
+            Nothing -> " -- failed: " ++ intercalate "; " (map renderTagFailure (trFailures tr)) ]
+      _ -> []
 
     handTagLines lx =
       [ "  " ++ padR 12 (tokText u) ++ chosen ++ concat [ "\n" ++ a | oAll o, a <- alts ]
@@ -533,6 +558,9 @@ explainSentence choice o r = SentenceExplain
 
     -- 6. Failures and notes ---------------------------------------------------
     failureLines
+      | Just tr <- srTagging r, trSource tr == Nothing =
+          [ "  stage: tagging -- " ++ l | f <- trFailures tr, l <- take 1 (lines (renderTagFailure f)) ]
+            ++ [ "  run tagger/nest/write_cache.py on this text, or pass --tagger baseline" ]
       | lexFailed =
           [ "  stage: lexicon -- no interpretable lexical entry for "
               ++ intercalate ", " (map (show . tokText) (srUnknown r)) ]
@@ -542,7 +570,7 @@ explainSentence choice o r = SentenceExplain
           [ "  stage: parse -- no derivation to S with a meaning" ]
             ++ case choice of
                  CCGBankParser m
-                   | syntacticParse m (srTokens r) ->
+                   | syntacticParseWith [ tagsIn m i t | (i, t) <- zip [0 ..] (srTokens r) ] m ->
                        [ "  the category-only parse does reach S, so the grammar derives the string but"
                        , "  no derivation survives the semantic layer (a combination with no semantic"
                        , "  operation, an S[em] root, or a cell beam dropped it)" ]
@@ -570,7 +598,7 @@ explainSentence choice o r = SentenceExplain
     lexWhy t = case choice of
       CCGBankParser m ->
         let i = length (takeWhile ((/= tokSpan t) . tokSpan) (srTokens r))
-            offered = offeredTags m (i == 0) (tokText t)
+            offered = tagsIn m i t
         in [ "    " ++ show (tokText t) ++ ": the tagger offered "
                ++ (if null offered then "nothing" else intercalate ", " (map (show . fst) (take 8 offered))
                      ++ (if length offered > 8 then ", ..." else ""))
@@ -592,7 +620,7 @@ mkReading :: ParserChoice -> SentenceResult -> H.Sign -> Reading
 mkReading choice r s = Reading s tree form drs
   where
     tree = case choice of
-      CCGBankParser m -> replayCCG m (srTokens r) s
+      CCGBankParser m -> replayCCGWith [ sentenceTags m r i t | (i, t) <- zip [0 ..] (srTokens r) ] m (srTokens r) s
       HandLexicon lx  -> replayHand lx s
     shared = find ((== s) . rrSign) (srReadings r)
     -- The same translated reading feeds display and solver export. Replaying
@@ -621,13 +649,25 @@ finish = simplifyConj . normalize
 -- semantic operation 'NL2Proof.Syntax.CCGSemParse' attaches to that rule. A
 -- replay counts only if it ends in the root's own meaning.
 replayCCG :: SemModel -> [Token] -> H.Sign -> Maybe DT
-replayCCG m toks s =
+replayCCG m toks = replayCCGWith (baselineTags m toks) m toks
+
+-- | A token's candidates as the sentence was parsed ('trOffered'); the
+-- baseline when no tag report applies.
+sentenceTags :: SemModel -> SentenceResult -> Int -> Token -> [(CCat, Double)]
+sentenceTags m r i t = case srTagging r of
+  Just tr | i < length (trOffered tr) -> trOffered tr !! i
+  _ -> offeredTags m (i == 0) (tokText t)
+
+-- | 'replayCCG' over the sentence's own candidate set.
+replayCCGWith :: [[(CCat, Double)]] -> SemModel -> [Token] -> H.Sign -> Maybe DT
+replayCCGWith tagSets m toks s =
   case [ cTree c | c <- go (H.sProv s), unifiable (cCat c) (CAtom "S" [])
                  , canonicalAC (cSem c) == target ] of
     (t : _) -> Just t
     [] -> Nothing
   where
     target = canonicalAC (H.sSem s)
+    tagAt i = if i < length tagSets then tagSets !! i else []
 
     go p = dedupe (node p)
     dedupe cs = M.elems (M.fromListWith (\_ old -> old)
@@ -635,7 +675,7 @@ replayCCG m toks s =
 
     node (ProvLex _ sp w) =
       case [ i | (i, t) <- zip [0 :: Int ..] toks, tokSpan t == sp ] of
-        (i : _) -> [ leafCand w sp c it sc | LexSign c it sc <- lexicalSigns m i w ]
+        (i : _) -> [ leafCand w sp c it sc | LexSign c it sc <- lexicalSignsWith (tagAt i) m i w ]
         [] -> []
     node (ProvRule (RuleName rn) [p])
       | "unary " `isPrefixOf` rn =

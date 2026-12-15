@@ -34,6 +34,7 @@ import qualified Data.Map.Strict as M
 import Data.Ord (comparing, Down(..))
 import System.CPUTime (getCPUTime)
 import System.Environment (getArgs, lookupEnv)
+import System.Exit (exitFailure)
 import System.IO (hFlush, hPutStrLn, stderr, stdout)
 import Text.Printf (printf)
 
@@ -44,6 +45,7 @@ import NL2Proof.Semantics.CCGSem (unarySem)
 import NL2Proof.Semantics.Lambda (pretty)
 import NL2Proof.Syntax.CCGParse (Rules(..))
 import NL2Proof.Syntax.CCGSemParse
+import NL2Proof.Syntax.TagSource
 import NL2Proof.Syntax.Tokenize (Token(..), casedTokens)
 import NL2Proof.Trace
 
@@ -62,10 +64,13 @@ data Opts = Opts
   , oDebug     :: [String]
   , oModel     :: SemModel -> SemModel
     -- ^ Parser configuration overrides from the command line.
+  , oTagger    :: TaggerOptions
   }
 
-parseOpts :: [String] -> Opts
-parseOpts = go (Opts False [] 0 False False 3 20 [] id)
+parseOpts :: [String] -> Either String Opts
+parseOpts args0 = do
+  (t, args) <- splitTaggerArgs args0
+  pure ((go (Opts False [] 0 False False 3 20 [] id t) args))
   where
     go o ("--owa" : r) = go o { oOWA = True } r
     go o ("--split" : s : r) = go o { oSplits = oSplits o ++ [s] } r
@@ -102,6 +107,9 @@ data Outcome = Outcome
   , ocDecisions :: ![String]   -- ^ decision kinds logged (deduped per sentence)
   , ocBucket    :: !(Maybe (String, String))
     -- ^ (failure bucket, example line) when not exact
+  , ocRescued   :: !Bool  -- ^ NeST ∪ baseline fallback produced the readings
+  , ocCands     :: !Int   -- ^ candidates the selected tagger offered, summed over tokens
+  , ocToks      :: !Int
   }
 
 -- | Evaluate an outcome completely, so it no longer refers to the parse (chart,
@@ -134,7 +142,7 @@ evaluate opts m text gold =
   where
     res = runPipelineWith (CCGBankParser m) (SourceId "pw") text
     goldN = normalizeStatement gold
-    failAt b detail = Outcome False False False False False False [] (Just (b, detail))
+    failAt b detail = Outcome False False False False False False [] (Just (b, detail)) False 0 0
 
     judge r =
       let diags = traceDiagnostics (srTrace r)
@@ -163,11 +171,14 @@ evaluate opts m text gold =
             | otherwise = Nothing
           syntaxNote
             | oSyntax opts =
-                if syntacticParse m (casedTokens 0 text)
+                if syntacticParseWith (maybe [] trOffered (srTagging r)) m
                   then " (category-only parser does reach S)"
                   else " (category-only parser does not reach S either)"
             | otherwise = ""
+          tagging = srTagging r
+          firstPass = maybe [] trFirstPass tagging
       in Outcome parsed typed drsOk (either (const False) (const True) conv) exact amb decs bucket
+           (maybe False trRescued tagging) (sum firstPass) (length firstPass)
 
     firstDiag k ds = case [ diagMsg d | d <- ds, diagKind d == k ] of
       (x : _) -> x
@@ -234,7 +245,9 @@ printRow label r =
 
 main :: IO ()
 main = do
-  opts <- parseOpts <$> getArgs
+  opts <- either (\e -> hPutStrLn stderr e >> exitFailure) pure . parseOpts =<< getArgs
+  source <- resolveTagSource (oTagger opts) >>= either
+    (\f -> hPutStrLn stderr (renderTagFailure f) >> exitFailure) (pure . snd)
   pwDir <- do
     d <- lookupEnv "PROOFWRITER_DIR"
     h <- lookupEnv "HOME"
@@ -242,9 +255,10 @@ main = do
   cdir <- ccgbankDataDir
   hPutStrLn stderr ("training CCGbank model from " ++ cdir ++ " (sections 02-21)")
   (model0, ntrees) <- loadSemModel cdir
-  let model = oModel opts model0
+  let model = (oModel opts model0) { smTagSource = source }
   hPutStrLn stderr ("  " ++ show ntrees ++ " trees")
-  printf "parser: beta %.3f, k %d, beam %d, alpha %.1f, truecase %s, seen-rules %s (%d pairs), type-raising %s, POS-backoff %s\n"
+  printf "parser: tagger %s, beta %.3f, k %d, beam %d, alpha %.1f, truecase %s, seen-rules %s (%d pairs), type-raising %s, POS-backoff %s\n"
+    (case source of { TagNeST _ -> "nest"; TagBaseline -> "baseline" })
     (smBeta model) (smKmax model) (smBeam model) (smAlpha model) (show (smTruecase model))
     (show (smSeenRules model)) (length (smSeen model)) (show (smTypeRaise model)) (show (smPOSBackoff model))
   forM_ (oDebug opts) (debugSentence model)
@@ -266,6 +280,13 @@ runSplit opts model label theories = do
   let items th = [ (KFact, s) | s <- thFacts th ] ++ [ (KRule, s) | s <- thRules th ]
                  ++ (if oQuestions opts then [ (KQuestion, s) | s <- thQuestions th ] else [])
       distinct = M.fromList [ (s, ()) | th <- theories, (_, s) <- items th ]
+  -- NeST must serve every sentence; never fall back for a missing entry.
+  case concatMap (textTagFailures model) (map fst (M.keys distinct)) of
+    (f : more) -> do
+      hPutStrLn stderr (renderTagFailure f)
+      hPutStrLn stderr ("  (" ++ show (length more) ++ " further sentences missing)")
+      exitFailure
+    [] -> pure ()
   caps <- getNumCapabilities
   outs <- parMapIO caps (\(t, g) -> evaluate opts model t g) forceOutcome (M.keys distinct)
   let cache = M.fromList (zip (M.keys distinct) outs)
@@ -297,6 +318,9 @@ runSplit opts model label theories = do
     printRow "  negated questions" qsNeg
   printf "  whole theory exact (every fact and rule): %d / %d = %s\n"
     nOK (length theories) (pct nOK (length theories))
+  printf "  tagging (distinct sentences): %d fallback rescues; %.2f candidates per token\n"
+    (length (filter ocRescued outs))
+    (fromIntegral (sum (map ocCands outs)) / fromIntegral (max 1 (sum (map ocToks outs))) :: Double)
 
   -- Logged decisions, by kind, over sentence occurrences.
   let decCounts = M.fromListWith (+) [ (d, 1 :: Int) | (k, _, o) <- occ, k /= KQuestion, d <- ocDecisions o ]
@@ -386,15 +410,16 @@ debugSentence m text = do
     (fromIntegral (t1 - t0) / 1e12 :: Double) (spMaxCats sp0) (length [ () | (a, b) <- rUnary (smRules m), Just _ <- [unarySem a b] ])
   let toks = casedTokens 0 text
       sp = semParse m (SourceId "debug") toks
+      offered i = case drop i (trOffered (spTagging sp)) of { (x : _) -> x; [] -> [] }
   forM_ (zip3 [0 :: Int ..] toks (spLexical sp)) $ \(i, t, ls) -> do
     printf "  [%d] %-10s name=%s offered=%d\n" i (tokText t)
-      (show (nameStatus m (i == 0) (tokText t))) (length (offeredTags m (i == 0) (tokText t)))
-    forM_ (offeredTags m (i == 0) (tokText t)) $ \(c, sc) ->
+      (show (nameStatus m (i == 0) (tokText t))) (length (offered i))
+    forM_ (offered i) $ \(c, sc) ->
       printf "        %7.2f %s%s\n" sc (show c)
         (if any (\l -> lxCat l == c) ls then "  *" else "")
-    forM_ [ l | l <- ls, lxCat l `notElem` map fst (offeredTags m (i == 0) (tokText t)) ] $ \l ->
+    forM_ [ l | l <- ls, lxCat l `notElem` map fst (offered i) ] $ \l ->
       printf "        %7.2f %s  * (name)\n" (lxScore l) (show (lxCat l))
-  putStrLn ("  syntactic (category-only) parse reaches S: " ++ show (syntacticParse m toks))
+  putStrLn ("  syntactic (category-only) parse reaches S: " ++ show (syntacticParseWith (trOffered (spTagging sp)) m))
   forM_ (take 4 (spRoots sp)) $ \r -> do
     printf "  root %7.2f %s : %s\n" (ssScore r) (show (ssCat r)) (pretty (ssSem r))
     putStrLn ("       " ++ renderProvInline (ssProv r))

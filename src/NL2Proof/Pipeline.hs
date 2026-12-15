@@ -31,6 +31,10 @@ module NL2Proof.Pipeline
   , ParserChoice(..)
   , runPipeline
   , runPipelineWith
+  , fatalTagFailures
+  , ccgSentenceTokens
+  , ccgDocumentTokens
+  , textTagFailures
   , runFragment
   , sentenceProv
     -- * Ambiguity detection
@@ -55,6 +59,7 @@ import NL2Proof.Syntax.CCGBank (ccatToCat)
 import NL2Proof.Syntax.CCGSemParse
 import NL2Proof.Syntax.Category
 import NL2Proof.Syntax.Lexicon
+import NL2Proof.Syntax.TagSource (TagFailure, TagReport(..), TagSource(..), lookupSentence)
 import NL2Proof.Syntax.Tokenize
 import NL2Proof.Trace
 
@@ -101,6 +106,9 @@ data SentenceResult = SentenceResult
   , srDRS      :: Maybe DRS
     -- ^ Sentence-local DRS, before discourse-level anaphora resolution.
   , srTrace    :: Trace
+  , srTagging  :: Maybe TagReport
+    -- ^ CCGbank path only: which tag source produced the candidates, whether
+    -- the NeST ∪ baseline fallback ran, and typed tagging failures.
   }
 
 data PipelineResult = PipelineResult
@@ -127,6 +135,33 @@ data ParserChoice
   | -- | The CCGbank-trained supertagger and grammar, with meanings from
     -- "NL2Proof.Semantics.CCGSem" ("NL2Proof.Syntax.CCGSemParse").
     CCGBankParser SemModel
+
+-- | Tagging failures that left a sentence unparsed (NeST cache miss, token
+-- mismatch, ...). A tool that selected NeST must stop on these rather than
+-- report the sentence as a parser failure or fall back to the baseline.
+fatalTagFailures :: PipelineResult -> [TagFailure]
+fatalTagFailures result =
+  [ f | sr <- prSentences result, Just tr <- [srTagging sr], trSource tr == Nothing
+      , f <- trFailures tr ]
+
+-- | The CCGbank path's tokens for one sentence: exactly what 'semParse' and
+-- the tag cache see. The NeST cache writer gets its tokens from here (via
+-- @nl2proof-tag-tokens@), so the two can never tokenize differently.
+ccgSentenceTokens :: Sentence -> [Token]
+ccgSentenceTokens sent = casedTokens (spanStart (sentSpan sent)) (sentText sent)
+
+-- | 'ccgSentenceTokens' for every sentence of a document.
+ccgDocumentTokens :: String -> [[Token]]
+ccgDocumentTokens = map ccgSentenceTokens . splitSentences
+
+-- | Fatal tagging failures a text would hit, by cache lookup alone (no
+-- parse): lets a tool refuse a request before parsing it.
+textTagFailures :: SemModel -> String -> [TagFailure]
+textTagFailures model text = case smTagSource model of
+  TagBaseline -> []
+  TagNeST cache ->
+    [ f | toks <- ccgDocumentTokens text, not (null toks)
+        , Left f <- [lookupSentence (smBeta model) (smKmax model) cache (map tokText toks)] ]
 
 -- | Run the fragment lexicon over a text.
 runFragment :: SourceId -> String -> PipelineResult
@@ -190,6 +225,7 @@ processHand lexicon src sent =
     , srDRS = drs
     , srTrace =
         unknownTrace <> segTrace <> couplingTrace <> backTrace
+    , srTagging = Nothing
     }
   where
     lat = sentenceLattice (inLexicon lexicon) (maxPhraseLength lexicon) sent
@@ -254,9 +290,10 @@ processCCG model src sent =
     , srForm = form
     , srDRS = drs
     , srTrace = unknownTrace <> spTrace sp <> backTrace
+    , srTagging = Just (spTagging sp)
     }
   where
-    toks = casedTokens (spanStart (sentSpan sent)) (sentText sent)
+    toks = ccgSentenceTokens sent
     lat = Lattice toks (M.fromList [ ((i, i + 1), t) | (i, t) <- zip [0 ..] toks ])
     sp = semParse model src toks
     lexs = spLexical sp

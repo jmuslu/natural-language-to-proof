@@ -40,8 +40,10 @@ module NL2Proof.Syntax.CCGSemParse
   , NameStatus(..)
   , nameStatus
   , offeredTags
+  , baselineTags
   , LexSign(..)
   , lexicalSigns
+  , lexicalSignsWith
     -- * Chart
   , SSign(..)
   , FusedCertificate(..)
@@ -66,7 +68,9 @@ module NL2Proof.Syntax.CCGSemParse
   , packCell
   , SemParse(..)
   , semParse
+  , semParseWith
   , syntacticParse
+  , syntacticParseWith
   ) where
 
 import Control.Exception (IOException, try)
@@ -94,6 +98,7 @@ import NL2Proof.Syntax.CCGTypeChange (TypeChange(..), inducements, normalizeTC)
 import NL2Proof.Syntax.CCGRules
   (Combinator(..), combineNamed, allCombinators, isCoordinator, isPunct, unifiable)
 import NL2Proof.Syntax.CCGSupertag
+import NL2Proof.Syntax.TagSource
 import NL2Proof.Syntax.Tokenize (Token(..))
 import NL2Proof.Trace
 
@@ -150,6 +155,10 @@ data SemModel = SemModel
     -- ^ Optional dictionary-POS backoff for missing noun/adjective tags.
     -- This is not a contextual POS tagger: truly unseen words have no POS
     -- evidence, and verb POS alone supplies no argument structure.
+  , smTagSource :: TagSource
+    -- ^ Where each sentence's supertag candidates come from
+    -- ("NL2Proof.Syntax.TagSource"). 'defaultSemModel' installs the naive
+    -- frequency baseline; the tools install NeST from its cache.
   }
 
 -- | The search parameters of @ccg-supertag-parse@'s defaults (β = 0.01, k = 20,
@@ -175,7 +184,7 @@ defaultSemModel tm pm rs seen =
   SemModel EitherLegacyDisabled KnownNounsOnly tm pm rs 0.01 20 40 1.0 20 True False seen True
     (M.fromList (tmPrior tm)) (fromIntegral (sum (map snd (tmPrior tm))))
     (Set.fromList [ reportingLemma w | (w, cs) <- M.toList (tmWord tm), any (thatClauseCat . fst) cs ])
-    False
+    False TagBaseline
 
 -- | @$CCGBANK_DIR@ if set, else @~/ccgbank/ccgbank_1_1/data@ (the licensed
 -- corpus lives outside the repository and is never committed).
@@ -315,9 +324,11 @@ nameStatus m initial w =
   where
     startsUpper = case w of { (c : _) -> isUpper c; [] -> False }
 
--- | The supertagger's scored categories for a token: its (smoothed) counts,
--- else the global prior for an unseen word, through the β-beam of
--- 'scoreCounts'.
+-- | The naive baseline tagger's scored categories for a token, context-free:
+-- its (smoothed) CCGbank counts, else the global prior for an unseen word,
+-- through the β-beam of 'scoreCounts'. Kept for comparison, as the fallback
+-- candidate set, and for model-free tests; the standard tagger is NeST
+-- ('smTagSource').
 offeredTags :: SemModel -> Bool -> String -> [(CCat, Double)]
 offeredTags m initial w =
   case M.findWithDefault [] (lookupForm m initial w) (tmWord (smTags m)) of
@@ -348,6 +359,10 @@ offeredTags m initial w =
           ranked = sortBy (comparing (Down . snd)) [ (c, mass c) | c <- cats ]
           mx = case ranked of { ((_, x) : _) -> x; [] -> 0 }
       in take (smKmax m) [ (c, log (x / (nW + a))) | (c, x) <- ranked, x >= smBeta m * mx ]
+
+-- | 'offeredTags' for every token of a sentence.
+baselineTags :: SemModel -> [Token] -> [[(CCat, Double)]]
+baselineTags m toks = [ offeredTags m (i == 0) (tokText t) | (i, t) <- zip [0 :: Int ..] toks ]
 
 -- | One interpretable lexical candidate.
 data LexSign = LexSign
@@ -414,9 +429,18 @@ nameOriginCategory o = case (nloCategoryStep o,nloSourceCategory o) of
 lexicalSigns :: SemModel -> Int -> String -> [LexSign]
 lexicalSigns m i w = map fst (lexicalChoices m i w)
 
+-- | 'lexicalSigns' over a given candidate set for the token (from any tag
+-- source). Every reviewed layer below — that-clause restoration, POS backoff,
+-- name and nominal policies, truecased dictionary lookups — applies on top.
+lexicalSignsWith :: [(CCat, Double)] -> SemModel -> Int -> String -> [LexSign]
+lexicalSignsWith tags m i w = map fst (lexicalChoicesWith tags m i w)
+
 -- Preserve the exact lexical branch; category/term/notes cannot recover it.
 lexicalChoices :: SemModel -> Int -> String -> [(LexSign, LexicalOrigin)]
-lexicalChoices m i w
+lexicalChoices m i w = lexicalChoicesWith (offeredTags m (i == 0) w) m i w
+
+lexicalChoicesWith :: [(CCat, Double)] -> SemModel -> Int -> String -> [(LexSign, LexicalOrigin)]
+lexicalChoicesWith tags m i w
   | smEitherPolicy m==EitherSurfaceInclusiveV1, markerWord "either" w =
       [(LexSign c (LexTerm (Lam "v" (tyGQ ~> TyT) (Var "v"))
           "pending either; requires direct explicit OR" Nothing) score,
@@ -451,7 +475,6 @@ lexicalChoices m i w
       ("direct-object reflexive: " ++ show original ++ " -> " ++ show target) []
       ("recognized reflexive reanalysis " ++ show original ++ " -> " ++ show target
         ++ "; local lexical transitive subject binds its object, not a discourse antecedent")
-    tags = offeredTags m (i == 0) w
     open = [ LexSign c (tagNote c (nounLemmaNote c it)) s
            | (c, s) <- tags ++ thatTags ++ posTags
            , Just it <- [openTemplateWith (`Set.member` smThatAttested m) (nounWord c) c] ]
@@ -930,6 +953,8 @@ data SemParse = SemParse
     -- ^ Largest category set in the category-only pre-pass (a size statistic).
   , spTrace :: Trace
     -- ^ Sentence-wide safety decisions, including a quote rejected entirely.
+  , spTagging :: TagReport
+    -- ^ Which tag source produced the candidates, fallback and failures.
   }
 
 key :: SSign -> (CCat, Term, Maybe String, Maybe String, Bool, Bool, Maybe CoordList, FusedRole, NominalRole, Maybe (OR.PackingKey OrOrigin, PairRole))
@@ -955,10 +980,52 @@ finish = simplifyConj . normalize
 -- so it changes speed, not results, except that the per-cell beam is now spent
 -- only on items that can still matter.
 semParse :: SemModel -> SourceId -> [Token] -> SemParse
-semParse m src toks = SemParse roots lexs maxCats (quoteTrace <> relativeTrace)
+semParse m src toks = case smTagSource m of
+  TagBaseline ->
+    let base = baselineTags m toks
+    in (semParseWith base m src toks)
+         { spTagging = TagReport TaggerBaseline (Just FromBaseline) False False [] base (map length base) }
+  TagNeST cache -> case lookupSentence (smBeta m) (smKmax m) cache (map tokText toks) of
+    Left failure ->
+      SemParse [] [] 0 (foldMap (flag . tagDiagnostic) [failure])
+        (TagReport TaggerNeST Nothing False False [failure] [] [])
+    Right (nest, warnings) ->
+      let first = semParseWith nest m src toks
+          union = unionTags nest (baselineTags m toks)
+          retry = semParseWith union m src toks
+          (chosen, source, tried) =
+            if not (null (spRoots first)) then (first, FromNeST, False) else (retry, FromNeSTPlusBaseline, True)
+          rescued = tried && not (null (spRoots retry))
+          report = TagReport TaggerNeST (Just source) tried rescued warnings
+                     (if tried then union else nest) (map length nest)
+      in chosen { spTrace = spTrace chosen <> foldMap (flag . tagDiagnostic) warnings
+                              <> note (sourceDecision source tried rescued)
+                , spTagging = report }
+  where
+    sentenceProv = provRule "tag-source" [ ProvLex src (tokSpan t) (tokText t) | t <- toks ]
+    tagDiagnostic f = Diagnostic TagSourceFailure (tagFailureKind f ++ ": " ++ renderTagFailure f) sentenceProv
+    sourceDecision source tried rescued = Decision
+      { decKind = "tag-source"
+      , decChoice = readingSourceName source ++ " candidates"
+      , decAlternatives =
+          if tried then ["nest candidates alone: no parse"]
+          else ["nest+baseline candidates (fallback, not needed)"]
+      , decWhy =
+          if not tried then "NeST supertags (contextual) produced a parse; the frequency baseline was not consulted"
+          else if rescued then "NeST supertags alone gave no parse; NeST ∪ baseline candidates (baseline-only ranked below every NeST tag) produced the readings"
+          else "NeST supertags alone gave no parse; NeST ∪ baseline candidates gave none either"
+      , decProv = sentenceProv
+      }
+
+-- | 'semParse' over a given per-token candidate set (the tag source's output).
+semParseWith :: [[(CCat, Double)]] -> SemModel -> SourceId -> [Token] -> SemParse
+semParseWith sentenceTags m src toks =
+  SemParse roots lexs maxCats (quoteTrace <> relativeTrace)
+    (TagReport TaggerBaseline Nothing False False [] sentenceTags (map length sentenceTags))
   where
     n = length toks
-    choices = [ lexicalChoices m i (tokText t) | (i, t) <- zip [0 ..] toks ]
+    tagsAt i = if i < length sentenceTags then sentenceTags !! i else []
+    choices = [ lexicalChoicesWith (tagsAt i) m i (tokText t) | (i, t) <- zip [0 ..] toks ]
     ordinary = map (map fst) choices
     -- One immutable certificate list drives both category and semantic seeds.
     -- Candidate evidence precedes usefulAt: up need not have a standalone term.
@@ -967,8 +1034,8 @@ semParse m src toks = SemParse roots lexs maxCats (quoteTrace <> relativeTrace)
           Nothing FusedPlain NominalPlain
           (ordinaryOrState m (i,i+2) pv (finish tm)) ([(st,pv) | Just st <- [stip]] ++ [(evidence,pv)]))
       | (i,(headToken,particleToken)) <- zip [0..] (zip toks (drop 1 toks))
-      , (hc,hs) <- offeredTags m (i==0) (tokText headToken)
-      , (pc,ps) <- offeredTags m False (tokText particleToken)
+      , (hc,hs) <- tagsAt i
+      , (pc,ps) <- tagsAt (i+1)
       , Just (LexTerm tm _ stip) <- [particleLexeme (tokText headToken) hc (tokText particleToken) pc]
       , let pv = provRule "particle-lexeme:give_up"
                    [ProvLex src (tokSpan headToken) (tokText headToken)
@@ -984,8 +1051,8 @@ semParse m src toks = SemParse roots lexs maxCats (quoteTrace <> relativeTrace)
       | (i, (headToken, relToken)) <- zip [0..] (zip toks (drop 1 toks))
       , Just (headEntry, relEntry) <- [restrictedPronounEntries (tokText headToken)]
       , map toLower (tokText relToken) `elem` ["that", "who", "which"]
-      , (hc, hs) <- offeredTags m (i == 0) (tokText headToken), hc == fusedNP
-      , (rc, rs) <- offeredTags m False (tokText relToken), rc == sourceRelCat
+      , (hc, hs) <- tagsAt i, hc == fusedNP
+      , (rc, rs) <- tagsAt (i+1), rc == sourceRelCat
       , let certificate = FusedCertificate src i (i+1) (tokSpan headToken)
               (tokSpan relToken) (tokText headToken) (tokText relToken) hc rc ]
     fusedAnnotated =
@@ -1000,8 +1067,8 @@ semParse m src toks = SemParse roots lexs maxCats (quoteTrace <> relativeTrace)
       | (i,(copula,article)) <- zip [0..] (zip toks (drop 1 toks))
       , map toLower (tokText copula) == "is"
       , map toLower (tokText article) `elem` ["a","an"]
-      , (cc,cs) <- offeredTags m (i==0) (tokText copula), cc == nominalCopulaSource
-      , (ac,as) <- offeredTags m False (tokText article), ac == nominalArticleSource
+      , (cc,cs) <- tagsAt i, cc == nominalCopulaSource
+      , (ac,as) <- tagsAt (i+1), ac == nominalArticleSource
       , let certificate = NominalCertificate src i (i+1) (tokSpan copula)
                (tokSpan article) (tokText copula) (tokText article) cc ac ]
     negativeNominalPairs =
@@ -1009,8 +1076,8 @@ semParse m src toks = SemParse roots lexs maxCats (quoteTrace <> relativeTrace)
       | (i,(copula,(negator,article))) <- zip [0..] (zip toks (zip (drop 1 toks) (drop 2 toks)))
       , map toLower (tokText copula)=="is"
       , map toLower (tokText article) `elem` ["a","an"]
-      , (cc,cs) <- offeredTags m (i==0) (tokText copula), cc==nominalCopulaSource
-      , (ac,as) <- offeredTags m False (tokText article), ac==nominalArticleSource
+      , (cc,cs) <- tagsAt i, cc==nominalCopulaSource
+      , (ac,as) <- tagsAt (i+1), ac==nominalArticleSource
       , (_,ClosedNotChoice j word category) <- choices !! (i+1)
       , j==i+1, word==tokText negator, category==nominalNotSource
       , let origin=NominalNegationOrigin (ProvLex src (tokSpan negator) word) j category
@@ -1777,7 +1844,11 @@ mentionsEm (CSlash _ a b _)    = mentionsEm a || mentionsEm b
 -- output: does /any/ category derivation reach @S@, meanings aside? Reported
 -- next to 'semParse' so a semantic failure is never mistaken for a syntactic one.
 syntacticParse :: SemModel -> [Token] -> Bool
-syntacticParse m toks =
-  let tags = [ offeredTags m (i == 0) (tokText t) | (i, t) <- zip [0 :: Int ..] toks ]
-  in any (\(c, _) -> unifiable c (CAtom "S" []))
-         (chartParseScored (smBeam m) (smRules m) tags)
+syntacticParse m toks = syntacticParseWith (baselineTags m toks) m
+
+-- | 'syntacticParse' over a given candidate set (e.g. a sentence's
+-- 'trOffered').
+syntacticParseWith :: [[(CCat, Double)]] -> SemModel -> Bool
+syntacticParseWith tags m =
+  any (\(c, _) -> unifiable c (CAtom "S" []))
+      (chartParseScored (smBeam m) (smRules m) tags)

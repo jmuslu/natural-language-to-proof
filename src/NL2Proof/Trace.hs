@@ -100,6 +100,10 @@ data DiagKind
     TypeCheckFailure
   | -- | A typed reading could not lower its occurrence-local operator evidence.
     OriginLoweringFailure
+  | -- | The sentence's tag source could not serve it (NeST cache miss, token
+    -- mismatch, ...) or dropped an unparseable candidate
+    -- ("NL2Proof.Syntax.TagSource").
+    TagSourceFailure
   deriving (Eq, Ord, Show)
 
 data Diagnostic = Diagnostic

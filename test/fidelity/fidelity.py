@@ -388,6 +388,12 @@ def validate_execution(value):
     keys={'schema','parser','nominal_nouns'}
     if schema == 'parser-policy-v2':keys.add('either_policy')
     elif schema != 'nominal-policy-v1':raise ValueError('invalid execution schema')
+    # NeST (the standard tagger) is disclosed as tagger=nest; no tagger key
+    # means the naive frequency baseline, as in every earlier report.
+    if 'tagger' in value:
+        if value['tagger'] != 'nest' or value.get('parser') == 'hand':
+            raise ValueError('invalid tagger or front end')
+        keys.add('tagger')
     if set(value) != keys:raise ValueError('execution requires exact schema-specific keys')
     parser,policy=value['parser'],value['nominal_nouns']
     allowed={'hand':{'not-applicable'},'default':{'known-only','context-unknown'},
@@ -416,6 +422,9 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--nominal-nouns',choices=['known-only','context-unknown'])
     parser.add_argument('--either-policy',choices=['legacy-disabled','surface-inclusive-v1'],action=SingleEitherPolicy)
+    parser.add_argument('--tagger',choices=['nest','baseline'],
+                        help='supertagger for corpus parsers (default nest; baseline = naive frequency tagger)')
+    parser.add_argument('--tag-cache',type=Path,help='NeST tag cache (default tagger/nest/cache/tags.tsv)')
     parser.add_argument('--timeout-seconds',type=float,default=600)
     parser.add_argument('--require-exact',action='store_true')
     args=parser.parse_args()
@@ -426,12 +435,19 @@ def main():
     if args.either_policy is not None:
         if args.parser == 'hand':parser.error('hand parser does not accept either policy')
         execution=validate_execution(dict(execution,schema='parser-policy-v2',either_policy=args.either_policy))
+    if args.parser == 'hand' and (args.tagger is not None or args.tag_cache is not None):
+        parser.error('hand parser does not accept a tagger')
+    tagger=None if args.parser == 'hand' else (args.tagger or 'nest')
+    if tagger == 'baseline' and args.tag_cache is not None:parser.error('--tag-cache applies only to --tagger nest')
+    if tagger == 'nest':execution=validate_execution(dict(execution,tagger='nest'))
     cases=[validate_case(row) for row in read_jsonl(args.cases)]
     if len({row['id'] for row in cases})!=len(cases):raise ValueError('duplicate case IDs')
     binary=args.binary.resolve();binary_hash=file_hash(binary)
     flags={'hand':['--hand'],'default':[],'pos':['--pos-backoff']}[args.parser]
     if args.parser != 'hand':flags.append('--nominal-nouns='+execution['nominal_nouns'])
     if args.either_policy is not None:flags.append('--either-policy='+args.either_policy)
+    if tagger is not None:flags.append('--tagger='+tagger)
+    if args.tag_cache is not None:flags.append('--tag-cache='+str(args.tag_cache.resolve()))
     requests=[project_request(row) for row in cases]
     started=time.monotonic()
     process=subprocess.run([str(binary)]+flags,input=''.join(json.dumps(row,ensure_ascii=False)+'\n' for row in requests),
